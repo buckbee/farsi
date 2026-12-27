@@ -101,10 +101,13 @@ var SPOKEN_TIPS = [
 /* ---------- Read it: extra simple sentences for the first lessons (few letters known) ---------- */
 function rd(id, fa, tr, en, spFa, sp){ var o = { id:'rs-'+id, fa:fa, tr:tr, en:en }; if (spFa){ o.spokenFa = spFa; o.spoken = sp; } return o; }
 var READS = [
+  rd('baba-ab',    'بابا آب داد.',         'bAbA Ab dAd.',        'Dad gave water.'),
+  rd('baba-nan-dad','بابا نان داد.',       'bAbA nAn dAd.',       'Dad gave bread.',       'بابا نون داد.',  'bAbA nun dAd.'),
+  rd('maman-nan',  'مامان نان داد.',       'mAmAn nAn dAd.',      'Mom gave bread.',       'مامان نون داد.', 'mAmAn nun dAd.'),
   rd('baba-nan',   'بابا نان دارَد.',      'bAbA nAn dArad.',     'Dad has bread.',        'بابا نون داره.', 'bAbA nun dAre.'),
   rd('man-nan',    'مَن نان دارَم.',       'man nAn dAram.',      'I have bread.',         'من نون دارم.',   'man nun dAram.'),
-  rd('madar-nan',  'مادَر نان دارَد.',     'mAdar nAn dArad.',    'Mom has bread.',        'مادر نون داره.', 'mAdar nun dAre.'),
-  rd('madar-birun','مادَر بیرون بود.',     'mAdar birun bud.',    'Mom was outside.'),
+  rd('madar-nan',  'مادَر نان دارَد.',     'mAdar nAn dArad.',    'Mother has bread.',     'مادر نون داره.', 'mAdar nun dAre.'),
+  rd('madar-birun','مادَر بیرون بود.',     'mAdar birun bud.',    'Mother was outside.'),
   rd('baba-iran',  'بابا دَر ایران بود.',  'bAbA dar irAn bud.',  'Dad was in Iran.'),
   rd('man-birun',  'مَن بیرون بودَم.',     'man birun budam.',    'I was outside.'),
   rd('sib',        'این سیب است.',        'in sib ast.',         'This is an apple.',     'این سیبه.',      'in sibe.'),

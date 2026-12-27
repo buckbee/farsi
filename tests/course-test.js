@@ -24,14 +24,15 @@ const { chromium, devices } = require('playwright');
         const hits = q.keys.filter(k => { const t = normFa(q.labels[k].replace(/<[^>]+>/g, '')); return chars.some(c => t.indexOf(c) >= 0); });
         if (hits.length !== 1) bad.push('spot hits ' + hits.length + ' ' + L.id);
       });
-      GRAMMAR.forEach(g => g.pr.forEach((x, i) => okQ(gramQ(g.id, i), g.id + '-' + i)));
       PHRASES.filter(P => P.gap).forEach(P => okQ(clozeQ(P), 'cloze ' + P.id));
       LESSONS.forEach(Ls => { buildLesson(Ls); LESSON.queue.filter(s => s.t === 'quiz').forEach(s => okQ(makeQuiz(s), 'quiz ' + s.id)); });
+      LESSONS.forEach(Ls => { buildLesson(Ls); LESSON.queue.filter(s => s.t === 'quiz' && !CARD_NUMS['quiz:' + s.type + ':' + s.id]).forEach(s => bad.push('no card number quiz ' + s.id)); });
     }
     const unknownSay = LESSONS.flatMap(Ls => Ls.say).filter(id => !SAYBY[id]);
     const unknownG = LESSONS.filter(Ls => Ls.g && !GBY[Ls.g]).map(Ls => Ls.id);
     const noRead = LESSONS.filter(Ls => Ls.read && !WORDS.some(W => W.lesson === Ls.read)).map(Ls => Ls.id);
-    return { bad: [...new Set(bad)].slice(0, 30), unknownSay, unknownG, noRead, lessons: LESSONS.length };
+    const unnumbered = cardKeys().filter(k => !CARD_NUMS[k]);   // run build.py to number new cards
+    return { bad: [...new Set(bad)].slice(0, 30), unknownSay, unknownG, noRead, unnumbered, lessons: LESSONS.length };
   });
   console.log(JSON.stringify(check));
 
@@ -50,7 +51,7 @@ const { chromium, devices } = require('playwright');
         shots[v] = 1; if (v === 'mc') shots['mc' + n] = 1;
         await p.screenshot({ path: `tests/ct-${v}-${n}.png` });
       }
-      if (v === 'sayc' || v === 'intro' || v === 'gram') { await p.click('button:has-text("Next")'); await w(); continue; }
+      if (v === 'sayc' || v === 'intro' || v === 'gram' || v === 'tour' || v === 'nums') { await p.click('button:has-text("Next")'); await w(); continue; }
       if (v === 'quiz' || v === 'mc') {
         const k = await p.evaluate(() => view.q.correct);
         await p.click(`[data-arg="${k}"]`); await w();

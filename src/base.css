@@ -16,6 +16,36 @@
   .top { display:flex; justify-content:space-between; align-items:center; min-height:40px; }
   .top .left, .top .right { color:var(--grey); font-size:16px; background:none; border:none; padding:8px 0; min-height:40px; font-family:inherit; }
   .top .right { text-align:right; }
+  .top .devr { display:flex; align-items:center; gap:16px; }   /* Developer mode: card number and Skip */
+  .top .slidetag { font-size:12px; color:#b0b0b0; }
+  .top .skip { color:var(--grey); font-size:16px; background:none; border:none; padding:8px 0; min-height:40px; font-family:inherit; }
+  .meta.below { margin-top:26px; }
+  /* joining stroke (tatweel, 0.2em in Vazirmatn) at half length: crop 0.1em off its free end */
+  .tj { --r:-1em; --l:-1em; -webkit-clip-path:inset(-1em var(--r) -1em var(--l)); clip-path:inset(-1em var(--r) -1em var(--l)); }
+  .tj.tjr { --r:.1em; margin-right:-.1em; }
+  .tj.tjl { --l:.1em; margin-left:-.1em; }
+  .demo { border:1px solid var(--line); border-radius:16px; padding:14px; margin:14px 0 4px; width:100%; box-sizing:border-box; }
+  .demo .row { display:flex; gap:8px; margin-top:10px; }
+  .demo .row button.b { flex:1; min-height:44px; font-size:18px; }
+  .demo .gtitle { font-size:18px; }
+  .arabd { font-family:"Geeza Pro", "Noto Naskh Arabic", "Segoe UI", serif; }   /* Arabic-style digits (٤ ٥ ٦): Vazirmatn draws them in the Persian shape */
+  .nr { direction:ltr; unicode-bidi:isolate; }
+  /* Persian zero, drawn as it's written: a dot as thick as the other digits' strokes (0.09em in Vazirmatn), its bottom
+     on the line, in a digit's width (0.463em). Vazirmatn draws a large raised ring instead. An empty inline-block sits on the baseline. */
+  .zr { display:inline-block; position:relative; width:.463em; height:0; }
+  .zr::after { content:''; position:absolute; left:50%; bottom:0; width:.1em; height:.1em; margin-left:-.05em; border-radius:50%; background:currentColor; }
+  .digits { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; direction:ltr; margin:14px 0 8px; }
+  .digits .drow { display:grid; grid-template-columns:26px 30px 1fr; grid-template-areas:"w p n" "w p t"; column-gap:6px; align-items:center; font-size:30px; line-height:1.15; padding:5px 0; }
+  .digits .dw { grid-area:w; grid-row:1 / 3; } .digits .dp { grid-area:p; grid-row:1 / 3; }
+  .digits .dn { grid-area:n; font-size:20px; line-height:1.3; text-align:left; }
+  .digits .dt { grid-area:t; font-size:15px; line-height:1.2; color:var(--grey); text-align:left; }
+  .digits .dw { font-weight:500; }
+  .numrow { display:grid; width:100%; direction:ltr; margin:10px 0 6px; gap:6px; }
+  .numrow .numd { font-size:64px; line-height:1.3; }
+  .numrow .sound { font-size:20px; margin-top:6px; }
+  .numrow .nw { font-size:24px; margin-top:4px; }
+  .numrow small { display:block; color:var(--grey); font-size:13px; margin-top:4px; }
+  .learned { line-height:1.7; color:var(--ink); }
   .progress { height:3px; background:var(--line); border-radius:2px; margin:6px 0 0; overflow:hidden; }
   .progress i { display:block; height:100%; background:var(--ink); }
   /* card */

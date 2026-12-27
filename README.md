@@ -18,7 +18,10 @@ src/
   phrases.js      ← phrase sets (60 phrases), "Spoken Tehran" tips, extra reading sentences
   course.js       ← the lesson path (0–18), Say-it phrases, grammar cards
   strokes.js      ← handwriting guide drawings
+  cardnums.js     ← card numbers for Developer mode (written by the build; never edit)
   app.js          ← app logic: screens, lessons, quizzes, reviews, settings
+tools/
+  number-cards.js ← gives new cards the next free number (run by build.py)
 tests/
   course-test.js      ← plays through every lesson and review card type
   math-read-test.js   ← checks number sums and which sentences are readable when
@@ -32,7 +35,7 @@ Edit files in `src/`, never `index.html` directly.
 python3 build.py
 ```
 
-Run it after any change in `src/`, and commit the rebuilt `index.html` along with the source.
+Run it after any change in `src/`, and commit the rebuilt `index.html` and `src/cardnums.js` along with the source. It needs Node to number new cards.
 
 ## Preview
 
@@ -58,5 +61,5 @@ Screenshots are saved to `tests/` and are not committed (`*.png` is in `.gitigno
 ## Notes
 
 - Storage key: `farsi.demo.v3`. Changing it in `src/app.js` starts everyone from scratch.
-- Settings → **Unlock all lessons** is a testing switch.
+- Settings → **Developer mode** shows each card's number (#12) in the top-right corner and unlocks all lessons. Quote the number when reporting a content problem. A number always means the same card (e.g. "Which sound?" for ب), in lessons, reviews and practice; numbers are never changed or reused.
 - Content (letters, words, phrases, grammar, Tehran spoken forms) still needs a native-speaker check, and the handwriting drawings need review (only ا and ب are reviewed so far).

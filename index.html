@@ -31,6 +31,36 @@
   .top { display:flex; justify-content:space-between; align-items:center; min-height:40px; }
   .top .left, .top .right { color:var(--grey); font-size:16px; background:none; border:none; padding:8px 0; min-height:40px; font-family:inherit; }
   .top .right { text-align:right; }
+  .top .devr { display:flex; align-items:center; gap:16px; }   /* Developer mode: card number and Skip */
+  .top .slidetag { font-size:12px; color:#b0b0b0; }
+  .top .skip { color:var(--grey); font-size:16px; background:none; border:none; padding:8px 0; min-height:40px; font-family:inherit; }
+  .meta.below { margin-top:26px; }
+  /* joining stroke (tatweel, 0.2em in Vazirmatn) at half length: crop 0.1em off its free end */
+  .tj { --r:-1em; --l:-1em; -webkit-clip-path:inset(-1em var(--r) -1em var(--l)); clip-path:inset(-1em var(--r) -1em var(--l)); }
+  .tj.tjr { --r:.1em; margin-right:-.1em; }
+  .tj.tjl { --l:.1em; margin-left:-.1em; }
+  .demo { border:1px solid var(--line); border-radius:16px; padding:14px; margin:14px 0 4px; width:100%; box-sizing:border-box; }
+  .demo .row { display:flex; gap:8px; margin-top:10px; }
+  .demo .row button.b { flex:1; min-height:44px; font-size:18px; }
+  .demo .gtitle { font-size:18px; }
+  .arabd { font-family:"Geeza Pro", "Noto Naskh Arabic", "Segoe UI", serif; }   /* Arabic-style digits (٤ ٥ ٦): Vazirmatn draws them in the Persian shape */
+  .nr { direction:ltr; unicode-bidi:isolate; }
+  /* Persian zero, drawn as it's written: a dot as thick as the other digits' strokes (0.09em in Vazirmatn), its bottom
+     on the line, in a digit's width (0.463em). Vazirmatn draws a large raised ring instead. An empty inline-block sits on the baseline. */
+  .zr { display:inline-block; position:relative; width:.463em; height:0; }
+  .zr::after { content:''; position:absolute; left:50%; bottom:0; width:.1em; height:.1em; margin-left:-.05em; border-radius:50%; background:currentColor; }
+  .digits { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; direction:ltr; margin:14px 0 8px; }
+  .digits .drow { display:grid; grid-template-columns:26px 30px 1fr; grid-template-areas:"w p n" "w p t"; column-gap:6px; align-items:center; font-size:30px; line-height:1.15; padding:5px 0; }
+  .digits .dw { grid-area:w; grid-row:1 / 3; } .digits .dp { grid-area:p; grid-row:1 / 3; }
+  .digits .dn { grid-area:n; font-size:20px; line-height:1.3; text-align:left; }
+  .digits .dt { grid-area:t; font-size:15px; line-height:1.2; color:var(--grey); text-align:left; }
+  .digits .dw { font-weight:500; }
+  .numrow { display:grid; width:100%; direction:ltr; margin:10px 0 6px; gap:6px; }
+  .numrow .numd { font-size:64px; line-height:1.3; }
+  .numrow .sound { font-size:20px; margin-top:6px; }
+  .numrow .nw { font-size:24px; margin-top:4px; }
+  .numrow small { display:block; color:var(--grey); font-size:13px; margin-top:4px; }
+  .learned { line-height:1.7; color:var(--ink); }
   .progress { height:3px; background:var(--line); border-radius:2px; margin:6px 0 0; overflow:hidden; }
   .progress i { display:block; height:100%; background:var(--ink); }
   /* card */
@@ -203,47 +233,48 @@ function ex(pos, fa, tr, en, spFa, sp){ var e = { pos:pos, fa:fa, tr:tr, en:en }
 var LETTERS = [
   /* ---------- Lesson 1 ---------- */
   { id:'alef', ch:'ا', name:'alef', sound:'A', joins:false, vg:'vowel',
-    forms:['ا','ا','ـا','ـا'],
-    exs:[ ex('start','اَسب','asb','horse'), ex('middle','کِتاب','ketAb','book'), ex('end','دَریا','daryA','sea') ],
-    note:'At the start of a word, '+fi('ا')+' carries a short vowel (asb). The â sound there is written '+fi('آ')+'.' },
+    forms:['ا','آ','ـا','ـا'],
+    exs:[ ex('start','آب','Ab','water'), ex('middle','باد','bAd','wind'), ex('end','ما','mA','we') ],
+    note:'At the start of a word the â sound is written '+fi('آ')+', with a hat. A plain '+fi('ا')+' at the start carries a short vowel instead, as in '+fi('اَسب')+' (asb, horse). Short vowels come in Lesson 2. A word that starts with a vowel always starts with alef: '+fi('آ')+' for â, '+fi('ای')+' for i, '+fi('او')+' for u, and '+fi('ا')+' with a mark for a, e, o.' },
   { id:'be', ch:'ب', name:'be', sound:'b', joins:true, fam:'be',
     forms:['ب','بـ','ـبـ','ـب'],
-    exs:[ ex('start','باران','bArAn','rain'), ex('middle','سَبز','sabz','green'), ex('end','شَب','shab','night') ] },
+    exs:[ ex('start','بابا','bAbA','dad'), ex('middle','زیبا','zibA','beautiful'), ex('end','سیب','sib','apple') ] },
   { id:'dal', ch:'د', name:'dAl', sound:'d', joins:false, fam:'dal',
     forms:['د','د','ـد','ـد'],
-    exs:[ ex('start','دَست','dast','hand'), ex('middle','پِدَر','pedar','father'), ex('end','سِفید','sefid','white') ] },
+    exs:[ ex('start','دانا','dAnA','wise'), ex('middle','بیدار','bidAr','awake'), ex('end','دید','did','saw') ],
+    note:'Handwriting differs from print here: by hand, '+fi('د')+' is written like a triangle, with one sharp corner on the line.' },
   { id:'re', ch:'ر', name:'re', sound:'r', joins:false, fam:'re',
     forms:['ر','ر','ـر','ـر'],
-    exs:[ ex('start','روز','ruz','day'), ex('middle','بَرف','barf','snow'), ex('end','شیر','shir','milk') ] },
+    exs:[ ex('start','روز','ruz','day'), ex('middle','ایران','irAn','Iran'), ex('end','شیر','shir','milk') ] },
   { id:'mim', ch:'م', name:'mim', sound:'m', joins:true,
     forms:['م','مـ','ـمـ','ـم'],
-    exs:[ ex('start','مادَر','mAdar','mother'), ex('middle','نَمَک','namak','salt'), ex('end','اِسم','esm','name') ] },
+    exs:[ ex('start','مامان','mAmAn','mom'), ex('middle','لیمو','limu','lemon'), ex('end','نیم','nim','half') ] },
   { id:'nun', ch:'ن', name:'nun', sound:'n', joins:true, fam:'be',
     forms:['ن','نـ','ـنـ','ـن'],
-    exs:[ ex('start','نان','nAn','bread'), ex('middle','سَنگ','sang','stone'), ex('end','مَن','man','I, me') ],
-    note:'At the start and in the middle it looks like '+fi('ب')+', but with one dot above.' },
+    exs:[ ex('start','نان','nAn','bread'), ex('middle','بینی','bini','nose'), ex('end','این','in','this') ],
+    note:'At the start '+fi('نـ')+' looks like '+fi('بـ')+', and in the middle '+fi('ـنـ')+' looks like '+fi('ـبـ')+', but with one dot above.' },
 
   /* ---------- Lesson 2: vowels ---------- */
   { id:'zebar', kind:'mark', ch:'ـَ', show:'بَ', name:'zebar', sound:'a', vg:'vowel',
     row:[['بَ','ba'],['دَ','da'],['مَ','ma'],['نَ','na']], quiz:['بَ','دَ','مَ','نَ','رَ'],
     exs:[ ex('','بَد','bad','bad'), ex('','دَر','dar','door'), ex('','سَر','sar','head') ],
-    note:'A short a: a small dash above the letter.' },
+    note:'A short a, like the a in "cat": a small dash above the letter.' },
   { id:'zir', kind:'mark', ch:'ـِ', show:'بِ', name:'zir', sound:'e', vg:'vowel',
     row:[['بِ','be'],['دِ','de'],['مِ','me'],['نِ','ne']], quiz:['بِ','دِ','مِ','نِ','رِ'],
     exs:[ ex('','دِل','del','heart'), ex('','پِدَر','pedar','father'), ex('','اِسم','esm','name') ],
-    note:'A short e: a small dash below the letter.' },
+    note:'A short e, like the e in "bed": a small dash below the letter.' },
   { id:'pish', kind:'mark', ch:'ـُ', show:'بُ', name:'pish', sound:'o', vg:'vowel',
     row:[['بُ','bo'],['دُ','do'],['مُ','mo'],['نُ','no']], quiz:['بُ','دُ','مُ','نُ','رُ'],
     exs:[ ex('','گُل','gol','flower'), ex('','دُم','dom','tail'), ex('','بُرد','bord','won') ],
-    note:'A short o: a small curl above the letter.' },
+    note:'A short o, like the o in "gold": a small curl above the letter.' },
   { id:'vav', ch:'و', name:'vAv', sound:'v · u', joins:false, vg:'vowel',
     forms:['و','و','ـو','ـو'],
     exs:[ ex('start','وَقت','vaght','time'), ex('middle','توت','tut','mulberry'), ex('end','تو','to','you') ],
-    note:'A consonant (v) or the long vowel u. In a few common words it\'s o, like '+fi('تو')+' (to, you). Doesn\'t join to the next letter.' },
+    note:'A consonant (v) or the long vowel u. In a few common words it\'s o, like '+fi('تو')+' (to, you). At the start of a word, the vowel u is written with an alef in front, as in '+fi('او')+' (u, he / she) and '+fi('اونیفرم')+' (uniform). Doesn\'t join to the next letter.' },
   { id:'ye', ch:'ی', name:'ye', sound:'y · i', joins:true, vg:'vowel',
     forms:['ی','یـ','ـیـ','ـی'],
     exs:[ ex('start','یِک','yek','one'), ex('middle','سیب','sib','apple'), ex('end','ماهی','mAhi','fish') ],
-    note:'A consonant (y) or the long vowel i. Two dots below at the start and in the middle; no dots alone or at the end.' },
+    note:'A consonant (y) or the long vowel i. Two dots below at the start and in the middle; no dots alone or at the end. At the start of a word, the vowel i is written with an alef in front: '+fi('ای')+', as in '+fi('ایران')+' (irân). A '+fi('ی')+' with no alef in front is read y: '+fi('یِک')+' (yek). At the end it joins ('+fi('ـی')+') after most letters, but after a letter that doesn\'t join to the next one, like '+fi('ا')+', it looks like '+fi('ی')+' alone: '+fi('چای')+' (chây, tea).' },
 
   /* ---------- Lesson 3 ---------- */
   { id:'te', ch:'ت', name:'te', sound:'t', joins:true, fam:'be',
@@ -379,23 +410,26 @@ LETTERS = LETTERS.concat([
 
 /* ---------- Lessons 8–10: numbers (kind 'num') ----------
    ch = Persian digit(s) · sound = value · name = word (transliterated) · word = Farsi word
-   spoken = Tehran pronunciation if different · arabic = Arabic-style digit if it looks different */
+   spoken = Tehran pronunciation if different · arabic = Arabic-style digit if it looks different
+   note: starting in lowercase, it follows the number's name ("haft (7) opens upward like a V."); capitalised, it's a general tip */
+var DIGITS_NOTE = 'Persian digits. Numbers are written left to right, even inside right-to-left text: '+fi('۱۲')+' = 12.';   // on the card with zero
+var ZERO_NOTE = '<b>Note:</b> the Arabic five (<span class="fa arabd">٥</span>) looks like a small ring and is easily confused with a Western zero.';
 function num(v, digits, word, name, spoken, arabic, note){
   return { id:'n'+v, kind:'num', vg:'num', ch:digits, sound:String(v), name:name, word:word, spoken:spoken, arabic:arabic,
            quiz:[digits, word], note:note };
 }
 LETTERS = LETTERS.concat([
-  num(1,'۱','یِک','yek', null, null, 'Persian digits. Numbers are written left to right, even inside right-to-left text: '+fi('۱۲')+' = 12.'),
+  num(1,'۱','یِک','yek'),
   num(2,'۲','دو','do'),
   num(3,'۳','سه','se'),
-  num(4,'۴','چَهار','chahAr','chAr','٤'),
-  num(5,'۵','پَنج','panj', null, '٥', 'Looks like an upside-down heart. Don\'t confuse it with '+fi('۰')+' (zero).'),
+  num(4,'۴','چَهار','chahAr','chAr','٤', 'is often shortened or smoothed out in everyday speech (such as {chAr} / <span class="fa">چار</span> or {chAhAr} / <span class="fa">چاهار</span>).'),
+  num(5,'۵','پَنج','panj', null, '٥', 'looks like an upside-down heart.'),
   num(6,'۶','شِش','shesh','shish','٦'),
-  num(7,'۷','هَفت','haft', null, null, 'Opens upward like a V.'),
-  num(8,'۸','هَشت','hasht', null, null, 'Opens downward, like an upside-down V.'),
+  num(7,'۷','هَفت','haft', null, null, 'opens upward like a V.'),
+  num(8,'۸','هَشت','hasht', null, null, 'opens downward, like an upside-down V.'),
   num(9,'۹','نُه','noh'),
   num(10,'۱۰','دَه','dah'),
-  num(0,'۰','صِفر','sefr', null, null, 'Zero is a small dot.'),
+  num(0,'۰','صِفر','sefr', null, null, 'is written as a small dot, with its bottom touching the line.'),
   num(11,'۱۱','یازدَه','yAzdah','yAzda'),
   num(12,'۱۲','دَوازدَه','davAzdah','davAzda'),
   num(13,'۱۳','سیزدَه','sizdah','sizda'),
@@ -405,7 +439,7 @@ LETTERS = LETTERS.concat([
   num(17,'۱۷','هِفدَه','hefdah','hifda'),
   num(18,'۱۸','هِجدَه','hejdah','hijda'),
   num(19,'۱۹','نوزدَه','nuzdah','nuzda'),
-  num(20,'۲۰','بیست','bist', null, null, 'Build numbers with '+fi('و')+' (-o-, "and"): '+fi('بیست و یِک')+' bist-o yek = 21.'),
+  num(20,'۲۰','بیست','bist', null, null, 'is where bigger numbers start: join them with '+fi('و')+' (<span style="white-space:nowrap">-o-</span>, "and"), as in '+fi('بیست و یِک')+' {bist-o yek} = 21.'),
   num(30,'۳۰','سی','si'),
   num(40,'۴۰','چِهِل','chehel'),
   num(50,'۵۰','پَنجاه','panjAh','panjA'),
@@ -413,7 +447,7 @@ LETTERS = LETTERS.concat([
   num(70,'۷۰','هَفتاد','haftAd'),
   num(80,'۸۰','هَشتاد','hashtAd'),
   num(90,'۹۰','نَوَد','navad'),
-  num(100,'۱۰۰','صَد','sad', null, null, '120 = '+fi('صَد و بیست')+' sad-o bist.')
+  num(100,'۱۰۰','صَد','sad', null, null, 'joins the same way: '+fi('صَد و بیست')+' {sad-o bist} = 120.')
 ]);
 var BY = {}; LETTERS.forEach(function(L){ BY[L.id] = L; });
 function glyph(L){ return L.show || L.ch; }
@@ -436,14 +470,16 @@ LESSONS.forEach(function(Ls, i){ Ls.n = i + 1; Ls.items = [].concat.apply([], Ls
 /* ---------- Reading words (only letters taught up to that lesson) ----------
    fa = with vowel marks; tr = reading as written; spoken = Tehran colloquial (only if different) */
 function w(lesson, fa, tr, en, spFa, sp){ var o = { lesson:lesson, fa:fa, tr:tr, en:en }; if (spFa){ o.spokenFa = spFa; o.spoken = sp; } return o; }
+function wn(o, note){ o.note = note; return o; }   // word with a reading note (shown on the answer)
 var WORDS = [
-  w('l1','بابا','bAbA','dad'), w('l1','آب','Ab','water'), w('l1','بَد','bad','bad'), w('l1','دَر','dar','door'),
-  w('l1','مَرد','mard','man'), w('l1','مادَر','mAdar','mother'), w('l1','نان','nAn','bread','نون','nun'),
-  w('l1','باران','bArAn','rain','بارون','bArun'), w('l1','اَبر','abr','cloud'), w('l1','داماد','dAmAd','groom'),
+  /* Lesson 1: only long â, no short vowels yet */
+  w('l1','باد','bAd','wind'), w('l1','ما','mA','we'), w('l1','مار','mAr','snake'), w('l1','نام','nAm','name'),
+  w('l1','بام','bAm','roof'), w('l1','بادام','bAdAm','almond'), w('l1','آرام','ArAm','calm'),
+  w('l1','باران','bArAn','rain','بارون','bArun'), w('l1','دانا','dAnA','wise'), w('l1','داماد','dAmAd','groom'),
 
   w('l2','بَرادَر','barAdar','brother'), w('l2','بود','bud','was'), w('l2','دور','dur','far'), w('l2','مو','mu','hair'),
-  w('l2','نور','nur','light'), w('l2','بینی','bini','nose'), w('l2','ایران','irAn','Iran'), w('l2','بیرون','birun','outside'),
-  w('l2','نو','no','new'), w('l2','دیر','dir','late'),
+  w('l2','نور','nur','light'), w('l2','بینی','bini','nose'), wn(w('l2','ایران','irAn','Iran'), fi('ای')+' at the start is read i: the alef only carries the vowel.'), w('l2','بیرون','birun','outside'),
+  wn(w('l2','نو','no','new'), 'Here '+fi('و')+' is read o, as in English "no". Usually it\'s u, the "oo" in "food", as in '+fi('مو')+' (mu, hair). A few common words read '+fi('و')+' as o like this, such as '+fi('تو')+' (to, you).'), w('l2','دیر','dir','late'),
 
   w('l3','سَلام','salAm','hello'), w('l3','تو','to','you'), w('l3','زَن','zan','woman'), w('l3','سیب','sib','apple'),
   w('l3','شَب','shab','night'), w('l3','سال','sAl','year'), w('l3','پول','pul','money'), w('l3','لَب','lab','lip'),
@@ -473,7 +509,10 @@ var WORDS = [
 
   w('l10','۲۱','bist-o yek','21'), w('l10','۳۵','si-o panj','35'), w('l10','۴۸','chehel-o hasht','48'), w('l10','۵۰','panjAh','50','پنجا','panjA'),
   w('l10','۶۲','shast-o do','62'), w('l10','۷۷','haftAd-o haft','77'), w('l10','۹۹','navad-o noh','99'), w('l10','۱۰۰','sad','100'),
-  w('l10','۱۲۰','sad-o bist','120'), w('l10','۸۰ سال','hashtAd sAl','80 years')
+  w('l10','۱۲۰','sad-o bist','120'), w('l10','۸۰ سال','hashtAd sAl','80 years'),
+
+  /* Lesson 2, continued: short-vowel words with the Lesson 1 letters */
+  w('l2','بَد','bad','bad'), w('l2','دَر','dar','door'), w('l2','مَرد','mard','man'), w('l2','مادَر','mAdar','mother'), w('l2','اَبر','abr','cloud')
 ];
 WORDS.forEach(function(W, i){ W.id = 'w' + i + '-' + W.lesson; });
 var WBY = {}; WORDS.forEach(function(W){ WBY[W.id] = W; });
@@ -641,10 +680,13 @@ var SPOKEN_TIPS = [
 /* ---------- Read it: extra simple sentences for the first lessons (few letters known) ---------- */
 function rd(id, fa, tr, en, spFa, sp){ var o = { id:'rs-'+id, fa:fa, tr:tr, en:en }; if (spFa){ o.spokenFa = spFa; o.spoken = sp; } return o; }
 var READS = [
+  rd('baba-ab',    'بابا آب داد.',         'bAbA Ab dAd.',        'Dad gave water.'),
+  rd('baba-nan-dad','بابا نان داد.',       'bAbA nAn dAd.',       'Dad gave bread.',       'بابا نون داد.',  'bAbA nun dAd.'),
+  rd('maman-nan',  'مامان نان داد.',       'mAmAn nAn dAd.',      'Mom gave bread.',       'مامان نون داد.', 'mAmAn nun dAd.'),
   rd('baba-nan',   'بابا نان دارَد.',      'bAbA nAn dArad.',     'Dad has bread.',        'بابا نون داره.', 'bAbA nun dAre.'),
   rd('man-nan',    'مَن نان دارَم.',       'man nAn dAram.',      'I have bread.',         'من نون دارم.',   'man nun dAram.'),
-  rd('madar-nan',  'مادَر نان دارَد.',     'mAdar nAn dArad.',    'Mom has bread.',        'مادر نون داره.', 'mAdar nun dAre.'),
-  rd('madar-birun','مادَر بیرون بود.',     'mAdar birun bud.',    'Mom was outside.'),
+  rd('madar-nan',  'مادَر نان دارَد.',     'mAdar nAn dArad.',    'Mother has bread.',     'مادر نون داره.', 'mAdar nun dAre.'),
+  rd('madar-birun','مادَر بیرون بود.',     'mAdar birun bud.',    'Mother was outside.'),
   rd('baba-iran',  'بابا دَر ایران بود.',  'bAbA dar irAn bud.',  'Dad was in Iran.'),
   rd('man-birun',  'مَن بیرون بودَم.',     'man birun budam.',    'I was outside.'),
   rd('sib',        'این سیب است.',        'in sib ast.',         'This is an apple.',     'این سیبه.',      'in sibe.'),
@@ -660,7 +702,9 @@ var READS = [
      fi() = inline Farsi
    ========================================================= */
 
-/* ---------- Say it: spoken phrases learned from transliteration ---------- */
+/* ---------- Say it: spoken words and phrases ----------
+   From Lesson 1 on, a lesson only uses letters taught up to and including that lesson
+   (and no short vowels in Lesson 1). Exception: do tâ chây in Lesson 3. */
 function say_(id, fa, tr, en, spFa, sp){ var o = { id:'say-'+id, fa:fa, tr:tr, en:en }; if (spFa){ o.spokenFa = spFa; o.spoken = sp; } return o; }
 var SAY = [
   say_('salam-chetori', 'سَلام، چِطوری؟', 'salAm, chetori?', 'Hi, how are you? (casual)'),
@@ -683,126 +727,122 @@ var SAY = [
   say_('chandsal', 'چَند سال داری؟', 'chand sAl dAri?', 'How old are you? (casual)'),
   say_('bistsalame', 'بیست سالَمه.', 'bist sAlame.', 'I\'m twenty. (spoken)'),
   say_('chande', 'چَنده؟', 'chande?', 'How much is it? (casual)'),
-  say_('gerune', 'گِرونه!', 'gerune!', 'It\'s expensive! (spoken)')
+  say_('gerune', 'گِرونه!', 'gerune!', 'It\'s expensive! (spoken)'),
+  /* Lesson 1: ا ب د ر م ن, long â only */
+  say_('baba', 'بابا', 'bAbA', 'dad'),
+  say_('ab', 'آب', 'Ab', 'water'),
+  say_('nan', 'نان', 'nAn', 'bread', 'نون', 'nun'),
+  say_('maman', 'مامان', 'mAmAn', 'mom'),
+  /* Lesson 2: + short vowels, و ی */
+  say_('man', 'مَن', 'man', 'I, me'),
+  say_('mamnun-short', 'مَمنون.', 'mamnun.', 'Thanks.'),
+  say_('badnabud', 'بَد نَبود.', 'bad nabud.', 'It wasn\'t bad.'),
+  say_('baba-amad', 'بابا آمَد.', 'bAbA Amad.', 'Dad came.'),
+  /* Lesson 4: + ت پ ز س ش ل */
+  say_('mersi', 'مِرسی.', 'mersi.', 'Thanks. (casual)'),
+  /* Lesson 5: + ک گ ه ف ق */
+  say_('bale', 'بَله.', 'bale.', 'Yes.'),
+  say_('na', 'نَه.', 'na.', 'No.'),
+  say_('moshkeli', 'مُشکِلی نیست.', 'moshkeli nist.', 'No problem.'),
+  say_('yekam', 'یه کَم فارسی بَلَدَم.', 'ye kam fArsi baladam.', 'I know a little Persian. (spoken)')
 ];
 var SAYBY = {}; SAY.forEach(function(s){ SAYBY[s.id] = s; });
 
-/* ---------- Grammar: one short card per lesson + practice questions (they come back in reviews) ----------
-   ex: [Farsi, {translit}, English] · pr: { q, o:[correct, wrong, wrong] } (options are shuffled) */
-function gram(id, title, body, ex, pr){ return { id:id, title:title, body:body, ex:ex || [], pr:pr || [] }; }
+/* ---------- Grammar: one short card per lesson (no questions: tests stick to letters, words and numbers) ----------
+   ex: [Farsi with vowel marks, {translit}, English] · asWritten: show the Farsi exactly as given, even with vowel marks off */
+function gram(id, title, body, ex, asWritten){ return { id:id, title:title, body:body, ex:ex || [], asWritten:!!asWritten }; }
 var GRAMMAR = [
-  gram('g0', 'What\'s ahead',
-    'Each lesson mixes a little speaking, a few new letters, reading and one grammar point. Persian is written right to left with 32 letters. You\'ll learn to say things before you can read them.'),
-  gram('g1', 'Right to left, and no "the" or "a"',
-    'Persian is read from right to left. There\'s no word for "the" or "a": '+fi('کتاب')+' {ketAb} means "book", "a book" or "the book". '+fi('یک')+' {yek} ("one") can mean "a".',
-    [['کتاب','{ketAb}','book · a book · the book'], ['یک کتاب','{yek ketAb}','a book, one book']],
-    [ { q:'Which way is Persian read?', o:['right to left','left to right','top to bottom'] },
-      { q:fi('کتاب')+' {ketAb} means…', o:['book, a book or the book','only "the book"','only "a book"'] } ]),
+  gram('g0', 'Right to left',
+    'Persian is written and read from right to left, with 32 letters. Each lesson mixes a little speaking, a few new letters, reading and one grammar point. You\'ll learn to say things before you can read them.',
+    [['سَلام','{salAm}','hello (start reading at the right)']]),
+  gram('g1', 'No "the" or "a"',
+    'There\'s no word for "the" or "a": '+fi('کِتاب')+' {ketAb} means "book", "a book" or "the book". To say "a book" clearly, add {-i}: '+fi('کِتابی')+' {ketAb-i}. '+fi('یِک')+' {yek} ("one") in front works too.',
+    [['کِتاب','{ketAb}','book · a book · the book'], ['کِتابی','{ketAb-i}','a book'], ['یِک کِتاب','{yek ketAb}','a book, one book']]),
   gram('g2', 'Short vowels are usually not written',
-    'Long vowels are letters: {A} '+fi('ا')+', {i} '+fi('ی')+', {u} '+fi('و')+'. Short {a}, {e}, {o} are only small marks, and normal writing leaves them out: '+fi('کتاب')+' is read {ketAb}, though the e isn\'t written.',
-    [['کِتاب','{ketAb}','with the vowel mark'], ['کتاب','{ketAb}','as normally written']],
-    [ { q:'In normal writing, which vowels are left out?', o:['short a, e, o','long â, i, u','all vowels'] },
-      { q:'Which letter writes the long vowel {i}?', o:[fi('ی'), fi('و'), fi('ا')] } ]),
+    'Long vowels are letters: {A} “'+fi('آ')+'” ('+fi('ا')+' after the start of a word), {i} “'+fi('ی')+'”, {u} “'+fi('و')+'”. Short {a}, {e}, {o} are only small marks, and normal writing leaves them out: '+fi('کتاب')+' is read {ketAb}, though the e isn\'t written.',
+    [['کِتاب','{ketAb}','with the vowel mark'], ['کتاب','{ketAb}','as normally written']], true),
   gram('g3', 'Counting with tâ',
     'When counting things, put '+fi('تا')+' {tA} between the number and the thing, and keep the thing singular: {do tA chAy} "two teas".',
-    [['دو تا چای','{do tA chAy}','two teas'], ['سه تا کتاب','{se tA ketAb}','three books']],
-    [ { q:'"two teas" in everyday Persian', o:['{do tA chAy}','{do chAy-hA}','{chAy do tA}'] },
-      { q:'After a number, the thing is…', o:['singular','plural','either'] } ]),
+    [['دو تا چای','{do tA chAy}','two teas'], ['سه تا کِتاب','{se tA ketAb}','three books']]),
   gram('g4', 'Pronouns',
     '{man} I · {to} you (casual) · {u} he or she · {mA} we · {shomA} you (polite, or more than one) · {AnhA} they (spoken {unA}). One word covers both he and she.',
-    [['من','{man}','I'], ['شما','{shomA}','you (polite)'], ['او','{u}','he, she']],
-    [ { q:'"we"', o:['{mA}','{man}','{shomA}'] },
-      { q:'Polite "you", e.g. to a stranger', o:['{shomA}','{to}','{u}'] },
-      { q:'{u} means…', o:['he or she','only he','they'] } ]),
+    [['مَن','{man}','I'], ['شُما','{shomA}','you (polite)'], ['او','{u}','he, she']]),
   gram('g5', '"To be": -am, -i, -e',
     'Short endings mean "am / are / is": {khub-am} I am good · {khub-i} you are good · {khub-e} he or she is good (written {khub ast}). That\'s why {chetor-i?} means "how are you?".',
-    [['خوبم','{khubam}','I am good'], ['خوبی','{khubi}','you are good'], ['خوبه','{khube}','she / he is good (spoken)']],
-    [ { q:'{khub__} "I\'m good"', o:['-am','-i','-e'] },
-      { q:'{chetor__?} "how are you?" (casual)', o:['-i','-am','-e'] },
-      { q:'{khub__} "she\'s good" (spoken)', o:['-e','-am','-i'] } ]),
+    [['خوبَم','{khubam}','I am good'], ['خوبی','{khubi}','you are good'], ['خوبه','{khube}','she / he is good (spoken)']]),
   gram('g6', 'Plurals with -hâ',
     'Add '+fi('ها')+' {-hA} to make most nouns plural: {ketAb-hA} books. In speech it often shrinks to {-A}: {ketAbA}.',
-    [['کتاب‌ها','{ketAb-hA}','books'], ['بچه‌ها','{bachche-hA}','children']],
-    [ { q:'"books"', o:['{ketAb-hA}','{ketAb-am}','{ketAb-e}'] },
-      { q:'"children"', o:['{bachche-hA}','{bachche-i}','{bachche-am}'] } ]),
+    [['کِتاب‌ها','{ketAb-hA}','books'], ['بَچّه‌ها','{bachche-hA}','children']]),
   gram('g7', 'Linking words with -e (ezafe)',
     'To join two words, like "name of me" or "big book", add {-e} to the first: {esm-e man} my name · {ketAb-e bozorg} big book. It\'s usually not written.',
-    [['اسمِ من','{esm-e man}','my name'], ['کتابِ بزرگ','{ketAb-e bozorg}','big book']],
-    [ { q:'{esm__ man} "my name"', o:['-e','-am','-hA'] },
-      { q:'"big book"', o:['{ketAb-e bozorg}','{bozorg ketAb}','{ketAb bozorg-e}'] } ]),
+    [['اِسمِ مَن','{esm-e man}','my name'], ['کِتابِ بُزُرگ','{ketAb-e bozorg}','big book']]),
   gram('g8', 'My, your, his: -am, -et, -esh',
     'Instead of {esm-e man}, add an ending: {esm-am} my name · {esm-et} your name · {esm-esh} his / her name. Very common in speech: {hAl-et chetore?} "how\'s your state?".',
-    [['اسمم','{esmam}','my name'], ['اسمت','{esmet}','your name'], ['اسمش','{esmesh}','his / her name']],
-    [ { q:'{esm__} "my name"', o:['-am','-et','-esh'] },
-      { q:'{hAl__ chetore?} "how are you?"', o:['-et','-am','-hA'] },
-      { q:'{esm__} "her name"', o:['-esh','-et','-e'] } ]),
+    [['اِسمَم','{esmam}','my name'], ['اِسمِت','{esmet}','your name'], ['اِسمِش','{esmesh}','his / her name']]),
   gram('g9', 'Saying your age',
     'Age is counted in years: {chand sAl dAri?} "how many years do you have?". Answer {bist sAlame} "I\'m twenty" (spoken; written {bist sAl dAram}).',
-    [['چند سال داری؟','{chand sAl dAri?}','how old are you?'], ['بیست سالمه','{bist sAlame}','I\'m twenty (spoken)']],
-    [ { q:'"How old are you?" (casual)', o:['{chand sAl dAri?}','{sAl chande?}','{chetori?}'] },
-      { q:'"I\'m twenty" (spoken)', o:['{bist sAlame}','{bist sAl-hA}','{sAl-e bist}'] } ]),
+    [['چَند سال داری؟','{chand sAl dAri?}','how old are you?'], ['بیست سالَمه','{bist sAlame}','I\'m twenty (spoken)']]),
   gram('g10', 'Asking questions',
     'A question uses the same word order as a statement. Just raise your voice at the end: {khubi.} "you\'re good." → {khubi?} "are you good?". In writing you may see '+fi('آیا')+' {AyA} at the start.',
-    [['خوبی.','{khubi.}','You\'re good.'], ['خوبی؟','{khubi?}','Are you good?']],
-    [ { q:'Turn {khubi.} into a question', o:['{khubi?} with a rising voice','{AyA-khub?}','{khubi-hA?}'] },
-      { q:'Written word that can start a yes/no question', o:['{AyA}','{ham}','{tA}'] } ]),
+    [['خوبی.','{khubi.}','You\'re good.'], ['خوبی؟','{khubi?}','Are you good?']]),
   gram('g11', 'Two ways to say "my mother"',
     '{mAdar-e man} (linking {-e} + "me") or {mAdar-am} (ending). Both are correct; the ending is more casual.',
-    [['مادرِ من','{mAdar-e man}','my mother'], ['مادرم','{mAdaram}','my mother']],
-    [ { q:'"my father": {pedar-e man} or…', o:['{pedaram}','{pedar-hA}','{pedari}'] },
-      { q:'"your sister" (casual)', o:['{khAharet}','{khAharam}','{khAhar-e man}'] } ]),
+    [['مادَرِ مَن','{mAdar-e man}','my mother'], ['مادَرَم','{mAdaram}','my mother']]),
   gram('g12', 'Present tense, and "I want"',
     'Present tense = {mi-} + verb stem + ending: {mi-khor-am} I eat · {mi-khor-i} you eat. "I want" is {mikhAm} in speech (written {mikhAham}): {ye chAy mikhAm} "I want a tea".',
-    [['می‌خورم','{mikhoram}','I eat'], ['یه چای می‌خوام','{ye chAy mikhAm}','I want a tea (spoken)']],
-    [ { q:'"I eat"', o:['{mikhoram}','{khordam}','{mikhori}'] },
-      { q:'"I want" (spoken)', o:['{mikhAm}','{mikhAi}','{khAstam}'] },
-      { q:'Present tense verbs start with…', o:['{mi-}','{na-}','{be-}'] } ]),
+    [['می‌خورَم','{mikhoram}','I eat'], ['یه چای می‌خوام','{ye chAy mikhAm}','I want a tea (spoken)']]),
   gram('g13', 'Bigger numbers and prices',
     'Join numbers with {-o-} ("and"): {bist-o yek} 21 · {sad-o bist} 120. Asking a price: {chande?} "how much is it?". Prices are usually said in {tomAn} (1 tomân = 10 rials).',
-    [['بیست و یک','{bist-o yek}','21'], ['صد و بیست','{sad-o bist}','120']],
-    [ { q:'35', o:['{si-o panj}','{panj-o si}','{si panj-e}'] },
-      { q:'"How much is it?" (casual)', o:['{chande?}','{chetori?}','{kojA?}'] } ]),
+    [['بیست و یک','{bist-o yek}','21'], ['صَد و بیست','{sad-o bist}','120']]),
   gram('g14', 'Saying "not"',
     'Put {na-} before a verb: {dAram} I have → {nadAram} I don\'t have. Before {mi-} it\'s {ne-}: {mikhAm} → {nemikhAm} I don\'t want.',
-    [['ندارم','{nadAram}','I don\'t have'], ['نمی‌خوام','{nemikhAm}','I don\'t want (spoken)']],
-    [ { q:'"I don\'t have"', o:['{nadAram}','{dAram-na}','{midAram}'] },
-      { q:'"I don\'t want" (spoken)', o:['{nemikhAm}','{namikhAm-e}','{mikhAm-na}'] } ]),
+    [['نَدارَم','{nadAram}','I don\'t have'], ['نِمی‌خوام','{nemikhAm}','I don\'t want (spoken)']]),
   gram('g15', 'râ (ro), and little words for place',
     'A specific object gets '+fi('را')+' {rA} after it, spoken {ro} or {-o}: {dar rA beband} → {daro beband} "close the door". Small words: {be} to · {az} from · {dar} in · {bA} with.',
-    [['درو ببند','{daro beband}','close the door (spoken)'], ['با من','{bA man}','with me']],
-    [ { q:'"Close the door" (spoken)', o:['{daro beband}','{dar beband-o}','{beband dar}'] },
-      { q:'{bA} means…', o:['with','from','to'] },
-      { q:'{az} means…', o:['from','in','with'] } ]),
+    [['دَرو بِبَند','{daro beband}','close the door (spoken)'], ['با مَن','{bA man}','with me']]),
   gram('g16', 'Describing: adjective after the noun',
     'Adjectives come after the noun, linked with {-e}: {mAshin-e ghermez} red car. Add {-tar} for "more": {bozorgtar} bigger.',
-    [['ماشینِ قرمز','{mAshin-e ghermez}','red car'], ['بزرگ‌تر','{bozorgtar}','bigger']],
-    [ { q:'"red car"', o:['{mAshin-e ghermez}','{ghermez mAshin}','{mAshin ghermez-tar}'] },
-      { q:'"smaller"', o:['{kuchaktar}','{kuchak-hA}','{kuchak-e}'] } ]),
+    [['ماشینِ قِرمِز','{mAshin-e ghermez}','red car'], ['بُزُرگ‌تَر','{bozorgtar}','bigger']]),
   gram('g17', 'Past tense',
     'Past tense = past stem + ending: {raft-am} I went · {did-am} I saw · {khord-am} I ate. The past stem is the "to …" form without {-an}: {raftan} → {raft}.',
-    [['رفتم','{raftam}','I went'], ['دیدم','{didam}','I saw']],
-    [ { q:'"I went"', o:['{raftam}','{miravam}','{raftan}'] },
-      { q:'Past stem of {khordan} (to eat)', o:['{khord}','{khor}','{khordan}'] } ]),
+    [['رَفتَم','{raftam}','I went'], ['دیدَم','{didam}','I saw']]),
   gram('g18', 'Word order: the verb goes last',
     'The verb comes at the end: {man ketAb mikhunam} "I read a book" (I · book · read). Question words sit where the answer would go: {kojA miri?} "where are you going?".',
-    [['من کتاب می‌خونم','{man ketAb mikhunam}','I read a book (spoken)'], ['کجا می‌ری؟','{kojA miri?}','where are you going? (spoken)']],
-    [ { q:'Where does the verb go?', o:['at the end','at the start','right after "I"'] },
-      { q:'"I drink tea"', o:['{man chAy minusham}','{man minusham chAy}','{minusham man chAy}'] } ])
+    [['مَن کِتاب می‌خونَم','{man ketAb mikhunam}','I read a book (spoken)'], ['کُجا می‌ری؟','{kojA miri?}','where are you going? (spoken)']])
 ];
 var GBY = {}; GRAMMAR.forEach(function(g){ GBY[g.id] = g; });
 
+/* ---------- Lesson 0: how the app works ----------
+   Lesson 0 is only a first look: no questions and nothing added to reviews.
+   After its Say-it phrases come these cards. letter: shows that letter's real card. */
+var TOUR = [
+  { id:'tour-letter', letter:'alef', title:'Letters',
+    body:'Each new letter gets a card like this one: its sound, its name and its four shapes, because a letter changes shape with its place in a word. Tap a shape to see how it\'s written by hand. This is alef; you\'ll learn it in Lesson 1.' },
+  { id:'tour-print', title:'Print and handwriting', demo:'print',
+    body:'The letters in this app are printed, as in books, on signs and on screens. Handwriting often looks a little different: for example, '+fi('ر')+' starts closer to the line, '+fi('م')+' has a smaller loop and a longer line before its tail, '+fi('ن')+' sits lower, and '+fi('د')+' is written like a triangle. The writing guide (tap a shape on a letter card) shows the handwritten form.' },
+  { id:'tour-quiz', title:'Quick questions', demo:'quiz',
+    body:'After every few letters come quick questions. Tap an answer: green means right. A first wrong guess turns yellow, so you can try again; a second turns red and the right answer is shown. A missed question comes back a few steps later.' },
+  { id:'tour-read', title:'Reading', demo:'read',
+    body:'You\'ll read real words using only the letters you know. Read the word aloud, tap the card to check, then choose Got it or Didn\'t get it.' },
+  { id:'tour-grammar', title:'Grammar', demo:'grammar',
+    body:'Each lesson ends with one short grammar point and a few examples, like this.' },
+  { id:'tour-review', title:'Reviews',
+    body:'What you learn comes back in reviews over the following days, just before you\'d forget it. The home screen shows how many cards are due. Lesson 0 adds nothing to review: it\'s only a first look.' }
+];
+var TOURBY = {}; TOUR.forEach(function(t){ TOURBY[t.id] = t; });
+
 /* ---------- The path ---------- */
 var LESSONS = [
-  { id:'c0',  title:'Hello', say:['say-salam-chetori','say-khubam-to','say-manham','say-esm','say-khodahafez'], g:'g0' },
-  { id:'c1',  title:'First letters', say:['say-salam','say-khodahafez'], groups:[['alef','be','dal'],['re','mim','nun']], read:'l1', g:'g1' },
-  { id:'c2',  title:'Vowels', say:['say-tochetori','say-manham'], groups:[['zebar','zir','pish'],['vav','ye']], read:'l2', g:'g2' },
-  { id:'c3',  title:'Numbers 0–10', say:['say-dotachay'], groups:[['n1','n2','n3'],['n4','n5','n6'],['n7','n8','n9'],['n10','n0']], read:'l8', g:'g3' },
-  { id:'c4',  title:'Dots and teeth', say:['say-esm','say-esmet'], groups:[['te','pe','ze'],['sin','shin','lam']], read:'l3', g:'g4' },
-  { id:'c5',  title:'Tall letters and loops', say:['say-tochetori','say-halet','say-halshoma'], groups:[['kaf','gaf','he'],['fe','qaf']], read:'l4', g:'g5' },
-  { id:'c6',  title:'The jim family', say:['say-mamnun','say-bebakhshid'], groups:[['jim','che','khe'],['he2','eyn','gheyn']], read:'l5', g:'g6' },
-  { id:'c7',  title:'Same sound, different letter', say:['say-sobh','say-shab'], groups:[['se','sad','ta'],['zal','zad','za','zhe']], read:'l6', g:'g7' },
-  { id:'c8',  title:'Extra marks and spellings', say:['say-lotfan','say-balelotfan'], groups:[['tashdid','hamze'],['khva','tanvin']], read:'l7', g:'g8' },
-  { id:'c9',  title:'Numbers 11–19', say:['say-chandsal','say-bistsalame'], groups:[['n11','n12','n13'],['n14','n15','n16'],['n17','n18','n19']], read:'l9', g:'g9' },
+  { id:'c0',  title:'Hello', say:['say-salam-chetori','say-khubam-to','say-manham','say-esm','say-khodahafez'], g:'g0', gFirst:true, primer:true },
+  { id:'c1',  title:'First letters', say:['say-baba','say-ab','say-nan','say-maman'], groups:[['alef','be','dal'],['re','mim','nun']], read:'l1', g:'g1' },
+  { id:'c2',  title:'Vowels', say:['say-man','say-mamnun-short','say-badnabud','say-baba-amad'], groups:[['zebar','zir','pish'],['vav','ye']], read:'l2', g:'g2' },
+  { id:'c3',  title:'Numbers 0–10', say:['say-dotachay'], sayAfter:1, groups:[['n0','n1','n2'],['n3','n4','n5'],['n6','n7','n8'],['n9','n10']], read:'l8', g:'g3' },
+  { id:'c4',  title:'Dots and teeth', say:['say-salam','say-esm','say-mersi'], groups:[['te','pe','ze'],['sin','shin','lam']], read:'l3', g:'g4' },
+  { id:'c5',  title:'Tall letters and loops', say:['say-bale','say-na','say-moshkeli','say-yekam'], groups:[['kaf','gaf','he'],['fe','qaf']], read:'l4', g:'g5' },
+  { id:'c6',  title:'The jim family', say:['say-manham','say-mamnun','say-bebakhshid'], groups:[['jim','che','khe'],['he2','eyn','gheyn']], read:'l5', g:'g6' },
+  { id:'c7',  title:'Same sound, different letter', say:['say-khodahafez','say-tochetori','say-sobh','say-shab'], groups:[['se','sad','ta'],['zal','zad','za','zhe']], read:'l6', g:'g7' },
+  { id:'c8',  title:'Extra marks and spellings', say:['say-lotfan','say-balelotfan','say-esmet','say-halet'], groups:[['tashdid','hamze'],['khva','tanvin']], read:'l7', g:'g8' },
+  { id:'c9',  title:'Numbers 11–19', say:['say-chandsal','say-bistsalame','say-halshoma'], groups:[['n11','n12','n13'],['n14','n15','n16'],['n17','n18','n19']], read:'l9', g:'g9' },
   { id:'c10', title:'Greetings and basics', theme:'greet', set:'ph-greet', g:'g10' },
   { id:'c11', title:'People and family', theme:'family', set:'ph-me', g:'g11' },
   { id:'c12', title:'Food and drink', theme:'food', set:'ph-food', g:'g12' },
@@ -822,105 +862,114 @@ LESSONS.forEach(function(Ls, i){
 function lessonOfTheme(themeId){ return LESSONS.filter(function(Ls){ return Ls.theme === themeId || Ls.set === themeId; })[0]; }
 
 /* ---------------------------------------------------------
-   HANDWRITING STROKES (drawn approximations, right to left)
+   HANDWRITING STROKES (right to left). Shapes are traced over the Vazirmatn outlines
+   (font-size 150, baseline y = 130); alef and the be family are hand-tuned.
    viewBox 0 0 300 220, baseline y = 130.
    Each form: list of steps in writing order.
    {d, at} = pen stroke (at = where the direction arrow sits, 0–1)
    {dots:[[x,y],…]} = dot(s), added together as one step.
    --------------------------------------------------------- */
-var BEND_IN  = 'M232 130 L162 130 Q152 130 152 100 Q152 130 142 130 L74 130'; // tooth in the middle of a word
-var TOOTH_ST = 'M196 100 Q200 130 181 130 L100 130';                          // tooth at the start of a word
+var BEND_IN  = 'M224 130 L162 130 Q152 130 152 100 Q152 130 142 130 L82 130'; // tooth in the middle of a word
+var TOOTH_ST = 'M196 100 Q200 130 181 130 L154 130';                          // tooth at the start of a word
+var BE_ALONE = 'M222 96 C226 122 216 130 198 130 L102 130 C84 130 76 120 78 98';
+var BE_END   = 'M262 130 L222 130 Q212 130 212 102 Q212 130 198 130 L106 130 C88 130 80 120 82 98';
 
-/* Hand-tuned letters from Lesson 1 (reviewed: alef, be) */
+/* Hand-tuned letters from Lesson 1 (reviewed: alef, be; native-speaker notes applied to dal, mim) */
 var STROKES = {
   alef: { alone:[ {d:'M150 30 L150 130'} ],
           start:[ {d:'M150 58 L150 130'}, {d:'M180 30 Q169 16 157 27 Q145 38 128 26', madda:true, at:0.8} ],
-          end:  [ {d:'M212 130 L162 130 Q150 130 150 118 L150 30', at:0.75} ] },
-  be:   { alone:[ {d:'M235 100 Q240 130 218 130 L82 130 Q62 130 62 106'}, {dots:[[150,160]]} ],
+          end:  [ {d:'M181 130 L162 130 Q150 130 150 118 L150 30', at:0.75} ] },
+  be:   { alone:[ {d:BE_ALONE}, {dots:[[150,160]]} ],
           start:[ {d:TOOTH_ST}, {dots:[[180,160]]} ],
           middle:[ {d:BEND_IN, at:0.85}, {dots:[[152,160]]} ],
-          end:  [ {d:'M262 130 L216 130 Q206 130 206 102 Q206 130 192 130 L92 130 Q68 130 68 106', at:0.7}, {dots:[[150,160]]} ] },
-  dal:  { alone:[ {d:'M128 62 L176 118 Q184 130 168 130 L112 130', at:0.3} ],
-          end:  [ {d:'M262 130 L192 130'}, {d:'M140 62 L184 118 Q190 130 176 130 L118 130', at:0.3} ] },
+          end:  [ {d:BE_END, at:0.7}, {dots:[[148,160]]} ] },
+  /* dal: handwritten like a triangle, one sharp corner on the line (print is rounder) */
+  dal:  { alone:[ {d:'M140 82 L180 130 L112 130', at:0.3} ],
+          end:  [ {d:'M262 130 L182 130 L142 82 L182 130 L112 130', at:0.55} ] },
   re:   { alone:[ {d:'M178 108 Q176 130 166 146 Q148 176 104 180', at:0.65} ],
           end:  [ {d:'M262 130 L180 130 Q170 132 164 146 Q148 176 104 180', at:0.75} ] },
-  mim:  { alone:[ {d:'M137 124 C137 100 165 100 165 118 C165 132 142 133 137 126 L137 200', at:0.85} ],
-          start:[ {d:'M137 124 C137 100 165 100 165 118 C165 130 146 131 137 130 L60 130', at:0.8} ],
-          middle:[ {d:'M262 130 L168 130 C168 106 136 106 136 122 C136 136 156 138 162 130 L50 130', at:0.86} ],
-          end:  [ {d:'M262 130 L168 130 C168 106 136 106 136 122 C136 136 156 138 160 130 L142 130 Q136 132 136 150 L136 200', at:0.9} ] },
-  nun:  { alone:[ {d:'M212 92 Q218 132 196 150 Q150 182 106 150 Q92 136 96 112'}, {dots:[[155,88]]} ],
-          start:[ {d:TOOTH_ST}, {dots:[[190,80]]} ],
-          middle:[ {d:BEND_IN, at:0.85}, {dots:[[152,78]]} ],
-          end:  [ {d:'M262 130 L212 130 Q216 146 198 158 Q152 186 110 156 Q96 144 100 120'}, {dots:[[155,98]]} ] }
+  /* mim: a small eye; alone and end run along the line before the tail drops */
+  mim:  { alone:[ {d:'M152 110 C154 102 158 97 165 97 C174 97 179 106 177 114 C174 123 161 125 150 120 L110 120 C100 120 96 126 96 136 L96 180', at:0.12} ],
+          start:[ {d:'M144 128 C157 132 175 130 178 119 C182 108 176 95 163 95 C152 95 149 106 143 120 C140 127 133 130 122 130 L60 130', at:0.3} ],
+          middle:[ {d:'M262 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 130 136 130 L50 130', at:0.4} ],
+          end:  [ {d:'M262 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 129 140 129 L110 130 C100 130 96 138 96 148 L96 180', at:0.36} ] },
+  nun:  { alone:[ {d:'M186 120 C194 154 184 182 150 182 C114 182 104 154 112 122'}, {dots:[[150,104]]} ],
+          start:[ {d:TOOTH_ST}, {dots:[[182,78]]} ],
+          middle:[ {d:BEND_IN, at:0.85}, {dots:[[146,78]]} ],
+          end:  [ {d:'M262 130 L206 130 C196 130 192 124 190 116 C196 152 186 182 152 182 C116 182 106 154 114 122', at:0.6}, {dots:[[152,104]]} ] }
 };
 
 /* Base shapes shared by letter families (no dots). DRAFT — to be reviewed. */
 var SHAPES = {
-  be: { alone:[ {d:'M235 100 Q240 130 218 130 L82 130 Q62 130 62 106'} ],
+  be: { alone:[ {d:BE_ALONE} ],
         start:[ {d:TOOTH_ST} ], middle:[ {d:BEND_IN, at:0.85} ],
-        end:[ {d:'M262 130 L216 130 Q206 130 206 102 Q206 130 192 130 L92 130 Q68 130 68 106', at:0.7} ] },
+        end:[ {d:BE_END, at:0.7} ] },
   dal: STROKES.dal,
   re:  STROKES.re,
-  jim: { alone:[ {d:'M112 94 Q146 82 182 98 L120 134 Q94 152 102 176 Q112 196 172 190', at:0.35} ],
-         start:[ {d:'M112 96 Q146 84 182 100 L128 130 L70 130', at:0.45} ],
-         middle:[ {d:'M262 130 L206 130 Q190 130 182 102 Q156 90 126 100 Q122 118 110 130 L50 130', at:0.9} ],
-         end:[ {d:'M262 130 L210 130 Q194 130 186 104 Q160 90 128 100 L170 126 Q112 146 112 174 Q116 196 172 190', at:0.55} ] },
-  sin: { alone:[ {d:'M236 100 Q238 130 226 130 Q214 130 214 110 Q214 130 202 130 Q190 130 190 110 Q190 132 178 142 Q154 164 118 158 Q92 152 90 128', at:0.8} ],
-         start:[ {d:'M222 100 Q224 130 212 130 Q200 130 200 110 Q200 130 188 130 Q176 130 176 110 Q176 130 164 130 L90 130', at:0.85} ],
-         middle:[ {d:'M262 130 L234 130 Q224 130 224 110 Q224 130 212 130 Q200 130 200 110 Q200 130 188 130 Q176 130 176 110 Q176 130 164 130 L70 130', at:0.88} ],
-         end:[ {d:'M262 130 L236 130 Q226 130 226 110 Q226 130 214 130 Q202 130 202 110 Q202 130 190 130 Q178 130 178 110 Q178 134 166 144 Q144 164 114 158 Q90 152 88 128', at:0.82} ] },
-  sad: { alone:[ {d:'M196 130 Q192 104 222 102 Q248 102 238 124 Q232 130 196 130 L186 130 Q176 130 176 110 Q176 134 164 144 Q142 162 112 156 Q90 150 88 128', at:0.8} ],
-         start:[ {d:'M196 130 Q192 104 222 102 Q248 102 238 124 Q232 130 196 130 L186 130 Q176 130 176 110 Q176 130 164 130 L80 130', at:0.88} ],
-         middle:[ {d:'M262 130 L190 130 Q186 104 216 102 Q242 102 232 124 Q226 130 194 130 L180 130 Q170 130 170 110 Q170 130 158 130 L70 130', at:0.9} ],
-         end:[ {d:'M262 130 L190 130 Q186 104 216 102 Q242 102 232 124 Q226 130 194 130 L180 130 Q170 130 170 110 Q170 134 158 144 Q136 162 108 156 Q88 150 86 128', at:0.85} ] },
-  ta:  { alone:[ {d:'M150 130 Q146 104 180 102 Q206 102 196 124 Q190 130 150 130 L112 130', at:0.92}, {d:'M152 36 L152 126'} ],
-         start:[ {d:'M150 130 Q146 104 180 102 Q206 102 196 124 Q190 130 150 130 L70 130', at:0.92}, {d:'M152 36 L152 126'} ],
-         middle:[ {d:'M262 130 L200 130 Q206 104 178 102 Q148 104 150 128 L150 130 L60 130', at:0.15}, {d:'M152 36 L152 126'} ],
-         end:[ {d:'M262 130 L200 130 Q206 104 178 102 Q148 104 150 128 L150 130 L112 130', at:0.15}, {d:'M152 36 L152 126'} ] },
-  eyn: { alone:[ {d:'M178 96 Q152 86 140 102 Q134 120 168 124 L118 140 Q94 156 102 178 Q112 196 168 190', at:0.5} ],
-         start:[ {d:'M180 98 Q154 88 142 104 Q136 124 168 130 L80 130', at:0.85} ],
-         middle:[ {d:'M262 130 L184 130 Q178 104 160 104 Q142 104 150 122 Q156 130 144 130 L60 130', at:0.88} ],
-         end:[ {d:'M262 130 L184 130 Q178 104 160 104 Q142 104 150 122 L116 140 Q94 156 102 178 Q112 196 168 190', at:0.15} ] },
-  fe:  { alone:[ {d:'M206 128 Q184 118 192 102 Q204 90 214 108 Q218 130 196 130 L86 130 Q64 130 64 106', at:0.7} ],
-         start:[ {d:'M206 128 Q184 118 192 102 Q204 90 214 108 Q218 130 196 130 L100 130', at:0.85} ],
-         middle:[ {d:'M262 130 L222 130 Q206 130 198 116 Q194 100 208 98 Q222 100 216 120 Q212 130 196 130 L80 130', at:0.88} ],
-         end:[ {d:'M262 130 L222 130 Q206 130 198 116 Q194 100 208 98 Q222 100 216 120 Q212 130 196 130 L86 130 Q64 130 64 106', at:0.75} ] },
-  qaf: { alone:[ {d:'M206 128 Q184 118 192 102 Q204 90 214 108 Q220 134 202 148 Q164 176 118 156 Q96 146 96 124', at:0.7} ],
-         end:[ {d:'M262 130 L222 130 Q206 130 198 116 Q194 100 208 98 Q222 100 218 120 Q220 136 202 150 Q164 176 118 156 Q96 146 96 124', at:0.75} ] },
-  kaf: { alone:[ {d:'M198 40 L204 120 Q206 130 194 130 L86 130 Q64 130 64 106', at:0.7}, {d:'M196 66 L152 90'} ],
-         start:[ {d:'M198 40 L204 122 Q206 130 194 130 L96 130', at:0.3}, {d:'M196 66 L152 90'} ],
-         middle:[ {d:'M262 130 L80 130', at:0.8}, {d:'M200 40 L204 126'}, {d:'M196 66 L152 90'} ],
-         end:[ {d:'M262 130 L86 130 Q64 130 64 106', at:0.7}, {d:'M200 40 L204 126'}, {d:'M196 66 L152 90'} ] },
-  gaf: { alone:[ {d:'M198 40 L204 120 Q206 130 194 130 L86 130 Q64 130 64 106', at:0.7}, {d:'M196 58 L152 82'}, {d:'M196 80 L152 104'} ],
-         start:[ {d:'M198 40 L204 122 Q206 130 194 130 L96 130', at:0.3}, {d:'M196 58 L152 82'}, {d:'M196 80 L152 104'} ],
-         middle:[ {d:'M262 130 L80 130', at:0.8}, {d:'M200 40 L204 126'}, {d:'M196 58 L152 82'}, {d:'M196 80 L152 104'} ],
-         end:[ {d:'M262 130 L86 130 Q64 130 64 106', at:0.7}, {d:'M200 40 L204 126'}, {d:'M196 58 L152 82'}, {d:'M196 80 L152 104'} ] },
+  /* jim: traced over the Vazirmatn outline. Head = small bump up, then down to the right-hand corner;
+     from the corner the pen turns back down-left (to the line, or into the bowl).
+     Joined forms follow print: connecting line up to the corner, lift, then the head from the left. */
+  jim: { alone:[ {d:'M108 86 C120 70 140 72 158 80 C170 86 180 90 190 93 C160 100 112 118 112 152 C112 182 160 180 190 170', at:0.2} ],
+         start:[ {d:'M110 92 C122 76 142 78 160 86 C172 92 182 95 190 98 C164 106 140 130 112 130 L60 130', at:0.22} ],
+         middle:[ {d:'M262 130 L210 130 C198 130 192 116 190 98'}, {d:'M110 92 C122 76 142 78 160 86 C172 92 182 95 190 98 C164 106 140 130 112 130 L50 130', at:0.2} ],
+         end:[ {d:'M262 130 L210 130 C198 130 192 112 190 93'}, {d:'M108 86 C120 70 140 72 158 80 C170 86 180 90 190 93 C160 100 112 118 112 152 C112 182 160 180 190 170', at:0.2} ] },
+  sin: { alone:[ {d:'M224 86 C224 114 220 130 208 130 C196 130 190 114 188 92 C188 114 184 130 168 130 C154 130 146 114 143 94 C148 154 134 172 108 172 C78 172 62 140 74 98', at:0.8} ],
+         start:[ {d:'M224 86 C224 114 220 130 208 130 C196 130 190 114 188 92 C188 114 184 130 168 130 C154 130 146 114 143 94 C143 118 138 130 124 130 L70 130', at:0.9} ],
+         middle:[ {d:'M262 130 L238 130 C228 130 225 112 224 92 C224 114 220 130 208 130 C196 130 190 114 188 92 C188 114 184 130 168 130 C154 130 146 114 143 94 C143 118 138 130 124 130 L50 130', at:0.92} ],
+         end:[ {d:'M262 130 L238 130 C228 130 225 112 224 92 C224 114 220 130 208 130 C196 130 190 114 188 92 C188 114 184 130 168 130 C154 130 146 114 143 94 C148 154 134 172 108 172 C78 172 62 140 74 98', at:0.82} ] },
+  sad: { alone:[ {d:'M158 128 C166 108 188 80 210 80 C232 80 240 106 230 122 C224 130 190 130 160 130 C150 130 144 118 142 100 C142 152 125 168 105 168 C80 168 66 142 74 102', at:0.12} ],
+         start:[ {d:'M158 128 C166 108 188 80 210 80 C232 80 240 106 230 122 C224 130 190 130 160 130 C150 130 144 118 142 100 C142 122 136 130 124 130 L70 130', at:0.14} ],
+         middle:[ {d:'M262 130 L160 130 C166 108 188 80 210 80 C232 80 240 106 230 122 C224 130 190 130 160 130 C150 130 144 118 142 100 C142 122 136 130 124 130 L50 130', at:0.34} ],
+         end:[ {d:'M262 130 L160 130 C166 108 188 80 210 80 C232 80 240 106 230 122 C224 130 190 130 160 130 C150 130 144 118 142 100 C142 152 125 168 105 168 C80 168 66 142 74 102', at:0.3} ] },
+  ta:  { alone:[ {d:'M136 128 C146 108 164 80 180 80 C202 80 208 106 198 122 C192 130 160 130 136 130 L106 130', at:0.2}, {d:'M132 30 L132 128'} ],
+         start:[ {d:'M136 128 C146 108 164 80 180 80 C202 80 208 106 198 122 C192 130 160 130 136 130 L60 130', at:0.16}, {d:'M132 30 L132 128'} ],
+         middle:[ {d:'M262 130 L136 130 C146 108 164 80 180 80 C202 80 208 106 198 122 C192 130 160 130 136 130 L50 130', at:0.42}, {d:'M132 30 L132 128'} ],
+         end:[ {d:'M262 130 L136 130 C146 108 164 80 180 80 C202 80 208 106 198 122 C192 130 160 130 136 130 L106 130', at:0.48}, {d:'M132 30 L132 128'} ] },
+  eyn: { alone:[ {d:'M178 78 C166 62 132 66 132 88 C132 104 150 110 172 110 C140 112 114 126 114 150 C114 180 160 180 188 170', at:0.6} ],
+         start:[ {d:'M178 78 C166 62 130 68 130 92 C130 112 150 122 176 118 C160 128 140 130 120 130 L70 130', at:0.2} ],
+         middle:[ {d:'M262 130 L200 130 C180 130 150 112 132 92 C122 80 134 78 152 78 C172 78 184 80 174 92 C156 112 126 130 104 130 L50 130', at:0.5} ],
+         end:[ {d:'M262 130 L200 130 C180 130 150 112 132 92 C122 80 134 78 152 78 C172 78 184 80 174 92 C160 112 114 124 114 152 C114 182 160 182 188 172', at:0.42} ] },
+  fe:  { alone:[ {d:'M198 92 C190 98 164 98 160 80 C157 62 172 56 182 56 C196 56 204 70 204 90 L204 112 C204 126 196 130 184 130 L112 130 C92 130 86 118 88 96', at:0.7} ],
+         start:[ {d:'M198 92 C190 98 164 98 160 80 C157 62 172 56 182 56 C196 56 204 70 204 90 L204 112 C204 126 196 130 184 130 L80 130', at:0.8} ],
+         middle:[ {d:'M262 130 L196 130 C176 130 160 122 150 112 C136 98 134 72 152 72 C170 72 170 98 156 112 C146 122 130 130 110 130 L50 130', at:0.9} ],
+         end:[ {d:'M262 130 L196 130 C176 130 160 122 150 112 C136 98 134 72 152 72 C170 72 170 98 156 112 C146 122 130 130 110 130 L96 130 C76 130 70 118 72 96', at:0.8} ] },
+  qaf: { alone:[ {d:'M186 114 C178 120 152 120 148 102 C145 84 158 78 168 78 C182 78 191 92 191 110 C192 140 176 158 150 158 C122 158 106 136 112 98', at:0.75} ],
+         end:[ {d:'M262 130 L214 130 C202 130 194 122 186 114 C178 120 152 120 148 102 C145 84 158 78 168 78 C182 78 191 92 191 110 C192 140 176 158 150 158 C122 158 106 136 112 98', at:0.8} ] },
+  kaf: { alone:[ {d:'M156 62 C176 76 204 96 202 112 C200 128 184 130 168 130 L112 130 C92 130 86 118 88 96', at:0.25}, {d:'M212 38 L156 62'} ],
+         start:[ {d:'M156 62 C176 76 204 96 202 112 C200 128 184 130 168 130 L80 130', at:0.25}, {d:'M212 38 L156 62'} ],
+         middle:[ {d:'M262 130 L202 130 C192 126 174 88 156 62 C170 84 182 108 176 120 C172 128 160 130 146 130 L50 130', at:0.3}, {d:'M212 38 L156 62'} ],
+         end:[ {d:'M262 130 L202 130 C192 126 174 88 156 62 C170 84 182 108 176 120 C172 128 160 130 146 130 L112 130 C92 130 86 118 88 96', at:0.28}, {d:'M212 38 L156 62'} ] },
+  gaf: { alone:[ {d:'M156 62 C176 76 204 96 202 112 C200 128 184 130 168 130 L112 130 C92 130 86 118 88 96', at:0.25}, {d:'M212 38 L156 62'}, {d:'M206 14 L160 34'} ],
+         start:[ {d:'M156 62 C176 76 204 96 202 112 C200 128 184 130 168 130 L80 130', at:0.25}, {d:'M212 38 L156 62'}, {d:'M206 14 L160 34'} ],
+         middle:[ {d:'M262 130 L202 130 C192 126 174 88 156 62 C170 84 182 108 176 120 C172 128 160 130 146 130 L50 130', at:0.3}, {d:'M212 38 L156 62'}, {d:'M206 14 L160 34'} ],
+         end:[ {d:'M262 130 L202 130 C192 126 174 88 156 62 C170 84 182 108 176 120 C172 128 160 130 146 130 L112 130 C92 130 86 118 88 96', at:0.28}, {d:'M212 38 L156 62'}, {d:'M206 14 L160 34'} ] },
   lam: { alone:[ {d:'M200 30 L200 122 Q200 152 168 162 Q128 172 104 150 Q92 138 96 118', at:0.3} ],
          start:[ {d:'M180 30 L180 122 Q180 130 168 130 L96 130', at:0.3} ],
-         middle:[ {d:'M262 130 L70 130', at:0.8}, {d:'M180 30 L180 128'} ],
-         end:[ {d:'M262 130 L204 130'}, {d:'M200 30 L200 122 Q200 152 168 162 Q128 172 104 150 Q92 138 96 118', at:0.3} ] },
-  vav: { alone:[ {d:'M188 128 Q168 120 174 104 Q184 92 198 104 Q206 118 198 136 Q184 164 140 178', at:0.8} ],
-         end:[ {d:'M262 130 L208 130 Q194 130 188 118 Q180 100 196 98 Q210 98 206 120 Q200 150 148 176', at:0.85} ] },
-  he:  { alone:[ {d:'M160 92 Q126 96 128 120 Q132 138 160 134 Q186 128 180 108 Q174 92 160 92', at:0.3} ],
-         start:[ {d:'M170 84 Q138 104 146 126 Q152 136 180 131 Q200 126 190 108 Q180 94 166 112 Q158 126 146 130 L90 130', at:0.93} ],
-         middle:[ {d:'M262 130 L180 130 Q194 112 172 104 Q152 104 160 128 Q164 148 152 154 Q138 154 146 130 L70 130', at:0.92} ],
-         end:[ {d:'M262 130 L180 130 Q156 130 154 112 Q156 92 176 98 Q194 106 178 128', at:0.25} ] },
-  ye:  { alone:[ {d:'M196 92 Q178 92 176 106 Q176 120 200 126 Q224 134 206 150 Q178 170 128 162 Q100 156 96 134', at:0.75} ],
-         end:[ {d:'M262 130 L216 130 Q204 130 204 142 Q202 154 184 160 Q154 168 124 160 Q100 152 98 132', at:0.7} ] }
+         middle:[ {d:'M262 130 L180 130 L180 30 L180 130 L70 130', at:0.33} ],
+         end:[ {d:'M262 130 L200 130 L200 30 L200 122 Q200 152 168 162 Q128 172 104 150 Q92 138 96 118', at:0.25} ] },
+  vav: { alone:[ {d:'M166 120 C158 127 132 127 129 108 C126 92 138 85 148 85 C162 85 170 98 170 114 C170 140 152 156 128 164', at:0.8} ],
+         end:[ {d:'M262 130 L196 130 C176 130 158 126 148 120 C130 108 130 85 148 85 C164 85 171 98 171 114 C171 140 152 156 128 164', at:0.85} ] },
+  he:  { alone:[ {d:'M146 68 C160 80 174 90 176 104 C178 118 168 128 152 128 C140 128 128 124 126 108 C124 96 132 80 146 68', at:0.25} ],
+         start:[ {d:'M142 66 C170 76 196 96 192 114 C190 128 172 130 156 130 C136 130 118 116 118 98 C118 80 130 70 142 70 C156 72 160 98 148 114 C142 124 130 130 116 130 L70 130', at:0.12} ],
+         /* school hand: a "v" below the line (like the digit ۷), not the two-loop shape most fonts show */
+         middle:[ {d:'M262 130 L180 130 Q174 130 170 137 L152 166 L134 137 Q130 130 124 130 L50 130', at:0.42} ],
+         end:[ {d:'M262 130 L184 130 C174 130 168 100 162 62 L163 71 C142 76 122 88 124 102 C126 118 148 122 168 112', at:0.45} ] },
+  ye:  { alone:[ {d:'M188 110 C178 100 158 106 158 122 C158 134 172 138 186 140 C200 142 202 158 192 168 C178 182 152 186 136 182 C114 176 106 152 114 124', at:0.75} ],
+         end:[ {d:'M219 130 L176 130 C162 130 160 142 176 144 C198 146 204 164 190 176 C176 188 148 190 132 184 C110 176 102 150 110 122', at:0.75} ] }
 };
 
 /* Where dots go for each shape and position: x, y above (up), y below (dn) */
 var ANCHOR = {
-  be:  { alone:{x:150,up:104,dn:160}, start:{x:186,up:80,dn:160}, middle:{x:152,up:80,dn:160}, end:{x:150,up:108,dn:160} },
-  dal: { alone:{x:124,up:42}, end:{x:136,up:42} },
+  be:  { alone:{x:150,up:88,dn:160}, start:{x:186,up:80,dn:160}, middle:{x:152,up:80,dn:160}, end:{x:147,up:88,dn:160} },
+  dal: { alone:{x:136,up:60}, end:{x:136,up:58} },
   re:  { alone:{x:184,up:88}, end:{x:170,up:104} },
-  jim: { alone:{x:142,dn:156,up:66}, start:{x:142,dn:156,up:70}, middle:{x:152,dn:154,up:76}, end:{x:146,dn:162,up:76} },
-  sin: { alone:{x:212,up:82}, start:{x:199,up:82}, middle:{x:200,up:82}, end:{x:202,up:82} },
-  sad: { alone:{x:218,up:80}, start:{x:218,up:80}, middle:{x:212,up:80}, end:{x:212,up:80} },
-  ta:  { alone:{x:184,up:82}, start:{x:184,up:82}, middle:{x:182,up:82}, end:{x:182,up:82} },
-  eyn: { alone:{x:160,up:72}, start:{x:162,up:74}, middle:{x:160,up:82}, end:{x:160,up:82} },
-  fe:  { alone:{x:204,up:76}, start:{x:204,up:76}, middle:{x:208,up:76}, end:{x:208,up:76} },
-  qaf: { alone:{x:204,up:76}, end:{x:208,up:76} }
+  jim: { alone:{x:158,dn:140,up:54}, start:{x:150,dn:156,up:58}, middle:{x:150,dn:156,up:58}, end:{x:152,dn:140,up:54} },
+  sin: { alone:{x:186,up:62}, start:{x:186,up:62}, middle:{x:186,up:62}, end:{x:186,up:62} },
+  sad: { alone:{x:204,up:56}, start:{x:204,up:56}, middle:{x:204,up:56}, end:{x:204,up:56} },
+  ta:  { alone:{x:170,up:48}, start:{x:170,up:48}, middle:{x:170,up:48}, end:{x:170,up:48} },
+  eyn: { alone:{x:154,up:44}, start:{x:152,up:48}, middle:{x:152,up:56}, end:{x:152,up:56} },
+  fe:  { alone:{x:180,up:34}, start:{x:180,up:34}, middle:{x:152,up:50}, end:{x:152,up:50} },
+  qaf: { alone:{x:168,up:56}, end:{x:168,up:56} }
 };
 function dotGroup(n, x, y, below){
   if (n === 1) return [[x, y]];
@@ -932,7 +981,7 @@ var BUILD = {
   pe:   { shape:'be', n:3, below:true },
   te:   { shape:'be', n:2 },
   se:   { shape:'be', n:3 },
-  ye:   { shape:{ start:'be', middle:'be', alone:'ye', end:'ye' }, n:{ start:2, middle:2 }, below:true },
+  ye:   { shape:{ start:'be', middle:'be', alone:'ye', end:'ye' }, n:{ start:2, middle:2 }, below:true, x:{ middle:128 } },   // middle: dots past the tooth, to the left
   jim:  { shape:'jim', n:1, below:true },
   che:  { shape:'jim', n:3, below:true },
   he2:  { shape:'jim' },
@@ -965,19 +1014,1039 @@ function strokesFor(L, k){
   var steps = base.slice();
   if (n){
     var a = (ANCHOR[shape] || {})[pos] || { x:150, up:90, dn:160 };
-    steps.push({ dots: dotGroup(n, a.x, b.below ? a.dn : a.up, !!b.below) });
+    var x = b.x && b.x[pos] != null ? b.x[pos] : a.x;   // a letter can move its dots along the shape
+    steps.push({ dots: dotGroup(n, x, b.below ? a.dn : a.up, !!b.below) });
   }
   return steps;
 }
+
+/* Where each step's number badge goes. Tries spots around the stroke's start (or around a dot group)
+   and takes the first that stays clear of dots, other badges, direction arrows and ink. */
+function badgeSpots(inks){
+  var R = 11, dots = [], pts = [], arrows = [], placed = [];
+  inks.forEach(function(el, i){
+    if (el.tagName === 'path'){
+      var len = el.getTotalLength();
+      for (var d = 0; d <= len; d += 5){ var q = el.getPointAtLength(d); pts.push({ x:q.x, y:q.y, i:i, d:d }); }
+      var a = el.getPointAtLength(len * (+el.getAttribute('data-at') || 0.5)); arrows.push({ x:a.x, y:a.y });
+    } else {
+      Array.prototype.forEach.call(el.querySelectorAll('circle'), function(c){ dots.push({ x:+c.getAttribute('cx'), y:+c.getAttribute('cy') }); });
+    }
+  });
+  function near(a, b, r){ var dx = a.x - b.x, dy = a.y - b.y; return dx*dx + dy*dy < r*r; }
+  function cost(c, i){
+    if (c.x < 13 || c.x > 287 || c.y < 13 || c.y > 207) return 1e6;
+    var k = 0;
+    dots.forEach(function(d){ if (near(c, d, R + 8 + 3)) k += 1000; });
+    placed.forEach(function(b){ if (near(c, b, 2*R + 1)) k += 1000; });
+    arrows.forEach(function(a){ if (near(c, a, R + 13)) k += 200; });
+    pts.forEach(function(q){ if (q.i === i && q.d < 26) return; if (near(c, q, R + 4 + 2)) k += 10; });
+    return k;
+  }
+  var DIRS = [[0,-1],[0.7,-0.7],[1,0],[-0.7,-0.7],[-1,0],[0.7,0.7],[0,1],[-0.7,0.7]];
+  return inks.map(function(el, i){
+    var cands = [];
+    if (el.tagName === 'path'){
+      var p0 = el.getPointAtLength(0);
+      [20, 30, 42].forEach(function(r){ DIRS.forEach(function(v){ cands.push({ x:p0.x + v[0]*r, y:p0.y + v[1]*r }); }); });
+    } else {
+      var x0 = 999, x1 = -999, y0 = 999, y1 = -999;
+      Array.prototype.forEach.call(el.querySelectorAll('circle'), function(c){
+        var x = +c.getAttribute('cx'), y = +c.getAttribute('cy');
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      });
+      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      [24, 34, 46].forEach(function(g){
+        cands.push({ x:x0 - g, y:cy }, { x:x1 + g, y:cy }, { x:cx, y:y0 - g }, { x:cx, y:y1 + g },
+                   { x:x0 - g*0.8, y:y0 - g*0.8 }, { x:x1 + g*0.8, y:y0 - g*0.8 }, { x:x0 - g*0.8, y:y1 + g*0.8 }, { x:x1 + g*0.8, y:y1 + g*0.8 });
+      });
+    }
+    var best = cands[0], bc = Infinity;
+    cands.forEach(function(c, n){ var k = cost(c, i) + n * 0.01; if (k < bc){ bc = k; best = c; } });
+    best.cost = bc; placed.push(best); return best;
+  });
+}
+
+/* Tips shown on the writing sheet where the handwritten shape differs from the printed letter above it,
+   or where there is more than one accepted way. Keyed by letter id, or by the shared base shape. */
+var WTIPS = {
+  dal: { all:'Handwriting: like a triangle, with one sharp corner on the line. Print shows a softer bend.' },
+  mim: { alone:'Another common way: start the loop below the line and go round anticlockwise, then the same tail.',
+         start:'Another common way: make the loop below the line.',
+         middle:'One loop in a single stroke, a bit like a handwritten f.' },
+  nun: { alone:'Handwriting: the bowl hangs below the line. Only the two tips and the dot are above it.',
+         end:'Handwriting: the bowl hangs below the line. Only the two tips and the dot are above it.' },
+  ye:  { alone:'Handwriting: the letter sits lower than in print, with the bowl below the line.',
+         end:'Handwriting: the bowl is round and hangs below the line, finishing just above it.' },
+  he:  { alone:'Drawn clockwise, starting at the top.',
+         middle:'Handwriting uses this "v" below the line. Print shows two loops ('+fi('ـهـ')+'), which are rarely written by hand.' },
+  jim: { middle:'Stroke 1 is the join from the previous letter. Lift the pen, then write the head from the left. Some writers keep the pen down instead.',
+         end:'Stroke 1 is the join from the previous letter. Lift the pen, then write the head from the left. Some writers keep the pen down instead.' },
+  kaf: { all:'The flag on top is written last.' },
+  gaf: { all:'The two flags on top are written last.' },
+  ta:  { all:'Loop first, then the upright from the top down.' }
+};
+function writeTip(L, k){
+  var pos = POS[k];
+  if (!L.joins){ if (pos === 'start') pos = 'alone'; if (pos === 'middle') pos = 'end'; }
+  var b = BUILD[L.id], shape = b ? (typeof b.shape === 'string' ? b.shape : b.shape[pos]) : null;
+  var t = WTIPS[L.id] || WTIPS[shape];
+  return t ? (t[pos] || t.all || '') : '';
+}
+
+/* Card numbers, shown in Developer mode (#12) so a card is easy to refer to.
+   Written by tools/number-cards.js: never edit, reorder or reuse a number; retired cards keep theirs. */
+var CARD_NUMS = {
+  "gram:g0": 1,
+  "sayc:say-salam-chetori": 2,
+  "sayc:say-khubam-to": 3,
+  "sayc:say-manham": 4,
+  "sayc:say-esm": 5,
+  "sayc:say-khodahafez": 6,
+  "sayq:say-salam-chetori": 7,
+  "sayq:say-khubam-to": 8,
+  "sayq:say-manham": 9,
+  "sayq:say-esm": 10,
+  "sayq:say-khodahafez": 11,
+  "say-salam-chetori": 12,
+  "say-khubam-to": 13,
+  "say-manham": 14,
+  "say-esm": 15,
+  "say-khodahafez": 16,
+  "sayc:say-baba": 17,
+  "sayc:say-ab": 18,
+  "sayc:say-nan": 19,
+  "sayc:say-maman": 20,
+  "sayq:say-baba": 21,
+  "sayq:say-ab": 22,
+  "sayq:say-nan": 23,
+  "sayq:say-maman": 24,
+  "intro:alef": 25,
+  "intro:be": 26,
+  "intro:dal": 27,
+  "quiz:sound:alef": 28,
+  "quiz:sound:be": 29,
+  "quiz:sound:dal": 30,
+  "intro:re": 31,
+  "intro:mim": 32,
+  "intro:nun": 33,
+  "quiz:sound:re": 34,
+  "quiz:sound:mim": 35,
+  "quiz:sound:nun": 36,
+  "quiz:pick:nun": 37,
+  "spot:alef": 38,
+  "spot:be": 39,
+  "spot:dal": 40,
+  "spot:re": 41,
+  "spot:mim": 42,
+  "spot:nun": 43,
+  "w0-l1": 44,
+  "w1-l1": 45,
+  "w2-l1": 46,
+  "w3-l1": 47,
+  "w4-l1": 48,
+  "w5-l1": 49,
+  "w6-l1": 50,
+  "w7-l1": 51,
+  "w8-l1": 52,
+  "w9-l1": 53,
+  "rd:rs-baba-ab": 54,
+  "rd:rs-baba-nan-dad": 55,
+  "rd:rs-maman-nan": 56,
+  "gram:g1": 57,
+  "L-alef": 58,
+  "L-be": 59,
+  "L-dal": 60,
+  "L-re": 61,
+  "L-mim": 62,
+  "L-nun": 63,
+  "say-baba": 64,
+  "say-ab": 65,
+  "say-nan": 66,
+  "say-maman": 67,
+  "sayc:say-man": 68,
+  "sayc:say-mamnun-short": 69,
+  "sayc:say-badnabud": 70,
+  "sayc:say-baba-amad": 71,
+  "sayq:say-man": 72,
+  "sayq:say-mamnun-short": 73,
+  "sayq:say-badnabud": 74,
+  "sayq:say-baba-amad": 75,
+  "intro:zebar": 76,
+  "intro:zir": 77,
+  "intro:pish": 78,
+  "quiz:sound:zebar": 79,
+  "quiz:sound:zir": 80,
+  "quiz:sound:pish": 81,
+  "quiz:pick:be": 82,
+  "intro:vav": 83,
+  "intro:ye": 84,
+  "quiz:sound:vav": 85,
+  "quiz:sound:ye": 86,
+  "spot:vav": 87,
+  "spot:ye": 88,
+  "w10-l2": 89,
+  "w11-l2": 90,
+  "w12-l2": 91,
+  "w13-l2": 92,
+  "w14-l2": 93,
+  "w15-l2": 94,
+  "w16-l2": 95,
+  "w17-l2": 96,
+  "w18-l2": 97,
+  "w19-l2": 98,
+  "w96-l2": 99,
+  "w97-l2": 100,
+  "w98-l2": 101,
+  "w99-l2": 102,
+  "w100-l2": 103,
+  "rd:rs-baba-nan": 104,
+  "rd:rs-man-nan": 105,
+  "rd:rs-madar-nan": 106,
+  "rd:rs-madar-birun": 107,
+  "rd:rs-baba-iran": 108,
+  "rd:rs-man-birun": 109,
+  "rd:p-food-2": 110,
+  "rd:p-home-3": 111,
+  "rd:p-ask-9": 112,
+  "rd:say-badnabud": 113,
+  "rd:say-baba-amad": 114,
+  "gram:g2": 115,
+  "L-zebar": 116,
+  "L-zir": 117,
+  "L-pish": 118,
+  "L-vav": 119,
+  "L-ye": 120,
+  "say-man": 121,
+  "say-mamnun-short": 122,
+  "say-badnabud": 123,
+  "say-baba-amad": 124,
+  "sayc:say-dotachay": 125,
+  "sayq:say-dotachay": 126,
+  "intro:n1": 127,
+  "intro:n2": 128,
+  "intro:n3": 129,
+  "quiz:sound:n1": 130,
+  "quiz:sound:n2": 131,
+  "quiz:sound:n3": 132,
+  "intro:n4": 133,
+  "intro:n5": 134,
+  "intro:n6": 135,
+  "quiz:sound:n4": 136,
+  "quiz:sound:n5": 137,
+  "quiz:sound:n6": 138,
+  "intro:n7": 139,
+  "intro:n8": 140,
+  "intro:n9": 141,
+  "quiz:sound:n7": 142,
+  "quiz:sound:n8": 143,
+  "quiz:sound:n9": 144,
+  "intro:n10": 145,
+  "intro:n0": 146,
+  "quiz:sound:n10": 147,
+  "quiz:sound:n0": 148,
+  "math-c3": 149,
+  "w68-l8": 150,
+  "w69-l8": 151,
+  "w70-l8": 152,
+  "w71-l8": 153,
+  "w72-l8": 154,
+  "w73-l8": 155,
+  "w74-l8": 156,
+  "w75-l8": 157,
+  "w76-l8": 158,
+  "w77-l8": 159,
+  "gram:g3": 160,
+  "L-n1": 161,
+  "L-n2": 162,
+  "L-n3": 163,
+  "L-n4": 164,
+  "L-n5": 165,
+  "L-n6": 166,
+  "L-n7": 167,
+  "L-n8": 168,
+  "L-n9": 169,
+  "L-n10": 170,
+  "L-n0": 171,
+  "say-dotachay": 172,
+  "sayc:say-salam": 173,
+  "sayc:say-mersi": 174,
+  "sayq:say-salam": 175,
+  "sayq:say-mersi": 176,
+  "intro:te": 177,
+  "intro:pe": 178,
+  "intro:ze": 179,
+  "quiz:sound:te": 180,
+  "quiz:pick:te": 181,
+  "quiz:sound:pe": 182,
+  "quiz:pick:pe": 183,
+  "quiz:sound:ze": 184,
+  "quiz:pick:ze": 185,
+  "quiz:pick:re": 186,
+  "intro:sin": 187,
+  "intro:shin": 188,
+  "intro:lam": 189,
+  "quiz:sound:sin": 190,
+  "quiz:pick:sin": 191,
+  "quiz:sound:shin": 192,
+  "quiz:pick:shin": 193,
+  "quiz:sound:lam": 194,
+  "spot:te": 195,
+  "spot:pe": 196,
+  "spot:ze": 197,
+  "spot:sin": 198,
+  "spot:shin": 199,
+  "spot:lam": 200,
+  "w20-l3": 201,
+  "w21-l3": 202,
+  "w22-l3": 203,
+  "w23-l3": 204,
+  "w24-l3": 205,
+  "w25-l3": 206,
+  "w26-l3": 207,
+  "w27-l3": 208,
+  "w28-l3": 209,
+  "w29-l3": 210,
+  "rd:rs-sib": 211,
+  "rd:rs-shab": 212,
+  "rd:rs-pul": 213,
+  "rd:rs-salam-baba": 214,
+  "rd:p-me-1": 215,
+  "rd:p-me-4": 216,
+  "rd:p-home-5": 217,
+  "rd:p-home-6": 218,
+  "rd:say-esm": 219,
+  "gram:g4": 220,
+  "L-te": 221,
+  "L-pe": 222,
+  "L-ze": 223,
+  "L-sin": 224,
+  "L-shin": 225,
+  "L-lam": 226,
+  "say-salam": 227,
+  "say-mersi": 228,
+  "sayc:say-bale": 229,
+  "sayc:say-na": 230,
+  "sayc:say-moshkeli": 231,
+  "sayc:say-yekam": 232,
+  "sayq:say-bale": 233,
+  "sayq:say-na": 234,
+  "sayq:say-moshkeli": 235,
+  "sayq:say-yekam": 236,
+  "intro:kaf": 237,
+  "intro:gaf": 238,
+  "intro:he": 239,
+  "quiz:sound:kaf": 240,
+  "quiz:pick:kaf": 241,
+  "quiz:sound:gaf": 242,
+  "quiz:pick:gaf": 243,
+  "quiz:sound:he": 244,
+  "intro:fe": 245,
+  "intro:qaf": 246,
+  "quiz:sound:fe": 247,
+  "quiz:pick:fe": 248,
+  "quiz:sound:qaf": 249,
+  "quiz:pick:qaf": 250,
+  "spot:kaf": 251,
+  "spot:gaf": 252,
+  "spot:he": 253,
+  "spot:fe": 254,
+  "spot:qaf": 255,
+  "w30-l4": 256,
+  "w31-l4": 257,
+  "w32-l4": 258,
+  "w33-l4": 259,
+  "w34-l4": 260,
+  "w35-l4": 261,
+  "w36-l4": 262,
+  "w37-l4": 263,
+  "w38-l4": 264,
+  "w39-l4": 265,
+  "rd:p-greet-9": 266,
+  "rd:p-me-7": 267,
+  "rd:p-me-8": 268,
+  "rd:p-food-7": 269,
+  "rd:p-food-8": 270,
+  "rd:p-home-2": 271,
+  "rd:p-home-7": 272,
+  "rd:p-time-1": 273,
+  "rd:p-time-2": 274,
+  "rd:p-time-4": 275,
+  "rd:p-time-9": 276,
+  "rd:p-ask-2": 277,
+  "rd:p-ask-3": 278,
+  "rd:p-ask-6": 279,
+  "rd:say-bistsalame": 280,
+  "rd:say-moshkeli": 281,
+  "rd:say-yekam": 282,
+  "gram:g5": 283,
+  "L-kaf": 284,
+  "L-gaf": 285,
+  "L-he": 286,
+  "L-fe": 287,
+  "L-qaf": 288,
+  "say-bale": 289,
+  "say-na": 290,
+  "say-moshkeli": 291,
+  "say-yekam": 292,
+  "sayc:say-mamnun": 293,
+  "sayc:say-bebakhshid": 294,
+  "sayq:say-mamnun": 295,
+  "sayq:say-bebakhshid": 296,
+  "intro:jim": 297,
+  "intro:che": 298,
+  "intro:khe": 299,
+  "quiz:sound:jim": 300,
+  "quiz:pick:jim": 301,
+  "quiz:sound:che": 302,
+  "quiz:pick:che": 303,
+  "quiz:sound:khe": 304,
+  "quiz:pick:khe": 305,
+  "intro:he2": 306,
+  "intro:eyn": 307,
+  "intro:gheyn": 308,
+  "quiz:sound:he2": 309,
+  "quiz:pick:he2": 310,
+  "quiz:sound:eyn": 311,
+  "quiz:pick:eyn": 312,
+  "quiz:sound:gheyn": 313,
+  "quiz:pick:gheyn": 314,
+  "spot:jim": 315,
+  "spot:che": 316,
+  "spot:khe": 317,
+  "spot:he2": 318,
+  "spot:eyn": 319,
+  "spot:gheyn": 320,
+  "w40-l5": 321,
+  "w41-l5": 322,
+  "w42-l5": 323,
+  "w43-l5": 324,
+  "w44-l5": 325,
+  "w45-l5": 326,
+  "w46-l5": 327,
+  "w47-l5": 328,
+  "w48-l5": 329,
+  "w49-l5": 330,
+  "rd:p-greet-2": 331,
+  "rd:p-greet-5": 332,
+  "rd:p-greet-6": 333,
+  "rd:p-greet-7": 334,
+  "rd:p-me-2": 335,
+  "rd:p-me-3": 336,
+  "rd:p-me-5": 337,
+  "rd:p-me-6": 338,
+  "rd:p-me-9": 339,
+  "rd:p-me-10": 340,
+  "rd:p-food-4": 341,
+  "rd:p-food-5": 342,
+  "rd:p-food-9": 343,
+  "rd:p-home-1": 344,
+  "rd:p-home-4": 345,
+  "rd:p-home-8": 346,
+  "rd:p-home-9": 347,
+  "rd:p-time-3": 348,
+  "rd:p-time-5": 349,
+  "rd:p-time-6": 350,
+  "rd:p-time-7": 351,
+  "rd:p-time-8": 352,
+  "rd:p-time-10": 353,
+  "rd:p-ask-1": 354,
+  "rd:p-ask-4": 355,
+  "rd:p-ask-5": 356,
+  "rd:p-ask-7": 357,
+  "rd:p-ask-8": 358,
+  "rd:say-manham": 359,
+  "rd:say-dotachay": 360,
+  "rd:say-esmet": 361,
+  "rd:say-mamnun": 362,
+  "rd:say-shab": 363,
+  "rd:say-chandsal": 364,
+  "gram:g6": 365,
+  "L-jim": 366,
+  "L-che": 367,
+  "L-khe": 368,
+  "L-he2": 369,
+  "L-eyn": 370,
+  "L-gheyn": 371,
+  "say-mamnun": 372,
+  "say-bebakhshid": 373,
+  "sayc:say-tochetori": 374,
+  "sayc:say-sobh": 375,
+  "sayc:say-shab": 376,
+  "sayq:say-tochetori": 377,
+  "sayq:say-sobh": 378,
+  "sayq:say-shab": 379,
+  "intro:se": 380,
+  "intro:sad": 381,
+  "intro:ta": 382,
+  "quiz:sound:se": 383,
+  "quiz:pick:se": 384,
+  "quiz:sound:sad": 385,
+  "quiz:sound:ta": 386,
+  "intro:zal": 387,
+  "intro:zad": 388,
+  "intro:za": 389,
+  "intro:zhe": 390,
+  "quiz:sound:zal": 391,
+  "quiz:pick:zal": 392,
+  "quiz:sound:zad": 393,
+  "quiz:pick:zad": 394,
+  "quiz:sound:za": 395,
+  "quiz:pick:za": 396,
+  "quiz:sound:zhe": 397,
+  "quiz:pick:zhe": 398,
+  "quiz:pick:dal": 399,
+  "spot:se": 400,
+  "spot:sad": 401,
+  "spot:ta": 402,
+  "spot:zal": 403,
+  "spot:zad": 404,
+  "spot:za": 405,
+  "spot:zhe": 406,
+  "w50-l6": 407,
+  "w51-l6": 408,
+  "w52-l6": 409,
+  "w53-l6": 410,
+  "w54-l6": 411,
+  "w55-l6": 412,
+  "w56-l6": 413,
+  "w57-l6": 414,
+  "w58-l6": 415,
+  "w59-l6": 416,
+  "rd:p-greet-1": 417,
+  "rd:p-greet-3": 418,
+  "rd:p-greet-4": 419,
+  "rd:p-greet-8": 420,
+  "rd:p-food-1": 421,
+  "rd:p-food-3": 422,
+  "rd:p-food-6": 423,
+  "rd:p-food-10": 424,
+  "rd:p-ask-10": 425,
+  "rd:say-salam-chetori": 426,
+  "rd:say-khubam-to": 427,
+  "rd:say-tochetori": 428,
+  "rd:say-halet": 429,
+  "rd:say-halshoma": 430,
+  "rd:say-sobh": 431,
+  "rd:say-balelotfan": 432,
+  "gram:g7": 433,
+  "L-se": 434,
+  "L-sad": 435,
+  "L-ta": 436,
+  "L-zal": 437,
+  "L-zad": 438,
+  "L-za": 439,
+  "L-zhe": 440,
+  "say-tochetori": 441,
+  "say-sobh": 442,
+  "say-shab": 443,
+  "sayc:say-lotfan": 444,
+  "sayc:say-balelotfan": 445,
+  "sayc:say-esmet": 446,
+  "sayc:say-halet": 447,
+  "sayq:say-lotfan": 448,
+  "sayq:say-balelotfan": 449,
+  "sayq:say-esmet": 450,
+  "sayq:say-halet": 451,
+  "intro:tashdid": 452,
+  "intro:hamze": 453,
+  "quiz:read:tashdid": 454,
+  "quiz:read:hamze": 455,
+  "quiz:pick:sad": 456,
+  "quiz:pick:ta": 457,
+  "intro:khva": 458,
+  "intro:tanvin": 459,
+  "quiz:read:khva": 460,
+  "quiz:read:tanvin": 461,
+  "w60-l7": 462,
+  "w61-l7": 463,
+  "w62-l7": 464,
+  "w63-l7": 465,
+  "w64-l7": 466,
+  "w65-l7": 467,
+  "w66-l7": 468,
+  "w67-l7": 469,
+  "gram:g8": 470,
+  "L-tashdid": 471,
+  "L-hamze": 472,
+  "L-khva": 473,
+  "L-tanvin": 474,
+  "say-lotfan": 475,
+  "say-balelotfan": 476,
+  "say-esmet": 477,
+  "say-halet": 478,
+  "sayc:say-chandsal": 479,
+  "sayc:say-bistsalame": 480,
+  "sayc:say-halshoma": 481,
+  "sayq:say-chandsal": 482,
+  "sayq:say-bistsalame": 483,
+  "sayq:say-halshoma": 484,
+  "intro:n11": 485,
+  "intro:n12": 486,
+  "intro:n13": 487,
+  "quiz:sound:n11": 488,
+  "quiz:sound:n12": 489,
+  "quiz:sound:n13": 490,
+  "intro:n14": 491,
+  "intro:n15": 492,
+  "intro:n16": 493,
+  "quiz:sound:n14": 494,
+  "quiz:sound:n15": 495,
+  "quiz:sound:n16": 496,
+  "intro:n17": 497,
+  "intro:n18": 498,
+  "intro:n19": 499,
+  "quiz:sound:n17": 500,
+  "quiz:sound:n18": 501,
+  "quiz:sound:n19": 502,
+  "math-c9": 503,
+  "w78-l9": 504,
+  "w79-l9": 505,
+  "w80-l9": 506,
+  "w81-l9": 507,
+  "w82-l9": 508,
+  "w83-l9": 509,
+  "w84-l9": 510,
+  "w85-l9": 511,
+  "gram:g9": 512,
+  "L-n11": 513,
+  "L-n12": 514,
+  "L-n13": 515,
+  "L-n14": 516,
+  "L-n15": 517,
+  "L-n16": 518,
+  "L-n17": 519,
+  "L-n18": 520,
+  "L-n19": 521,
+  "say-chandsal": 522,
+  "say-bistsalame": 523,
+  "say-halshoma": 524,
+  "v-salam": 525,
+  "v-salam:r": 526,
+  "v-khodahafez": 527,
+  "v-khodahafez:r": 528,
+  "v-mersi": 529,
+  "v-mersi:r": 530,
+  "v-moteshakkeram": 531,
+  "v-moteshakkeram:r": 532,
+  "v-lotfan": 533,
+  "v-lotfan:r": 534,
+  "v-bale": 535,
+  "v-bale:r": 536,
+  "v-na": 537,
+  "v-na:r": 538,
+  "v-are": 539,
+  "v-are:r": 540,
+  "v-bashe": 541,
+  "v-bashe:r": 542,
+  "v-bebakhshid": 543,
+  "v-bebakhshid:r": 544,
+  "v-sobhbekheyr": 545,
+  "v-sobhbekheyr:r": 546,
+  "v-shabbekheyr": 547,
+  "v-shabbekheyr:r": 548,
+  "v-khoshamadid": 549,
+  "v-khoshamadid:r": 550,
+  "v-esm": 551,
+  "v-esm:r": 552,
+  "v-khub": 553,
+  "v-khub:r": 554,
+  "p-greet-1": 555,
+  "c-p-greet-1": 556,
+  "p-greet-2": 557,
+  "c-p-greet-2": 558,
+  "p-greet-3": 559,
+  "c-p-greet-3": 560,
+  "p-greet-4": 561,
+  "c-p-greet-4": 562,
+  "p-greet-5": 563,
+  "c-p-greet-5": 564,
+  "p-greet-6": 565,
+  "p-greet-7": 566,
+  "p-greet-8": 567,
+  "c-p-greet-8": 568,
+  "p-greet-9": 569,
+  "c-p-greet-9": 570,
+  "p-greet-10": 571,
+  "p-greet-11": 572,
+  "gram:g10": 573,
+  "v-madar": 574,
+  "v-madar:r": 575,
+  "v-pedar": 576,
+  "v-pedar:r": 577,
+  "v-maman": 578,
+  "v-maman:r": 579,
+  "v-baba": 580,
+  "v-baba:r": 581,
+  "v-baradar": 582,
+  "v-baradar:r": 583,
+  "v-khahar": 584,
+  "v-khahar:r": 585,
+  "v-bachche": 586,
+  "v-bachche:r": 587,
+  "v-pesar": 588,
+  "v-pesar:r": 589,
+  "v-dokhtar": 590,
+  "v-dokhtar:r": 591,
+  "v-mard": 592,
+  "v-mard:r": 593,
+  "v-zan": 594,
+  "v-zan:r": 595,
+  "v-dust": 596,
+  "v-dust:r": 597,
+  "v-khanevade": 598,
+  "v-khanevade:r": 599,
+  "v-pedarbozorg": 600,
+  "v-pedarbozorg:r": 601,
+  "v-madarbozorg": 602,
+  "v-madarbozorg:r": 603,
+  "p-me-1": 604,
+  "c-p-me-1": 605,
+  "p-me-2": 606,
+  "p-me-3": 607,
+  "c-p-me-3": 608,
+  "p-me-4": 609,
+  "c-p-me-4": 610,
+  "p-me-5": 611,
+  "c-p-me-5": 612,
+  "p-me-6": 613,
+  "c-p-me-6": 614,
+  "p-me-7": 615,
+  "c-p-me-7": 616,
+  "p-me-8": 617,
+  "p-me-9": 618,
+  "c-p-me-9": 619,
+  "p-me-10": 620,
+  "c-p-me-10": 621,
+  "gram:g11": 622,
+  "v-ab": 623,
+  "v-ab:r": 624,
+  "v-nan": 625,
+  "v-nan:r": 626,
+  "v-chay": 627,
+  "v-chay:r": 628,
+  "v-ghahve": 629,
+  "v-ghahve:r": 630,
+  "v-shir": 631,
+  "v-shir:r": 632,
+  "v-ghaza": 633,
+  "v-ghaza:r": 634,
+  "v-berenj": 635,
+  "v-berenj:r": 636,
+  "v-gusht": 637,
+  "v-gusht:r": 638,
+  "v-morgh": 639,
+  "v-morgh:r": 640,
+  "v-tokhmemorgh": 641,
+  "v-tokhmemorgh:r": 642,
+  "v-panir": 643,
+  "v-panir:r": 644,
+  "v-sib": 645,
+  "v-sib:r": 646,
+  "v-mive": 647,
+  "v-mive:r": 648,
+  "v-sabzi": 649,
+  "v-sabzi:r": 650,
+  "v-kabab": 651,
+  "v-kabab:r": 652,
+  "p-food-1": 653,
+  "c-p-food-1": 654,
+  "p-food-2": 655,
+  "c-p-food-2": 656,
+  "p-food-3": 657,
+  "c-p-food-3": 658,
+  "p-food-4": 659,
+  "c-p-food-4": 660,
+  "p-food-5": 661,
+  "c-p-food-5": 662,
+  "p-food-6": 663,
+  "c-p-food-6": 664,
+  "p-food-7": 665,
+  "c-p-food-7": 666,
+  "p-food-8": 667,
+  "p-food-9": 668,
+  "p-food-10": 669,
+  "gram:g12": 670,
+  "sayc:say-chande": 671,
+  "sayc:say-gerune": 672,
+  "sayq:say-chande": 673,
+  "sayq:say-gerune": 674,
+  "intro:n20": 675,
+  "intro:n30": 676,
+  "intro:n40": 677,
+  "quiz:sound:n20": 678,
+  "quiz:sound:n30": 679,
+  "quiz:sound:n40": 680,
+  "intro:n50": 681,
+  "intro:n60": 682,
+  "intro:n70": 683,
+  "quiz:sound:n50": 684,
+  "quiz:sound:n60": 685,
+  "quiz:sound:n70": 686,
+  "intro:n80": 687,
+  "intro:n90": 688,
+  "intro:n100": 689,
+  "quiz:sound:n80": 690,
+  "quiz:sound:n90": 691,
+  "quiz:sound:n100": 692,
+  "math-c13": 693,
+  "w86-l10": 694,
+  "w87-l10": 695,
+  "w88-l10": 696,
+  "w89-l10": 697,
+  "w90-l10": 698,
+  "w91-l10": 699,
+  "w92-l10": 700,
+  "w93-l10": 701,
+  "w94-l10": 702,
+  "w95-l10": 703,
+  "gram:g13": 704,
+  "L-n20": 705,
+  "L-n30": 706,
+  "L-n40": 707,
+  "L-n50": 708,
+  "L-n60": 709,
+  "L-n70": 710,
+  "L-n80": 711,
+  "L-n90": 712,
+  "L-n100": 713,
+  "say-chande": 714,
+  "say-gerune": 715,
+  "v-khane": 716,
+  "v-khane:r": 717,
+  "v-otagh": 718,
+  "v-otagh:r": 719,
+  "v-dar": 720,
+  "v-dar:r": 721,
+  "v-panjare": 722,
+  "v-panjare:r": 723,
+  "v-miz": 724,
+  "v-miz:r": 725,
+  "v-sandali": 726,
+  "v-sandali:r": 727,
+  "v-takht": 728,
+  "v-takht:r": 729,
+  "v-ketab": 730,
+  "v-ketab:r": 731,
+  "v-kif": 732,
+  "v-kif:r": 733,
+  "v-kafsh": 734,
+  "v-kafsh:r": 735,
+  "v-gushi": 736,
+  "v-gushi:r": 737,
+  "v-mashin": 738,
+  "v-mashin:r": 739,
+  "v-pul": 740,
+  "v-pul:r": 741,
+  "v-kelid": 742,
+  "v-kelid:r": 743,
+  "v-lebas": 744,
+  "v-lebas:r": 745,
+  "p-home-1": 746,
+  "c-p-home-1": 747,
+  "p-home-2": 748,
+  "c-p-home-2": 749,
+  "p-home-3": 750,
+  "c-p-home-3": 751,
+  "p-home-4": 752,
+  "c-p-home-4": 753,
+  "p-home-5": 754,
+  "c-p-home-5": 755,
+  "p-home-6": 756,
+  "c-p-home-6": 757,
+  "p-home-7": 758,
+  "c-p-home-7": 759,
+  "p-home-8": 760,
+  "p-home-9": 761,
+  "gram:g14": 762,
+  "v-shahr": 763,
+  "v-shahr:r": 764,
+  "v-khiyaban": 765,
+  "v-khiyaban:r": 766,
+  "v-madrese": 767,
+  "v-madrese:r": 768,
+  "v-kar": 769,
+  "v-kar:r": 770,
+  "v-bazar": 771,
+  "v-bazar:r": 772,
+  "v-ruz": 773,
+  "v-ruz:r": 774,
+  "v-shab": 775,
+  "v-shab:r": 776,
+  "v-sobh": 777,
+  "v-sobh:r": 778,
+  "v-emruz": 779,
+  "v-emruz:r": 780,
+  "v-farda": 781,
+  "v-farda:r": 782,
+  "v-diruz": 783,
+  "v-diruz:r": 784,
+  "v-saat": 785,
+  "v-saat:r": 786,
+  "v-hafte": 787,
+  "v-hafte:r": 788,
+  "v-mah": 789,
+  "v-mah:r": 790,
+  "v-sal": 791,
+  "v-sal:r": 792,
+  "p-time-1": 793,
+  "c-p-time-1": 794,
+  "p-time-2": 795,
+  "c-p-time-2": 796,
+  "p-time-3": 797,
+  "c-p-time-3": 798,
+  "p-time-4": 799,
+  "c-p-time-4": 800,
+  "p-time-5": 801,
+  "c-p-time-5": 802,
+  "p-time-6": 803,
+  "c-p-time-6": 804,
+  "p-time-7": 805,
+  "c-p-time-7": 806,
+  "p-time-8": 807,
+  "c-p-time-8": 808,
+  "p-time-9": 809,
+  "c-p-time-9": 810,
+  "p-time-10": 811,
+  "c-p-time-10": 812,
+  "gram:g15": 813,
+  "v-bozorg": 814,
+  "v-bozorg:r": 815,
+  "v-kuchak": 816,
+  "v-kuchak:r": 817,
+  "v-garm": 818,
+  "v-garm:r": 819,
+  "v-sard": 820,
+  "v-sard:r": 821,
+  "v-no": 822,
+  "v-no:r": 823,
+  "v-kohne": 824,
+  "v-kohne:r": 825,
+  "v-ghashang": 826,
+  "v-ghashang:r": 827,
+  "v-ziyad": 828,
+  "v-ziyad:r": 829,
+  "v-kam": 830,
+  "v-kam:r": 831,
+  "v-bad": 832,
+  "v-bad:r": 833,
+  "v-sefid": 834,
+  "v-sefid:r": 835,
+  "v-siyah": 836,
+  "v-siyah:r": 837,
+  "v-ghermez": 838,
+  "v-ghermez:r": 839,
+  "v-abi": 840,
+  "v-abi:r": 841,
+  "v-sabz": 842,
+  "v-sabz:r": 843,
+  "gram:g16": 844,
+  "v-raftan": 845,
+  "v-raftan:r": 846,
+  "v-amadan": 847,
+  "v-amadan:r": 848,
+  "v-khordan": 849,
+  "v-khordan:r": 850,
+  "v-nushidan": 851,
+  "v-nushidan:r": 852,
+  "v-khandan": 853,
+  "v-khandan:r": 854,
+  "v-neveshtan": 855,
+  "v-neveshtan:r": 856,
+  "v-didan": 857,
+  "v-didan:r": 858,
+  "v-goftan": 859,
+  "v-goftan:r": 860,
+  "v-dashtan": 861,
+  "v-dashtan:r": 862,
+  "v-kardan": 863,
+  "v-kardan:r": 864,
+  "v-khabidan": 865,
+  "v-khabidan:r": 866,
+  "v-danestan": 867,
+  "v-danestan:r": 868,
+  "v-khastan": 869,
+  "v-khastan:r": 870,
+  "v-karkardan": 871,
+  "v-karkardan:r": 872,
+  "v-harfzadan": 873,
+  "v-harfzadan:r": 874,
+  "gram:g17": 875,
+  "v-che": 876,
+  "v-che:r": 877,
+  "v-ki": 878,
+  "v-ki:r": 879,
+  "v-koja": 880,
+  "v-koja:r": 881,
+  "v-key": 882,
+  "v-key:r": 883,
+  "v-chera": 884,
+  "v-chera:r": 885,
+  "v-chetor": 886,
+  "v-chetor:r": 887,
+  "v-chand": 888,
+  "v-chand:r": 889,
+  "v-man": 890,
+  "v-man:r": 891,
+  "v-to": 892,
+  "v-to:r": 893,
+  "v-u": 894,
+  "v-u:r": 895,
+  "v-ma": 896,
+  "v-ma:r": 897,
+  "v-shoma": 898,
+  "v-shoma:r": 899,
+  "v-inja": 900,
+  "v-inja:r": 901,
+  "v-anja": 902,
+  "v-anja:r": 903,
+  "p-ask-1": 904,
+  "c-p-ask-1": 905,
+  "p-ask-2": 906,
+  "c-p-ask-2": 907,
+  "p-ask-3": 908,
+  "c-p-ask-3": 909,
+  "p-ask-4": 910,
+  "p-ask-5": 911,
+  "c-p-ask-5": 912,
+  "p-ask-6": 913,
+  "c-p-ask-6": 914,
+  "p-ask-7": 915,
+  "c-p-ask-7": 916,
+  "p-ask-8": 917,
+  "c-p-ask-8": 918,
+  "p-ask-9": 919,
+  "c-p-ask-9": 920,
+  "p-ask-10": 921,
+  "c-p-ask-10": 922,
+  "gram:g18": 923,
+  "tour:tour-letter": 924,
+  "tour:tour-quiz": 925,
+  "tour:tour-read": 926,
+  "tour:tour-grammar": 927,
+  "tour:tour-review": 928,
+  "tour:tour-print": 929,
+  "nums:n0+n1+n2": 930,
+  "nums:n3+n4+n5": 931,
+  "nums:n6+n7+n8": 932,
+  "nums:n9+n10": 933,
+  "nums:n11+n12+n13": 934,
+  "nums:n14+n15+n16": 935,
+  "nums:n17+n18+n19": 936,
+  "nums:n20+n30+n40": 937,
+  "nums:n50+n60+n70": 938,
+  "nums:n80+n90+n100": 939,
+  "digits": 940
+};
 
 /* =========================================================
    STATE (saved when the browser allows; demo works without)
    ========================================================= */
 var KEY = 'farsi.demo.v3';
-function freshState(keep){ keep = keep || {}; return { scheme:keep.scheme || 'default', vowels:keep.vowels !== false, unlockAll:!!keep.unlockAll,
+function freshState(keep){ keep = keep || {}; return { scheme:keep.scheme || 'default', vowels:keep.vowels !== false, dev:!!(keep.dev || keep.unlockAll),
   newPerDay:keep.newPerDay || 10, fade:keep.fade !== false, newLog:{ date:'', n:0 }, myWords:keep.myWords || [], done:{}, cards:{}, seen:{} }; }
 var S = load() || freshState();
-(function(){ var d = freshState(); for (var k in d) if (S[k] === undefined) S[k] = d[k]; })();
+(function(){ var d = freshState(S); for (var k in d) if (S[k] === undefined) S[k] = d[k]; delete S.unlockAll; })();   // unlockAll became Developer mode
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -991,6 +2060,14 @@ function tr(t){
 }
 function vow(fa){ return S.vowels ? fa : fa.replace(/[ً-ْٰ]/g,''); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+/* Letter shapes with the joining stroke (tatweel) at half length. The shape stays one piece of text, so it
+   joins correctly in every browser (splitting it into spans broke the joins in Safari); the free half of the
+   stroke is cropped off instead. ـ at the start of the text is on the right, at the end on the left. */
+function tj(f){
+  f = String(f);
+  var r = f.charAt(0) === 'ـ', l = f.length > 1 && f.charAt(f.length - 1) === 'ـ';
+  return r || l ? '<span class="tj'+(r ? ' tjr' : '')+(l ? ' tjl' : '')+'">'+f+'</span>' : f;
+}
 function onLine(html, cls){ return '<span class="ln"><span class="fa '+(cls||'')+'">'+html+'</span><i class="bm"></i><b class="bl"></b></span>'; }
 function placeLines(){
   Array.prototype.forEach.call(app.querySelectorAll('.ln'), function(el){
@@ -1030,7 +2107,7 @@ function todayKey(){ return new Date().toDateString(); }
 function newDoneToday(){ return S.newLog && S.newLog.date === todayKey() ? S.newLog.n : 0; }
 function newLeft(){ return Math.max(0, S.newPerDay - newDoneToday()); }
 function countNew(){ if (S.newLog.date !== todayKey()) S.newLog = { date:todayKey(), n:0 }; S.newLog.n++; }
-function wordsOpen(){ return S.unlockAll || isDone(LESSONS[5]); }
+function wordsOpen(){ return S.dev || isDone(LESSONS[5]); }
 function vocabById(id){ return VBY[id] || S.myWords.filter(function(w){ return w.id === id; })[0]; }
 /* New items in order: your own words, then each theme's words followed by the phrases that build on it */
 function newOrder(){
@@ -1084,7 +2161,7 @@ function makeCloze(P){
   return q;
 }
 function backlogged(){ return dueIds().length > BACKLOG; }
-function canPractise(id){ var Ls = lessonOfTheme(id); return id === 'mine' || S.unlockAll || (Ls && isDone(Ls)); }
+function canPractise(id){ var Ls = lessonOfTheme(id); return id === 'mine' || S.dev || (Ls && isDone(Ls)); }
 function learnedIn(list){ return list.filter(function(W){ return S.cards[W.id]; }).length; }
 function allPhrasesSeen(){ return learnedIn(PHRASES); }
 
@@ -1092,7 +2169,7 @@ function allPhrasesSeen(){ return learnedIn(PHRASES); }
    PROGRESS
    ========================================================= */
 function isDone(Ls){ return !!S.done[Ls.id]; }
-function isOpen(Ls){ return S.unlockAll || Ls.n === 0 || isDone(LESSONS[Ls.n - 1]); }
+function isOpen(Ls){ return S.dev || Ls.n === 0 || isDone(LESSONS[Ls.n - 1]); }
 function nextLesson(){ for (var i = 0; i < LESSONS.length; i++) if (!isDone(LESSONS[i])) return LESSONS[i]; return null; }
 function lettersLearned(){
   var n = 0; LESSONS.forEach(function(Ls){ if (isDone(Ls)) Ls.items.forEach(function(id){ if (!BY[id].kind) n++; }); }); return n;
@@ -1111,7 +2188,12 @@ function render(){
   // keep the scroll position when the same screen re-draws (e.g. toggling a setting)
   var keep = [];
   if (lastView === view.name) Array.prototype.forEach.call(app.querySelectorAll('.plain, .lessons'), function(el){ keep.push(el.scrollTop); });
-  app.innerHTML = VIEWS[view.name](view); lastRender = Date.now(); lastView = view.name; bind(); placeLines();
+  // zero: drawn as a dot (in text only, never inside tags). A number with a zero is kept in one
+  // left-to-right block, or the zero's box would break the digit order inside right-to-left text (۱۰ → ۰۱)
+  app.innerHTML = VIEWS[view.name](view).replace(/>([^<]*)</g, function(m, t){
+    return '>'+t.replace(/[۰-۹]*۰[۰-۹]*/g, function(n){ return '<span class="nr">'+n.replace(/۰/g, '<span class="zr" role="img" aria-label="۰"></span>')+'</span>'; })+'<';
+  });
+  lastRender = Date.now(); lastView = view.name; bind(); placeLines();
   if (keep.length) Array.prototype.forEach.call(app.querySelectorAll('.plain, .lessons'), function(el, i){ if (keep[i] != null) el.scrollTop = keep[i]; });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLines);
@@ -1121,14 +2203,95 @@ function bind(){
     el.addEventListener('click', function(e){ e.stopPropagation(); if (Date.now() - lastRender < 350) return; ACT[el.getAttribute('data-act')](el.getAttribute('data-arg')); });
   });
 }
+/* ---------- Card numbers (shown in Developer mode) ----------
+   Every card has a fixed number in src/cardnums.js, so it can be referred to when reviewing content.
+   A card is one kind of screen for one piece of content, e.g. "Which sound?" for ب, or the word بابا;
+   it keeps its number in lessons, reviews and practice. Numbers never change and are never reused:
+   build.py gives new cards the next free number (tools/number-cards.js). */
+function cardKey(v){
+  if (!v) return null;
+  if (v.name === 'sayc') return 'sayc:'+v.id;
+  if (v.name === 'intro') return v.tour ? 'tour:'+v.tour : 'intro:'+v.id;
+  if (v.name === 'tour') return 'tour:'+v.id;
+  if (v.name === 'nums') return 'nums:'+v.ids.join('+');
+  if (v.name === 'digits') return 'digits';
+  if (v.name === 'gram') return 'gram:'+v.g;
+  if (v.name === 'quiz') return 'quiz:'+v.src.type+':'+v.src.id;
+  if (v.name === 'flash') return v.item.id;
+  if (v.name === 'mc'){
+    if (v.cardId) return v.cardId;
+    var s = v.src || {};
+    if (s.t === 'sayq') return 'sayq:'+s.id;
+    if (s.t === 'spot') return 'spot:'+s.id;
+    if (s.t === 'math') return 'math-'+LESSON.L.id;
+    if (s.t === 'clz') return 'c-'+s.P.id;
+  }
+  return null;
+}
+function cardLabel(v){
+  var k = cardKey(v);
+  if (!k) return '';
+  return CARD_NUMS[k] ? '#'+CARD_NUMS[k] : esc(k);   // my own words (and cards not numbered yet) show their id
+}
+/* Every card the course can show, roughly in course order (used to number new cards) */
+function cardKeys(){
+  var out = [], seen = {};
+  function add(k){ if (!seen[k]){ seen[k] = 1; out.push(k); } }
+  LESSONS.forEach(function(Ls){
+    if (Ls.g && Ls.gFirst) add('gram:'+Ls.g);
+    Ls.say.forEach(function(id){ add('sayc:'+id); });
+    if (Ls.primer) TOUR.forEach(function(t){ add('tour:'+t.id); });
+    else Ls.say.forEach(function(id){ add('sayq:'+id); });
+    if (Ls.items.length){
+      var prev = knownBefore(Ls), known = prev.slice(), inLesson = [], isNum = BY[Ls.items[0]].kind === 'num';
+      var prevSame = prev.filter(function(id){ return (BY[id].kind === 'num') === isNum; });
+      Ls.groups.forEach(function(g){   // same quizzes as buildLesson, without the random picks
+        if (isNum) add('nums:'+g.join('+')); else g.forEach(function(id){ add('intro:'+id); });
+        known = known.concat(g);
+        var pool = known.slice();
+        function q(id, second){ add('quiz:'+typeFor(id, pool, second)+':'+id); }
+        g.forEach(function(id){ q(id, false); q(id, true); });
+        inLesson.forEach(function(id){ q(id, false); });
+        prevSame.forEach(function(id){ q(id, true); });
+        inLesson = inLesson.concat(g);
+      });
+    }
+    if (Ls.items.indexOf('n9') >= 0) add('digits');
+    if (Ls.items.some(function(id){ return BY[id].kind === 'num'; })) add('math-'+Ls.id);
+    Ls.items.forEach(function(id){ if (!BY[id].kind) add('spot:'+id); });
+    if (Ls.read) WORDS.forEach(function(W){ if (W.lesson === Ls.read) add(W.id); });
+    READ_POOL.forEach(function(X){ if (X.readAt === Ls.n) add('rd:'+X.id); });
+    if (Ls.T) Ls.T.words.forEach(function(W){ add(W.id); add(W.id+':r'); });
+    if (Ls.P) Ls.P.phrases.forEach(function(P){ add(P.id); if (P.gap) add('c-'+P.id); });
+    if (Ls.g && !Ls.gFirst) add('gram:'+Ls.g);
+    Ls.items.forEach(function(id){ add('L-'+id); });   // review cards
+    if (!Ls.primer) Ls.say.forEach(add);
+  });
+  // anything not reached through a lesson
+  LETTERS.forEach(function(L){ add('intro:'+L.id); add('L-'+L.id); });
+  WORDS.forEach(function(W){ add(W.id); });
+  VOCAB.forEach(function(W){ add(W.id); add(W.id+':r'); });
+  PHRASES.forEach(function(P){ add(P.id); if (P.gap) add('c-'+P.id); });
+  SAY.forEach(function(x){ add(x.id); });
+  READ_POOL.forEach(function(X){ add('rd:'+X.id); });
+  return out;
+}
 var LEFT_ACT = { 'Close':'home', 'Back':'home', 'Lessons':'lessons' };
 function bar(left, right, frac){
-  return '<div class="top"><button class="left" data-act="'+(LEFT_ACT[left]||'noop')+'">'+(left||'')+'</button>' +
-         '<button class="right" data-act="'+(right==='Settings'?'settings':'noop')+'">'+(right||'')+'</button></div>' +
+  // Developer mode: the card's number (#12) in small grey, so it's easy to refer to
+  // and Skip, to step through lessons and reviews without answering
+  var tag = !right && S.dev ? cardLabel(view) : '', skip = S.dev && left === 'Close' && !!(LESSON || REVIEW || NEWS);
+  var rightHtml = tag || skip
+    ? '<div class="devr">'+(tag ? '<span class="slidetag">'+tag+'</span>' : '')+(skip ? '<button class="skip" data-act="skip">Skip ›</button>' : '')+'</div>'
+    : '<button class="right" data-act="'+(right==='Settings'?'settings':'noop')+'">'+(right||'')+'</button>';
+  return '<div class="top"><button class="left" data-act="'+(LEFT_ACT[left]||'noop')+'">'+(left||'')+'</button>' + rightHtml + '</div>' +
          (frac != null ? '<div class="progress"><i style="width:'+Math.round(frac*100)+'%"></i></div>' : '');
 }
 function lessonGlyphs(Ls){
-  if (Ls.items.length) return Ls.items.map(function(id){ return glyph(BY[id]); }).join(' ');
+  if (Ls.items.length){
+    var g = Ls.items.map(function(id){ return glyph(BY[id]); }).join(' ');
+    return BY[Ls.items[0]].kind === 'num' ? '<span dir="ltr" style="unicode-bidi:isolate">'+g+'</span>' : g;   // numbers run left to right
+  }
   if (Ls.T) return Ls.T.words.slice(0, 3).map(function(W){ return stripVow(W.fa); }).join(' · ');
   return 'سلام';
 }
@@ -1246,9 +2409,9 @@ var VIEWS = {
       top = onLine(L.ch, 'letter intro');
       exRows = [ { pos:'word', fa:L.word, tr:'', en:'' } ];
       if (L.spoken) exRows.push({ pos:'spoken', fa:'', tr:L.spoken, en:'in Tehran' });
-      if (L.arabic) exRows.push({ pos:'also seen', fa:L.arabic, tr:'', en:'Arabic-style digit' });
+      if (L.arabic) exRows.push({ pos:'also seen', fa:'<span class="arabd">'+L.arabic+'</span>', tr:'', en:'Arabic-style digit' });
     } else if (L.kind === 'mark' || L.kind === 'extra'){
-      if (L.kind === 'mark' && !S.seen.marks) help = 'Short vowels are small marks above or below a letter. Normal Persian writing leaves them out; this app shows them until you turn them off in Settings.';
+      if (L.kind === 'mark' && !S.seen.marks) help = 'Short vowels are small marks above or below a letter. Normal Persian writing leaves them out; you can toggle their visibility in Settings.';
       top = onLine(L.show, 'letter intro');
       if (L.row) row = '<div class="forms syl">' + L.row.map(function(s){ return '<div>'+onLine(s[0])+'<small>'+(s[2] != null ? s[2] : esc(tr(s[1])))+'</small></div>'; }).join('') + '</div>';
     } else {
@@ -1256,21 +2419,62 @@ var VIEWS = {
       else if (!L.joins && !S.seen.nj) help = 'Doesn\'t join to the next letter, so a small gap follows it.';
       if (!help && !S.seen.write) help = 'Tap a shape to see how it\'s written.';
       top = onLine(L.ch, 'letter intro');
-      row = '<div class="forms">' + L.forms.map(function(f,k){ return '<div class="form" data-act="write" data-arg="'+k+'">'+onLine(f)+'<small>'+POS[k]+'</small></div>'; }).join('') + '</div>';
+      row = '<div class="forms">' + L.forms.map(function(f,k){ return '<div class="form" data-act="write" data-arg="'+k+'">'+onLine(tj(f))+'<small>'+POS[k]+'</small></div>'; }).join('') + '</div>';
     }
     var exs = exRows.map(function(e){
       var t = [e.tr ? esc(tr(e.tr)) : '', e.en || ''].filter(Boolean).join(' · ');
       return '<div class="ex"><span class="pos">'+(e.pos||'')+'</span><span class="t">'+t+'</span><span class="fa">'+vow(e.fa||'')+'</span></div>';
     }).join('');
+    var T = v.tour ? TOURBY[v.tour] : null;
+    if (T){ help = ''; }
+    var note = T ? T.body : L.kind === 'num' ? (L.note ? numNote(L) : '') : (L.note ? vow(L.note) : '');
     return bar('Close', '', v.step/total) +
-      '<div class="card">' + top +
+      '<div class="card">' + (T ? '<div class="kicker">How it works · '+esc(T.title)+'</div>' : '') + top +
         '<div class="sound">'+esc(say(L))+'</div>' +
         '<div class="meta">'+esc(tr(L.name))+'</div>' + row +
         '<div class="exs">'+exs+'</div>' +
-        ((L.note || help) ? '<div class="notebox">' + (L.note ? '<div>'+L.note+'</div>' : '') + (help ? '<div>'+help+'</div>' : '') + '</div>' : '') +
+        ((note || help) ? '<div class="notebox">' + (note ? '<div>'+note+'</div>' : '') + (help ? '<div>'+help+'</div>' : '') + '</div>' : '') +
       '</div>' +
       '<div class="btns"><button class="b dark" data-act="next">Next</button></div>' +
       (v.write != null ? writeSheet(L, v.write) : '');
+  },
+
+  // ---- lesson: all ten digits, Western and Persian side by side ----
+  digits: function(v){
+    function col(from){
+      var rows = '';
+      for (var d = from; d < from + 5; d++){ var N = BY['n'+d];
+        rows += '<div class="drow"><span class="dw">'+d+'</span><span class="fa dp">'+N.ch+'</span><span class="fa dn">'+vow(N.word)+'</span><span class="dt">'+esc(tr(N.name))+(N.spoken ? ' · '+esc(tr(N.spoken)) : '')+'</span></div>'; }
+      return '<div class="dcol">'+rows+'</div>';
+    }
+    var arab = [];
+    for (var d = 0; d < 10; d++) if (BY['n'+d].arabic) arab.push('<span class="fa arabd">'+BY['n'+d].arabic+'</span> for '+d);
+    return bar('Close', '', v.step / LESSON.steps) +
+      '<div class="card">' +
+        '<div class="kicker">All ten digits</div>' +
+        '<div class="digits">'+col(0)+col(5)+'</div>' +
+        '<div class="notebox"><div>Western and Persian digits side by side, with each number written as a word. After the dot: how it\'s said in Tehran.</div><div><b>Note:</b> some print and old signs use Arabic-style digits that look different: '+arab.join(', ')+'.</div></div>' +
+      '</div>' +
+      '<div class="btns"><button class="b dark" data-act="next">Next</button></div>';
+  },
+
+  // ---- lesson: a group of new numbers on one card ----
+  nums: function(v){
+    var Ns = v.ids.map(function(id){ return BY[id]; });
+    var cells = Ns.map(function(N){
+      return '<div>' + onLine(N.ch, 'numd') + '<div class="sound">'+esc(tr(N.name))+'</div><div class="fa nw">'+vow(N.word)+'</div>' +
+        (N.spoken ? '<small>'+esc(tr(N.spoken))+' in Tehran</small>' : '') + (N.arabic ? '<small>also <span class="fa arabd">'+N.arabic+'</span></small>' : '') + '</div>';
+    }).join('');
+    var notes = (v.ids.indexOf('n0') >= 0 ? '<div>'+DIGITS_NOTE+'</div>' : '') +
+      Ns.filter(function(N){ return N.note; }).map(function(N){ return '<div>'+numNote(N)+'</div>'; }).join('') +
+      (v.ids.indexOf('n0') >= 0 ? '<div>'+ZERO_NOTE+'</div>' : '');
+    return bar('Close', '', v.step / LESSON.steps) +
+      '<div class="card">' +
+        '<div class="kicker">New numbers</div>' +
+        '<div class="numrow" style="grid-template-columns:repeat('+Ns.length+',1fr)">'+cells+'</div>' +
+        (notes ? '<div class="notebox">'+notes+'</div>' : '') +
+      '</div>' +
+      '<div class="btns"><button class="b dark" data-act="next">Next</button></div>';
   },
 
   // ---- lesson: quiz (two kinds) ----
@@ -1288,8 +2492,8 @@ var VIEWS = {
                '<div class="meta" style="margin-top:14px">'+(v.answered ? '' : 'Which letter?')+'</div>';
     } else {
       var isWord = q.glyph.length > 3;
-      prompt = onLine(q.glyph, isWord ? 'word' : 'letter') +
-               '<div class="meta">'+(v.answered ? esc(tr(L.name)) + (L.kind ? '' : ' · '+POS[q.form]) : (L.kind === 'num' ? 'Which number?' : 'Which sound?'))+'</div>';
+      prompt = onLine(isWord ? q.glyph : tj(q.glyph), isWord ? 'word' : 'letter') +
+               '<div class="meta'+(L.kind === 'mark' ? ' below' : '')+'">'+(v.answered ? esc(tr(L.name)) + (L.kind ? '' : ' · '+POS[q.form]) : (L.kind === 'num' ? 'Which number?' : L.kind === 'mark' ? 'Which vowel sound?' : 'Which sound?'))+'</div>';
     }
     return bar('Close', '', v.step/LESSON.steps) +
       '<div class="card">'+prompt+'</div>' +
@@ -1339,6 +2543,7 @@ var VIEWS = {
       if (v.revealed){
         back = '<div class="sound">'+esc(tr(W.tr))+' '+playBtn(W.fa)+'</div><div class="meta">'+W.en+'</div>';
         if (W.spoken) back += '<div class="note">Spoken in Tehran: '+fi(W.spokenFa)+' '+esc(tr(W.spoken))+'</div>';
+        if (W.note) back += '<div class="note">'+W.note+'</div>';
         if (it.kind === 'vocab') back += exampleLine(W);
       }
     }
@@ -1385,14 +2590,35 @@ var VIEWS = {
 
   // ---- Grammar card ----
   gram: function(v){
-    var g = GBY[v.g];
-    var ex = g.ex.map(function(e){ return '<div class="ex"><span class="t">'+gx(e[1])+' · '+esc(e[2])+'</span><span></span><span class="fa">'+vow(e[0])+'</span></div>'; }).join('');
+    var g = GBY[v.g], mk = g.asWritten ? function(t){ return t; } : vow;
+    var ex = g.ex.map(function(e){ return '<div class="ex"><span class="t">'+gx(e[1])+' · '+esc(e[2])+'</span><span></span><span class="fa">'+mk(e[0])+'</span></div>'; }).join('');
     return bar('Close', '', v.step / LESSON.steps) +
       '<div class="card" style="text-align:left;align-items:stretch">' +
         '<div class="kicker">Grammar</div>' +
         '<div class="gtitle">'+esc(g.title)+'</div>' +
-        '<div class="gbody">'+gx(g.body)+'</div>' +
+        '<div class="gbody">'+mk(gx(g.body))+'</div>' +
         (ex ? '<div class="exs gex">'+ex+'</div>' : '') +
+      '</div>' +
+      '<div class="btns"><button class="b dark" data-act="next">Next</button></div>';
+  },
+
+  // ---- Lesson 0: how the app works ----
+  tour: function(v){
+    var T = TOURBY[v.id], demo = '';
+    if (T.demo === 'quiz') demo = onLine('ب', 'letter') + '<div class="meta">Which sound?</div>' +
+      '<div class="row"><button class="b warn" disabled>'+esc(say(BY.pe))+'</button><button class="b ok" disabled>'+esc(say(BY.be))+'</button><button class="b" disabled>'+esc(say(BY.te))+'</button></div>';
+    if (T.demo === 'print') demo = onLine('ر م ن د', 'word') + '<div class="meta">printed</div>';
+    if (T.demo === 'read') demo = onLine(vow('بابا'), 'word') + '<div class="sound">'+esc(tr('bAbA'))+'</div><div class="meta">dad</div>' +
+      '<div class="row"><button class="b" disabled>Didn\'t get it</button><button class="b dark" disabled>Got it</button></div>';
+    if (T.demo === 'grammar'){ var g = GBY.g1;
+      demo = '<div style="text-align:left"><div class="kicker">Grammar</div><div class="gtitle">'+esc(g.title)+'</div>' +
+        '<div class="exs gex"><div class="ex"><span class="t">'+gx(g.ex[0][1])+' · '+esc(g.ex[0][2])+'</span><span></span><span class="fa">'+vow(g.ex[0][0])+'</span></div></div></div>'; }
+    return bar('Close', '', v.step / LESSON.steps) +
+      '<div class="card">' +
+        '<div class="kicker">How it works</div>' +
+        '<div class="gtitle">'+esc(T.title)+'</div>' +
+        (demo ? '<div class="demo">'+demo+'</div>' : '') +
+        '<div class="notebox">'+T.body+'</div>' +
       '</div>' +
       '<div class="btns"><button class="b dark" data-act="next">Next</button></div>';
   },
@@ -1434,8 +2660,9 @@ var VIEWS = {
         '<div class="row"><button class="b" data-act="backup">Copy backup</button><button class="b" data-act="restoreview">Restore</button></div>' +
         '<div class="preview" id="bk-msg">Copies all progress and your own words as text you can paste into Notes.</div>' +
         '<textarea id="bk-out" class="bk" readonly style="display:none"></textarea>' +
-        '<h3>Demo</h3>' +
-        '<div class="row"><button class="b'+on(S.unlockAll)+'" data-act="unlock">'+(S.unlockAll?'All lessons unlocked':'Unlock all lessons')+'</button></div>' +
+        '<h3>Developer</h3>' +
+        '<div class="row"><button class="b'+on(S.dev)+'" data-act="dev">'+(S.dev?'Developer mode: on':'Developer mode')+'</button></div>' +
+        '<div class="preview">Shows card numbers (#12), a Skip button on lesson and review cards, and unlocks all lessons.</div>' +
         '<h3>Progress</h3>' +
         '<div class="row"><button class="b" data-act="reset">Start over</button></div>' +
         '<div class="preview">Demo version: progress may not be kept after closing the app.</div>' +
@@ -1470,6 +2697,7 @@ function writeSheet(L, k){
   if (L.joins && (k === 1 || k === 2)) tips.push('Left-hand line: joins to the next letter.');
   if (nDots) tips.push(nDots > 1 ? 'Dots last.' : 'Dot last.');
   if (parts.some(function(p){ return p.madda; })) tips.push('Stroke 2 (the hat, '+fi('آ')+') is only for the â sound.');
+  var wt = writeTip(L, k); if (wt) tips.push(wt);
   return '<div class="sheet">' + bar('', '') +
     '<div class="card">' +
       '<div class="fa glyph">'+(L.id === 'alef' && k === 1 ? 'ا &nbsp; آ' : L.forms[k])+'</div>' +
@@ -1490,6 +2718,7 @@ function animateWriting(){
   var my = ++animId;
   var inks = Array.prototype.slice.call(svg.querySelectorAll('.ink'));
   var marks = svg.querySelector('#wmarks'), pen = svg.querySelector('#pen');
+  var spots = badgeSpots(inks);
   marks.innerHTML = '';
   inks.forEach(function(el){
     if (el.tagName === 'path'){ var len = el.getTotalLength(); el.style.strokeDasharray = len; el.style.strokeDashoffset = len; }
@@ -1519,16 +2748,14 @@ function animateWriting(){
   function nextStroke(){
     if (my !== animId) return;
     if (i >= inks.length){ pen.setAttribute('opacity','0'); return; }
-    var el = inks[i], num = i + 1; i++;
+    var el = inks[i], num = i + 1, spot = spots[i]; i++;
     if (el.tagName !== 'path'){
-      var cs = el.querySelectorAll('circle'), minX = 999, cy = 0;
-      Array.prototype.forEach.call(cs, function(c){ var x = +c.getAttribute('cx'); if (x < minX){ minX = x; cy = +c.getAttribute('cy'); } });
-      pen.setAttribute('opacity','0');
-      setTimeout(function(){ if (my !== animId) return; badge(minX - 24, cy, num); el.setAttribute('opacity','1'); setTimeout(nextStroke, 500); }, 250);
+            pen.setAttribute('opacity','0');
+      setTimeout(function(){ if (my !== animId) return; badge(spot.x, spot.y, num); el.setAttribute('opacity','1'); setTimeout(nextStroke, 500); }, 250);
       return;
     }
     var len = el.getTotalLength(), p0 = el.getPointAtLength(0), dur = Math.max(900, len * 6), t0 = null;
-    if (p0.y < 62) badge(p0.x + 22, p0.y + 4, num); else badge(p0.x, p0.y - 20, num);
+    badge(spot.x, spot.y, num);
     pen.setAttribute('opacity','1');
     function frame(ts){
       if (my !== animId) return;
@@ -1561,15 +2788,22 @@ function typeFor(id, pool, second){
 }
 function buildLesson(Ls){
   var steps = [], prev = knownBefore(Ls), known = prev.slice(), inLesson = [];
-  // 1. Say it: phrase cards, then "what does it mean?"
-  Ls.say.forEach(function(id){ steps.push({ t:'say', id:id }); });
-  shuffle(Ls.say).forEach(function(id){ steps.push({ t:'sayq', id:id }); });
+  function gramSteps(){ steps.push({ t:'gram', g:Ls.g }); }
+  if (Ls.g && Ls.gFirst) gramSteps();   // Lesson 0 opens with its card
+  // 1. Say it: phrase cards, then "what does it mean?" (sayAfter:n = after the n-th group instead of first)
+  function saySteps(){
+    Ls.say.forEach(function(id){ steps.push({ t:'say', id:id }); });
+    if (Ls.primer) TOUR.forEach(function(t){ steps.push({ t:'tour', id:t.id }); });   // Lesson 0: how it works, no questions
+    else shuffle(Ls.say).forEach(function(id){ steps.push({ t:'sayq', id:id }); });
+  }
+  if (!Ls.sayAfter) saySteps();
   // 2–3. New letters / numbers, each group followed by a quiz
   if (Ls.items.length){
     var isNum = BY[Ls.items[0]].kind === 'num';
     var prevSame = prev.filter(function(id){ return (BY[id].kind === 'num') === isNum; });
-    Ls.groups.forEach(function(g){
-      g.forEach(function(id){ steps.push({ t:'intro', id:id }); });
+    Ls.groups.forEach(function(g, gi){
+      if (isNum) steps.push({ t:'nums', ids:g });   // numbers: the whole group on one card
+      else g.forEach(function(id){ steps.push({ t:'intro', id:id }); });
       known = known.concat(g);
       var pool = known.slice(), qs = [];
       g.forEach(function(id){
@@ -1580,8 +2814,10 @@ function buildLesson(Ls){
       pickN(prevSame, Ls.groups.length > 2 ? 1 : 2).forEach(function(id){ qs.push(quizStep(typeFor(id, pool, true), id, pool)); });
       inLesson = inLesson.concat(g);
       shuffle(qs).forEach(function(s){ steps.push(s); });
+      if (Ls.sayAfter === gi + 1) saySteps();
     });
   }
+  if (Ls.items.indexOf('n9') >= 0) steps.push({ t:'digits' });   // all ten digits together
   // Number lessons: a few sums
   if (Ls.items.some(function(id){ return BY[id].kind === 'num'; })) for (var m = 0; m < 3; m++) steps.push({ t:'math', n:Ls.n });
   // 4. Spot the letters: which of these words contains …?
@@ -1599,11 +2835,8 @@ function buildLesson(Ls){
     Ls.P.phrases.forEach(function(P){ steps.push({ t:'new', W:P }); });
     pickN(Ls.P.phrases.filter(function(P){ return P.gap; }), 3).forEach(function(P){ steps.push({ t:'clz', P:P }); });
   }
-  // 6. Grammar card + practice
-  if (Ls.g){
-    steps.push({ t:'gram', g:Ls.g });
-    GBY[Ls.g].pr.forEach(function(x, i){ steps.push({ t:'gq', g:Ls.g, i:i }); });
-  }
+  // 6. Grammar card
+  if (Ls.g && !Ls.gFirst) gramSteps();
   LESSON = { L:Ls, steps:steps.length, queue:steps, nWords:words.length, nReads:reads.length };
 }
 function soundKey(L){ return L.sound; }
@@ -1614,7 +2847,8 @@ function mcFrom(opts, correctIdx, labelFn){
   return q;
 }
 function sayQ(id){
-  var S0 = SAYBY[id], others = shuffle(SAY.filter(function(x){ return x.en !== S0.en; })).slice(0, 3).map(function(x){ return x.en; });
+  function one(x){ return x.fa.trim().indexOf(' ') < 0 && !/[.?!]$/.test(x.en.replace(/\s*\([^)]*\)$/, '')); }   // a word (not a sentence) only gets words as options
+  var S0 = SAYBY[id], others = shuffle(SAY.filter(function(x){ return x.en !== S0.en && one(x) === one(S0); })).slice(0, 3).map(function(x){ return x.en; });
   var q = mcFrom([S0.en].concat(others), 0, esc);
   q.prompt = '<div class="big-tr">'+esc(tr(S0.tr))+'</div><div class="meta" style="margin-top:12px">What does it mean?</div>';
   q.promptDone = '<div class="big-tr">'+esc(tr(S0.tr))+'</div><div class="meta" style="margin-top:10px">'+fi(vow(S0.fa))+'</div>';
@@ -1631,6 +2865,16 @@ var SPOTPOOL = (function(){
   return out;
 })();
 /* ---------- Read it: sentences you can read with the letters learned so far ---------- */
+function numNote(N){   // every note starts with the number it is about: "haft (7) opens upward like a V."
+  var t = N.note.replace(/\{([^}]+)\}/g, function(m, x){ return esc(tr(x)); });   // {chAr}: a pronunciation, in the chosen spelling
+  return '<b>'+esc(tr(N.name))+'</b> ('+N.sound+') '+t;
+}
+function readableNow(fa){   // all letters taught by now (this lesson, or the last finished one in reviews)
+  var n = LESSON ? LESSON.L.n : -1;
+  if (!LESSON) LESSONS.forEach(function(Ls){ if (isDone(Ls)) n = Math.max(n, Ls.n); });
+  var K = KNOWN_AFTER[n] || {};
+  return lettersIn(fa).every(function(c){ return K[c]; });
+}
 function lettersIn(fa){ return fa.replace(/[ً-ْٰـ‌،؛؟!.?:«»…\s]/g, '').replace(/[آأ]/g, 'ا').split(''); }
 var KNOWN_AFTER = [];   // KNOWN_AFTER[n] = letters known after lesson n
 (function(){
@@ -1653,9 +2897,10 @@ READ_POOL.forEach(function(X){
     var K = KNOWN_AFTER[n];
     if (lettersIn(X.fa).every(function(c){ return K[c]; })){ X.readAt = n; break; }
   }
+  if (/[aeo]/.test(X.tr) && X.readAt < 2) X.readAt = 2;   // short vowels are taught in Lesson 2
 });
 function readSteps(Ls, howMany){
-  var cand = READ_POOL.filter(function(X){ return X.readAt <= Ls.n && !S.cards['rd:'+X.id]; });
+  var cand = READ_POOL.filter(function(X){ return X.readAt <= Ls.n && !S.cards['rd:'+X.id] && Ls.say.indexOf(X.id) < 0; });
   // newly readable first, then this lesson's phrases, then anything else still unread
   cand.sort(function(a, b){
     var sa = (a.readAt === Ls.n ? 0 : (Ls.P && a.set === Ls.P.id ? 1 : 2)), sb = (b.readAt === Ls.n ? 0 : (Ls.P && b.set === Ls.P.id ? 1 : 2));
@@ -1683,17 +2928,18 @@ function mathQ(lessonN){
   }
   if (!ok){ op = '+'; a = 1; b = 1; r = 2; }
   var A = byV[a], B = byV[b], R = byV[r];
-  var style = pickN(['words','digits','mixed'], 1)[0];
-  var ansStyle = style === 'words' ? 'digits' : style === 'digits' ? 'words' : pickN(['words','digits'], 1)[0];
-  function show(N, st){ return st === 'words' ? vow(N.word) : N.ch; }
-  var sa = style === 'mixed' ? 'words' : style, sb = style === 'mixed' ? 'digits' : style;
-  if (style === 'mixed' && Math.random() < 0.5){ sa = 'digits'; sb = 'words'; }
   // close wrong answers: off by one or ten, look-alike digits and words
   var near = [r+1, r-1, r+10, r-10, r*10, r/10].concat(LOOKALIKE_NUM[r] || []);
   var wrong = [];
   shuffle(near).concat(shuffle(Object.keys(byV).map(Number))).forEach(function(v){
     if (wrong.length < 3 && byV[v] && v !== r && wrong.indexOf(v) < 0) wrong.push(v);
   });
+  var canWords = [a, b, r].concat(wrong).every(function(v){ return readableNow(byV[v].word); });   // words only once they can be read
+  var style = canWords ? pickN(['words','digits','mixed'], 1)[0] : 'digits';
+  var ansStyle = !canWords ? 'digits' : style === 'words' ? 'digits' : style === 'digits' ? 'words' : pickN(['words','digits'], 1)[0];
+  function show(N, st){ return st === 'words' ? vow(N.word) : N.ch; }
+  var sa = style === 'mixed' ? 'words' : style, sb = style === 'mixed' ? 'digits' : style;
+  if (style === 'mixed' && Math.random() < 0.5){ sa = 'digits'; sb = 'words'; }
   var q = mcFrom([r].concat(wrong), 0, function(v){ return '<span class="fa">'+show(byV[v], ansStyle)+'</span>'; });
   function line(done){
     return '<div class="math" dir="ltr"><span class="fa">'+show(A, sa)+'</span><span class="op">'+(op === '+' ? '+' : '−')+'</span><span class="fa">'+show(B, sb)+'</span><span class="op">=</span>' +
@@ -1715,17 +2961,12 @@ function spotQ(id){
   var tricky = no.filter(function(W){ var n = normFa(W.fa); return famChars.some(function(c){ return n.indexOf(c) >= 0; }); });
   var right = pickN(yes, 1)[0], wrong = pickN(tricky, 2);
   pickN(no, 6).forEach(function(W){ if (wrong.length < 3 && wrong.indexOf(W) < 0) wrong.push(W); });
-  var q = mcFrom([right].concat(wrong), 0, function(W){ return '<span class="fa">'+vow(W.fa)+'</span>'; });
-  q.prompt = onLine(L.ch, 'letter') + '<div class="meta">Which word contains '+fi(L.ch)+'?</div>';
-  q.promptDone = onLine(L.ch, 'letter') + '<div class="meta">'+fi(vow(right.fa))+' '+esc(tr(right.tr))+' · '+esc(right.en)+'</div>';
+  var marks = LESSON && LESSON.L.n < 2 ? stripVow : vow;   // no vowel marks before Lesson 2 teaches them
+  var q = mcFrom([right].concat(wrong), 0, function(W){ return '<span class="fa">'+marks(W.fa)+'</span>'; });
+  var shown = L.id === 'alef' ? 'ا آ' : L.ch, asked = L.id === 'alef' ? fi('ا')+' or '+fi('آ') : fi(L.ch);   // آ is alef with a hat
+  q.prompt = onLine(shown, 'letter') + '<div class="meta">Which word contains '+asked+'?</div>';
+  q.promptDone = onLine(shown, 'letter') + '<div class="meta">'+fi(marks(right.fa))+' '+esc(tr(right.tr))+' · '+esc(right.en)+'</div>';
   q.cls = 'clozeb';
-  return q;
-}
-function gramQ(gid, i){
-  var g = GBY[gid], pr = g.pr[i];
-  var q = mcFrom(pr.o, 0, gx);
-  q.prompt = '<div class="kicker">'+esc(g.title)+'</div><div class="gq">'+gx(pr.q)+'</div>';
-  q.cls = 'readb';
   return q;
 }
 function clozeQ(P){
@@ -1768,7 +3009,8 @@ function makeQuiz(s){
     choices = shuffle(pickN(near, 3).concat(pickN(far, Math.max(0, 3 - Math.min(3, near.length)))).slice(0,3).concat(s.id));
     if (L.kind === 'num') choices.sort(function(a, b){ return +BY[a].sound - +BY[b].sound; });
     choices.forEach(function(id){ q.labels[id] = esc(say(BY[id])); });
-    if (L.quiz){ q.glyph = L.quiz[Math.floor(Math.random()*L.quiz.length)]; }
+    if (L.quiz){ var cues = L.kind === 'num' ? L.quiz.filter(function(c, i){ return i === 0 || readableNow(c); }) : L.quiz;   // a number word only once it can be read
+      q.glyph = cues[Math.floor(Math.random()*cues.length)]; }
     else { q.form = Math.floor(Math.random()*4); q.glyph = L.forms[q.form]; }
   }
   q.keys = choices; q.correct = s.id;
@@ -1781,23 +3023,31 @@ function lessonStep(){
     // just practised: first review tomorrow
     function later(id){ if (!S.cards[id]){ var c = card(id); c.reps = 1; c.ivl = 1; c.due = tomorrow; } }
     Ls.items.forEach(function(id){ later('L-'+id); });
-    Ls.say.forEach(later);
-    if (Ls.g) GBY[Ls.g].pr.forEach(function(x, i){ later('g-'+Ls.g+'-'+i); });
+    if (!Ls.primer) Ls.say.forEach(later);   // Lesson 0 is only a first look
     if (Ls.items.some(function(id){ return BY[id].kind === 'num'; })) later('math-'+Ls.id);
     save();
-    var c = { letter:0, mark:0, extra:0, num:0 };
+    // what you just learned, one line each
+    var c = { letter:0, mark:0, extra:0, num:0 }, sayW = 0, sayP = 0;
     Ls.items.forEach(function(id){ c[BY[id].kind || 'letter']++; });
+    Ls.say.forEach(function(id){ if (SAYBY[id].tr.trim().split(/\s+/).length > 1) sayP++; else sayW++; });
+    function n(k, one, many){ return k + ' ' + (k === 1 ? one : many); }
     var parts = [];
-    if (Ls.say.length) parts.push(Ls.say.length + ' to say');
-    if (c.letter) parts.push(c.letter + ' letters');
-    if (c.mark) parts.push(c.mark + ' vowel marks');
-    if (c.extra) parts.push(c.extra + ' spelling rules');
-    if (c.num) parts.push(c.num + ' numbers');
-    if (Ls.T) parts.push(Ls.T.words.length + ' words');
-    if (Ls.P) parts.push(Ls.P.phrases.length + ' phrases');
-    if (LESSON.nWords) parts.push(LESSON.nWords + ' words to read');
-    if (LESSON.nReads) parts.push(LESSON.nReads + ' sentences to read');
-    return go({ name:'done', title:'Lesson '+Ls.n+' complete', sub: parts.join(' · ') });
+    if (c.letter) parts.push(n(c.letter, 'letter', 'letters'));
+    if (c.mark) parts.push(n(c.mark, 'vowel mark', 'vowel marks'));
+    if (c.extra) parts.push(n(c.extra, 'spelling rule', 'spelling rules'));
+    if (c.num) parts.push(n(c.num, 'number', 'numbers'));
+    if (sayW) parts.push(n(sayW, 'word to say', 'words to say'));
+    if (sayP) parts.push(n(sayP, 'phrase to say', 'phrases to say'));
+    if (Ls.T) parts.push(n(Ls.T.words.length, 'word', 'words'));
+    if (Ls.P) parts.push(n(Ls.P.phrases.length, 'phrase', 'phrases'));
+    if (Ls.g) parts.push('1 grammar point: ' + esc(GBY[Ls.g].title));
+    if (Ls.primer) parts.push('How the app works');
+    var read = [];
+    if (LESSON.nWords) read.push(n(LESSON.nWords, 'word', 'words'));
+    if (LESSON.nReads) read.push(n(LESSON.nReads, 'sentence', 'sentences'));
+    var sub = '<div class="learned"><div class="muted-s">You learned</div>' + parts.map(function(t){ return '<div>'+t+'</div>'; }).join('') +
+      (read.length ? '<div class="muted-s" style="margin-top:12px">You read</div><div>'+read.join(' and ')+'</div>' : '') + '</div>';
+    return go({ name:'done', title:'Lesson '+Ls.n+' complete', sub: sub });
   }
   var s = LESSON.queue.shift();
   var step = LESSON.steps - LESSON.queue.length - 1, base = { step:step, marks:{}, tries:0, src:s, mode:'lesson' };
@@ -1805,6 +3055,9 @@ function lessonStep(){
   if (s.t === 'say') return go({ name:'sayc', id:s.id, step:step });
   if (s.t === 'sayq') return mc(sayQ(s.id));
   if (s.t === 'intro') return go({ name:'intro', id:s.id, step:step });
+  if (s.t === 'nums') return go({ name:'nums', ids:s.ids, step:step });
+  if (s.t === 'digits') return go({ name:'digits', step:step });
+  if (s.t === 'tour') return TOURBY[s.id].letter ? go({ name:'intro', id:TOURBY[s.id].letter, step:step, tour:s.id }) : go({ name:'tour', id:s.id, step:step });
   if (s.t === 'quiz') return go({ name:'quiz', step:step, marks:{}, tries:0, src:s, q:makeQuiz(s) });
   if (s.t === 'spot') return mc(spotQ(s.id));
   if (s.t === 'math') return mc(mathQ(s.n));
@@ -1813,7 +3066,13 @@ function lessonStep(){
   if (s.t === 'new') return go({ name:'flash', mode:'lesson', src:s, item:{ kind:s.W.kind === 'phrase' ? 'phrase' : 'vocab', id:s.W.id, W:s.W, rev:false }, done:step, total:LESSON.steps });
   if (s.t === 'clz') return mc(clozeQ(s.P));
   if (s.t === 'gram') return go({ name:'gram', g:s.g, step:step });
-  if (s.t === 'gq') return mc(gramQ(s.g, s.i));
+}
+/* A missed lesson step comes back a few steps later. If nothing else is left it would come straight back,
+   so it goes to the review deck instead (due now). */
+function retry(src){
+  if (LESSON.queue.length){ LESSON.queue.splice(Math.min(3, LESSON.queue.length), 0, src); LESSON.steps++; return; }
+  var id = src.t === 'quiz' || src.t === 'spot' ? 'L-'+src.id : src.t === 'sayq' ? src.id : src.t === 'math' ? 'math-'+LESSON.L.id : src.t === 'clz' ? 'c-'+src.P.id : null;
+  if (id){ var c = card(id); c.reps = 0; c.ivl = 0; c.due = Date.now(); save(); }   // flashcards were already rated
 }
 
 /* =========================================================
@@ -1828,8 +3087,7 @@ function itemFor(id){
   if (SAYBY[id]) return { kind:'say', id:id, W:SAYBY[id] };
   if (id.indexOf('rd:') === 0) return READBY[id.slice(3)] ? { kind:'read', id:id, W:READBY[id.slice(3)] } : null;
   if (id.indexOf('math-') === 0){ var ML = LESSONS.filter(function(x){ return x.id === id.slice(5); })[0]; return ML ? { kind:'math', id:id, n:ML.n } : null; }
-  var gm = id.match(/^g-(g\d+)-(\d+)$/);
-  if (gm) return GBY[gm[1]] && GBY[gm[1]].pr[+gm[2]] ? { kind:'gq', id:id, g:gm[1], i:+gm[2] } : null;
+  if (/^g-g\d+-\d+$/.test(id)) return null;   // old grammar-question cards: no longer asked
   var rev = /:r$/.test(id), W = vocabById(id.replace(/:r$/, ''));
   return W ? { kind:'vocab', id:id, W:W, rev:rev } : null;
 }
@@ -1843,8 +3101,8 @@ function reviewStep(){
   if (!REVIEW.queue.length) return go({ name:'done', title:'Review done', sub:REVIEW.total + ' cards' });
   var id = REVIEW.queue.shift(), it = itemFor(id), done = REVIEW.total - REVIEW.queue.length - 1;
   if (!it) return reviewStep();   // e.g. a deleted word
-  if (it.kind === 'cloze' || it.kind === 'gq' || it.kind === 'math'){
-    var q = it.kind === 'cloze' ? clozeQ(it.P) : it.kind === 'gq' ? gramQ(it.g, it.i) : mathQ(it.n);
+  if (it.kind === 'cloze' || it.kind === 'math'){
+    var q = it.kind === 'cloze' ? clozeQ(it.P) : mathQ(it.n);
     if (q) return go({ name:'mc', mode:'review', cardId:id, q:q, marks:{}, tries:0, done:done, total:REVIEW.total });
     return reviewStep();
   }
@@ -1856,6 +3114,13 @@ function reviewStep(){
    ========================================================= */
 var ACT = {
   noop: function(){},
+  // Developer mode: next card, without answering or rating this one
+  skip: function(){
+    animId++;
+    if (view.mode === 'review') return reviewStep();
+    if (view.mode === 'new') return newStep();
+    if (LESSON) return lessonStep();
+  },
   home: function(){ animId++; LESSON = null; REVIEW = null; NEWS = null; go({ name:'home' }); },
   lessons: function(){ go({ name:'lessons' }); },
   words: function(){ go({ name:'words' }); },
@@ -1884,11 +3149,11 @@ var ACT = {
   mcnext: function(){
     var ok = view.tries === 0;
     if (view.mode === 'lesson'){
-      if (!ok){ LESSON.queue.splice(Math.min(3, LESSON.queue.length), 0, view.src); LESSON.steps++; }
+      if (!ok) retry(view.src);
       return lessonStep();
     }
     rate(view.cardId, ok ? 2 : 0);
-    if (!ok) REVIEW.queue.push(view.cardId);
+    if (!ok && REVIEW.queue.length) REVIEW.queue.push(view.cardId);   // last card: comes back in a later review
     reviewStep();
   },
   speak: function(t){ speak(decodeURIComponent(t)); },
@@ -1961,9 +3226,7 @@ var ACT = {
       view.marks[id] = view.tries === 1 ? 'warn' : 'bad';
       if (view.tries >= 2 || view.q.keys.length <= 2){ view.marks[view.q.correct] = 'show'; view.answered = true; }
     }
-    if (view.answered && view.tries > 0){
-      LESSON.queue.splice(Math.min(3, LESSON.queue.length), 0, view.src); LESSON.steps++;
-    }
+    if (view.answered && view.tries > 0) retry(view.src);
     render();
   },
   reveal: function(){
@@ -1991,14 +3254,14 @@ var ACT = {
       var cz = card('c-' + it.id); cz.due = Date.now() + DAY; save();   // and fill-in-the-blank
     }
     if (view.mode === 'lesson'){
-      if (r === 0){ LESSON.queue.splice(Math.min(3, LESSON.queue.length), 0, view.src); LESSON.steps++; }
+      if (r === 0) retry(view.src);
       lessonStep();
     } else if (view.mode === 'new'){
       if (!NEWS.counted[view.item.id] && !NEWS.demo){ NEWS.counted[view.item.id] = 1; countNew(); save(); }
-      if (r === 0) NEWS.queue.splice(Math.min(3, NEWS.queue.length), 0, view.item.W);
+      if (r === 0 && NEWS.queue.length) NEWS.queue.splice(Math.min(3, NEWS.queue.length), 0, view.item.W);
       newStep();
     } else {
-      if (r === 0) REVIEW.queue.push(view.item.id);
+      if (r === 0 && REVIEW.queue.length) REVIEW.queue.push(view.item.id);
       reviewStep();
     }
   },
@@ -2008,7 +3271,7 @@ var ACT = {
   closewrite: function(){ animId++; view.write = null; render(); },
   scheme: function(s){ S.scheme = s; save(); render(); },
   vowels: function(v){ S.vowels = v === '1'; save(); render(); },
-  unlock: function(){ S.unlockAll = !S.unlockAll; save(); render(); },
+  dev: function(){ S.dev = !S.dev; save(); render(); },
   reset: function(){
     if (view.confirm){ S = freshState(S); save(); go({ name:'home' }); }
     else { view.confirm = true; render(); app.querySelector('[data-act=reset]').textContent = 'Tap again to confirm'; }

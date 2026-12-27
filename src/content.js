@@ -9,47 +9,48 @@ function ex(pos, fa, tr, en, spFa, sp){ var e = { pos:pos, fa:fa, tr:tr, en:en }
 var LETTERS = [
   /* ---------- Lesson 1 ---------- */
   { id:'alef', ch:'ا', name:'alef', sound:'A', joins:false, vg:'vowel',
-    forms:['ا','ا','ـا','ـا'],
-    exs:[ ex('start','اَسب','asb','horse'), ex('middle','کِتاب','ketAb','book'), ex('end','دَریا','daryA','sea') ],
-    note:'At the start of a word, '+fi('ا')+' carries a short vowel (asb). The â sound there is written '+fi('آ')+'.' },
+    forms:['ا','آ','ـا','ـا'],
+    exs:[ ex('start','آب','Ab','water'), ex('middle','باد','bAd','wind'), ex('end','ما','mA','we') ],
+    note:'At the start of a word the â sound is written '+fi('آ')+', with a hat. A plain '+fi('ا')+' at the start carries a short vowel instead, as in '+fi('اَسب')+' (asb, horse). Short vowels come in Lesson 2. A word that starts with a vowel always starts with alef: '+fi('آ')+' for â, '+fi('ای')+' for i, '+fi('او')+' for u, and '+fi('ا')+' with a mark for a, e, o.' },
   { id:'be', ch:'ب', name:'be', sound:'b', joins:true, fam:'be',
     forms:['ب','بـ','ـبـ','ـب'],
-    exs:[ ex('start','باران','bArAn','rain'), ex('middle','سَبز','sabz','green'), ex('end','شَب','shab','night') ] },
+    exs:[ ex('start','بابا','bAbA','dad'), ex('middle','زیبا','zibA','beautiful'), ex('end','سیب','sib','apple') ] },
   { id:'dal', ch:'د', name:'dAl', sound:'d', joins:false, fam:'dal',
     forms:['د','د','ـد','ـد'],
-    exs:[ ex('start','دَست','dast','hand'), ex('middle','پِدَر','pedar','father'), ex('end','سِفید','sefid','white') ] },
+    exs:[ ex('start','دانا','dAnA','wise'), ex('middle','بیدار','bidAr','awake'), ex('end','دید','did','saw') ],
+    note:'Handwriting differs from print here: by hand, '+fi('د')+' is written like a triangle, with one sharp corner on the line.' },
   { id:'re', ch:'ر', name:'re', sound:'r', joins:false, fam:'re',
     forms:['ر','ر','ـر','ـر'],
-    exs:[ ex('start','روز','ruz','day'), ex('middle','بَرف','barf','snow'), ex('end','شیر','shir','milk') ] },
+    exs:[ ex('start','روز','ruz','day'), ex('middle','ایران','irAn','Iran'), ex('end','شیر','shir','milk') ] },
   { id:'mim', ch:'م', name:'mim', sound:'m', joins:true,
     forms:['م','مـ','ـمـ','ـم'],
-    exs:[ ex('start','مادَر','mAdar','mother'), ex('middle','نَمَک','namak','salt'), ex('end','اِسم','esm','name') ] },
+    exs:[ ex('start','مامان','mAmAn','mom'), ex('middle','لیمو','limu','lemon'), ex('end','نیم','nim','half') ] },
   { id:'nun', ch:'ن', name:'nun', sound:'n', joins:true, fam:'be',
     forms:['ن','نـ','ـنـ','ـن'],
-    exs:[ ex('start','نان','nAn','bread'), ex('middle','سَنگ','sang','stone'), ex('end','مَن','man','I, me') ],
-    note:'At the start and in the middle it looks like '+fi('ب')+', but with one dot above.' },
+    exs:[ ex('start','نان','nAn','bread'), ex('middle','بینی','bini','nose'), ex('end','این','in','this') ],
+    note:'At the start '+fi('نـ')+' looks like '+fi('بـ')+', and in the middle '+fi('ـنـ')+' looks like '+fi('ـبـ')+', but with one dot above.' },
 
   /* ---------- Lesson 2: vowels ---------- */
   { id:'zebar', kind:'mark', ch:'ـَ', show:'بَ', name:'zebar', sound:'a', vg:'vowel',
     row:[['بَ','ba'],['دَ','da'],['مَ','ma'],['نَ','na']], quiz:['بَ','دَ','مَ','نَ','رَ'],
     exs:[ ex('','بَد','bad','bad'), ex('','دَر','dar','door'), ex('','سَر','sar','head') ],
-    note:'A short a: a small dash above the letter.' },
+    note:'A short a, like the a in "cat": a small dash above the letter.' },
   { id:'zir', kind:'mark', ch:'ـِ', show:'بِ', name:'zir', sound:'e', vg:'vowel',
     row:[['بِ','be'],['دِ','de'],['مِ','me'],['نِ','ne']], quiz:['بِ','دِ','مِ','نِ','رِ'],
     exs:[ ex('','دِل','del','heart'), ex('','پِدَر','pedar','father'), ex('','اِسم','esm','name') ],
-    note:'A short e: a small dash below the letter.' },
+    note:'A short e, like the e in "bed": a small dash below the letter.' },
   { id:'pish', kind:'mark', ch:'ـُ', show:'بُ', name:'pish', sound:'o', vg:'vowel',
     row:[['بُ','bo'],['دُ','do'],['مُ','mo'],['نُ','no']], quiz:['بُ','دُ','مُ','نُ','رُ'],
     exs:[ ex('','گُل','gol','flower'), ex('','دُم','dom','tail'), ex('','بُرد','bord','won') ],
-    note:'A short o: a small curl above the letter.' },
+    note:'A short o, like the o in "gold": a small curl above the letter.' },
   { id:'vav', ch:'و', name:'vAv', sound:'v · u', joins:false, vg:'vowel',
     forms:['و','و','ـو','ـو'],
     exs:[ ex('start','وَقت','vaght','time'), ex('middle','توت','tut','mulberry'), ex('end','تو','to','you') ],
-    note:'A consonant (v) or the long vowel u. In a few common words it\'s o, like '+fi('تو')+' (to, you). Doesn\'t join to the next letter.' },
+    note:'A consonant (v) or the long vowel u. In a few common words it\'s o, like '+fi('تو')+' (to, you). At the start of a word, the vowel u is written with an alef in front, as in '+fi('او')+' (u, he / she) and '+fi('اونیفرم')+' (uniform). Doesn\'t join to the next letter.' },
   { id:'ye', ch:'ی', name:'ye', sound:'y · i', joins:true, vg:'vowel',
     forms:['ی','یـ','ـیـ','ـی'],
     exs:[ ex('start','یِک','yek','one'), ex('middle','سیب','sib','apple'), ex('end','ماهی','mAhi','fish') ],
-    note:'A consonant (y) or the long vowel i. Two dots below at the start and in the middle; no dots alone or at the end.' },
+    note:'A consonant (y) or the long vowel i. Two dots below at the start and in the middle; no dots alone or at the end. At the start of a word, the vowel i is written with an alef in front: '+fi('ای')+', as in '+fi('ایران')+' (irân). A '+fi('ی')+' with no alef in front is read y: '+fi('یِک')+' (yek). At the end it joins ('+fi('ـی')+') after most letters, but after a letter that doesn\'t join to the next one, like '+fi('ا')+', it looks like '+fi('ی')+' alone: '+fi('چای')+' (chây, tea).' },
 
   /* ---------- Lesson 3 ---------- */
   { id:'te', ch:'ت', name:'te', sound:'t', joins:true, fam:'be',
@@ -185,23 +186,26 @@ LETTERS = LETTERS.concat([
 
 /* ---------- Lessons 8–10: numbers (kind 'num') ----------
    ch = Persian digit(s) · sound = value · name = word (transliterated) · word = Farsi word
-   spoken = Tehran pronunciation if different · arabic = Arabic-style digit if it looks different */
+   spoken = Tehran pronunciation if different · arabic = Arabic-style digit if it looks different
+   note: starting in lowercase, it follows the number's name ("haft (7) opens upward like a V."); capitalised, it's a general tip */
+var DIGITS_NOTE = 'Persian digits. Numbers are written left to right, even inside right-to-left text: '+fi('۱۲')+' = 12.';   // on the card with zero
+var ZERO_NOTE = '<b>Note:</b> the Arabic five (<span class="fa arabd">٥</span>) looks like a small ring and is easily confused with a Western zero.';
 function num(v, digits, word, name, spoken, arabic, note){
   return { id:'n'+v, kind:'num', vg:'num', ch:digits, sound:String(v), name:name, word:word, spoken:spoken, arabic:arabic,
            quiz:[digits, word], note:note };
 }
 LETTERS = LETTERS.concat([
-  num(1,'۱','یِک','yek', null, null, 'Persian digits. Numbers are written left to right, even inside right-to-left text: '+fi('۱۲')+' = 12.'),
+  num(1,'۱','یِک','yek'),
   num(2,'۲','دو','do'),
   num(3,'۳','سه','se'),
-  num(4,'۴','چَهار','chahAr','chAr','٤'),
-  num(5,'۵','پَنج','panj', null, '٥', 'Looks like an upside-down heart. Don\'t confuse it with '+fi('۰')+' (zero).'),
+  num(4,'۴','چَهار','chahAr','chAr','٤', 'is often shortened or smoothed out in everyday speech (such as {chAr} / <span class="fa">چار</span> or {chAhAr} / <span class="fa">چاهار</span>).'),
+  num(5,'۵','پَنج','panj', null, '٥', 'looks like an upside-down heart.'),
   num(6,'۶','شِش','shesh','shish','٦'),
-  num(7,'۷','هَفت','haft', null, null, 'Opens upward like a V.'),
-  num(8,'۸','هَشت','hasht', null, null, 'Opens downward, like an upside-down V.'),
+  num(7,'۷','هَفت','haft', null, null, 'opens upward like a V.'),
+  num(8,'۸','هَشت','hasht', null, null, 'opens downward, like an upside-down V.'),
   num(9,'۹','نُه','noh'),
   num(10,'۱۰','دَه','dah'),
-  num(0,'۰','صِفر','sefr', null, null, 'Zero is a small dot.'),
+  num(0,'۰','صِفر','sefr', null, null, 'is written as a small dot, with its bottom touching the line.'),
   num(11,'۱۱','یازدَه','yAzdah','yAzda'),
   num(12,'۱۲','دَوازدَه','davAzdah','davAzda'),
   num(13,'۱۳','سیزدَه','sizdah','sizda'),
@@ -211,7 +215,7 @@ LETTERS = LETTERS.concat([
   num(17,'۱۷','هِفدَه','hefdah','hifda'),
   num(18,'۱۸','هِجدَه','hejdah','hijda'),
   num(19,'۱۹','نوزدَه','nuzdah','nuzda'),
-  num(20,'۲۰','بیست','bist', null, null, 'Build numbers with '+fi('و')+' (-o-, "and"): '+fi('بیست و یِک')+' bist-o yek = 21.'),
+  num(20,'۲۰','بیست','bist', null, null, 'is where bigger numbers start: join them with '+fi('و')+' (<span style="white-space:nowrap">-o-</span>, "and"), as in '+fi('بیست و یِک')+' {bist-o yek} = 21.'),
   num(30,'۳۰','سی','si'),
   num(40,'۴۰','چِهِل','chehel'),
   num(50,'۵۰','پَنجاه','panjAh','panjA'),
@@ -219,7 +223,7 @@ LETTERS = LETTERS.concat([
   num(70,'۷۰','هَفتاد','haftAd'),
   num(80,'۸۰','هَشتاد','hashtAd'),
   num(90,'۹۰','نَوَد','navad'),
-  num(100,'۱۰۰','صَد','sad', null, null, '120 = '+fi('صَد و بیست')+' sad-o bist.')
+  num(100,'۱۰۰','صَد','sad', null, null, 'joins the same way: '+fi('صَد و بیست')+' {sad-o bist} = 120.')
 ]);
 var BY = {}; LETTERS.forEach(function(L){ BY[L.id] = L; });
 function glyph(L){ return L.show || L.ch; }
@@ -242,14 +246,16 @@ LESSONS.forEach(function(Ls, i){ Ls.n = i + 1; Ls.items = [].concat.apply([], Ls
 /* ---------- Reading words (only letters taught up to that lesson) ----------
    fa = with vowel marks; tr = reading as written; spoken = Tehran colloquial (only if different) */
 function w(lesson, fa, tr, en, spFa, sp){ var o = { lesson:lesson, fa:fa, tr:tr, en:en }; if (spFa){ o.spokenFa = spFa; o.spoken = sp; } return o; }
+function wn(o, note){ o.note = note; return o; }   // word with a reading note (shown on the answer)
 var WORDS = [
-  w('l1','بابا','bAbA','dad'), w('l1','آب','Ab','water'), w('l1','بَد','bad','bad'), w('l1','دَر','dar','door'),
-  w('l1','مَرد','mard','man'), w('l1','مادَر','mAdar','mother'), w('l1','نان','nAn','bread','نون','nun'),
-  w('l1','باران','bArAn','rain','بارون','bArun'), w('l1','اَبر','abr','cloud'), w('l1','داماد','dAmAd','groom'),
+  /* Lesson 1: only long â, no short vowels yet */
+  w('l1','باد','bAd','wind'), w('l1','ما','mA','we'), w('l1','مار','mAr','snake'), w('l1','نام','nAm','name'),
+  w('l1','بام','bAm','roof'), w('l1','بادام','bAdAm','almond'), w('l1','آرام','ArAm','calm'),
+  w('l1','باران','bArAn','rain','بارون','bArun'), w('l1','دانا','dAnA','wise'), w('l1','داماد','dAmAd','groom'),
 
   w('l2','بَرادَر','barAdar','brother'), w('l2','بود','bud','was'), w('l2','دور','dur','far'), w('l2','مو','mu','hair'),
-  w('l2','نور','nur','light'), w('l2','بینی','bini','nose'), w('l2','ایران','irAn','Iran'), w('l2','بیرون','birun','outside'),
-  w('l2','نو','no','new'), w('l2','دیر','dir','late'),
+  w('l2','نور','nur','light'), w('l2','بینی','bini','nose'), wn(w('l2','ایران','irAn','Iran'), fi('ای')+' at the start is read i: the alef only carries the vowel.'), w('l2','بیرون','birun','outside'),
+  wn(w('l2','نو','no','new'), 'Here '+fi('و')+' is read o, as in English "no". Usually it\'s u, the "oo" in "food", as in '+fi('مو')+' (mu, hair). A few common words read '+fi('و')+' as o like this, such as '+fi('تو')+' (to, you).'), w('l2','دیر','dir','late'),
 
   w('l3','سَلام','salAm','hello'), w('l3','تو','to','you'), w('l3','زَن','zan','woman'), w('l3','سیب','sib','apple'),
   w('l3','شَب','shab','night'), w('l3','سال','sAl','year'), w('l3','پول','pul','money'), w('l3','لَب','lab','lip'),
@@ -279,7 +285,10 @@ var WORDS = [
 
   w('l10','۲۱','bist-o yek','21'), w('l10','۳۵','si-o panj','35'), w('l10','۴۸','chehel-o hasht','48'), w('l10','۵۰','panjAh','50','پنجا','panjA'),
   w('l10','۶۲','shast-o do','62'), w('l10','۷۷','haftAd-o haft','77'), w('l10','۹۹','navad-o noh','99'), w('l10','۱۰۰','sad','100'),
-  w('l10','۱۲۰','sad-o bist','120'), w('l10','۸۰ سال','hashtAd sAl','80 years')
+  w('l10','۱۲۰','sad-o bist','120'), w('l10','۸۰ سال','hashtAd sAl','80 years'),
+
+  /* Lesson 2, continued: short-vowel words with the Lesson 1 letters */
+  w('l2','بَد','bad','bad'), w('l2','دَر','dar','door'), w('l2','مَرد','mard','man'), w('l2','مادَر','mAdar','mother'), w('l2','اَبر','abr','cloud')
 ];
 WORDS.forEach(function(W, i){ W.id = 'w' + i + '-' + W.lesson; });
 var WBY = {}; WORDS.forEach(function(W){ WBY[W.id] = W; });
