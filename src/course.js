@@ -135,6 +135,10 @@ var TOUR = [
 var TOURBY = {}; TOUR.forEach(function(t){ TOURBY[t.id] = t; });
 
 /* ---------- The path ---------- */
+// Lessons up to this number have been checked by a native speaker and can be started; later ones show
+// greyed out as "Soon" (Developer mode opens them all). Raise it as each lesson is reviewed.
+var REVIEWED_UP_TO = 3;
+
 var LESSONS = [
   { id:'c0',  title:'Hello', say:['say-salam-chetori','say-khubam-to','say-manham','say-esm','say-khodahafez'], g:'g0', gFirst:true, primer:true },
   { id:'c1',  title:'First letters', say:['say-baba','say-ab','say-nan','say-maman'], groups:[['alef','be','dal'],['re','mim','nun']], read:'l1', g:'g1' },

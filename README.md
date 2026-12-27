@@ -61,5 +61,6 @@ Screenshots are saved to `tests/` and are not committed (`*.png` is in `.gitigno
 ## Notes
 
 - Storage key: `farsi.demo.v3`. Changing it in `src/app.js` starts everyone from scratch.
-- Settings → **Developer mode** shows each card's number (#12) in the top-right corner and unlocks all lessons. Quote the number when reporting a content problem. A number always means the same card (e.g. "Which sound?" for ب), in lessons, reviews and practice; numbers are never changed or reused.
+- Settings → **Developer mode** shows each card's number (#12) in the top-right corner, adds a Skip button and unlocks all lessons. It is only offered on localhost, a home-network address or a local file; the live site never shows it. Quote the number when reporting a content problem. A number always means the same card (e.g. "Which sound?" for ب), in lessons, reviews and practice; numbers are never changed or reused.
+- Only lessons up to `REVIEWED_UP_TO` in `src/course.js` (now 3) can be started; later ones show greyed out as "Soon". Raise the number as each lesson passes review. Developer mode opens them all.
 - Content (letters, words, phrases, grammar, Tehran spoken forms) still needs a native-speaker check, and the handwriting drawings need review (only ا and ب are reviewed so far).

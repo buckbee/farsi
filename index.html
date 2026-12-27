@@ -832,6 +832,10 @@ var TOUR = [
 var TOURBY = {}; TOUR.forEach(function(t){ TOURBY[t.id] = t; });
 
 /* ---------- The path ---------- */
+// Lessons up to this number have been checked by a native speaker and can be started; later ones show
+// greyed out as "Soon" (Developer mode opens them all). Raise it as each lesson is reviewed.
+var REVIEWED_UP_TO = 3;
+
 var LESSONS = [
   { id:'c0',  title:'Hello', say:['say-salam-chetori','say-khubam-to','say-manham','say-esm','say-khodahafez'], g:'g0', gFirst:true, primer:true },
   { id:'c1',  title:'First letters', say:['say-baba','say-ab','say-nan','say-maman'], groups:[['alef','be','dal'],['re','mim','nun']], read:'l1', g:'g1' },
@@ -2047,6 +2051,10 @@ function freshState(keep){ keep = keep || {}; return { scheme:keep.scheme || 'de
   newPerDay:keep.newPerDay || 10, fade:keep.fade !== false, newLog:{ date:'', n:0 }, myWords:keep.myWords || [], done:{}, cards:{}, seen:{} }; }
 var S = load() || freshState();
 (function(){ var d = freshState(S); for (var k in d) if (S[k] === undefined) S[k] = d[k]; delete S.unlockAll; })();   // unlockAll became Developer mode
+// Developer mode exists only on this computer or the home network (python3 -m http.server), never on the live site
+var DEV_HOST = (function(){ try { var h = location.hostname; return location.protocol === 'file:' || h === 'localhost' || /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || /\.local$/.test(h); } catch(e){ return false; } })();
+if (!DEV_HOST) S.dev = false;
+S.voice = null;   // the Persian voice test is gone from Settings for now, so no ▶ buttons (speak() is kept for later)
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -2169,8 +2177,9 @@ function allPhrasesSeen(){ return learnedIn(PHRASES); }
    PROGRESS
    ========================================================= */
 function isDone(Ls){ return !!S.done[Ls.id]; }
-function isOpen(Ls){ return S.dev || Ls.n === 0 || isDone(LESSONS[Ls.n - 1]); }
-function nextLesson(){ for (var i = 0; i < LESSONS.length; i++) if (!isDone(LESSONS[i])) return LESSONS[i]; return null; }
+function reviewed(Ls){ return S.dev || Ls.n <= REVIEWED_UP_TO; }
+function isOpen(Ls){ return reviewed(Ls) && (S.dev || Ls.n === 0 || isDone(LESSONS[Ls.n - 1])); }
+function nextLesson(){ for (var i = 0; i < LESSONS.length; i++) if (!isDone(LESSONS[i])) return isOpen(LESSONS[i]) ? LESSONS[i] : null; return null; }
 function lettersLearned(){
   var n = 0; LESSONS.forEach(function(Ls){ if (isDone(Ls)) Ls.items.forEach(function(id){ if (!BY[id].kind) n++; }); }); return n;
 }
@@ -2297,7 +2306,7 @@ function lessonGlyphs(Ls){
 }
 /* {translit} in course text → shown with the chosen transliteration scheme */
 function gx(t){ return String(t).replace(/\{([^}]+)\}/g, function(m, x){ return '<i>'+esc(tr(x))+'</i>'; }); }
-/* Text-to-speech, if the device has a Persian voice (Settings → Test Persian voice) */
+/* Text-to-speech, if the device has a Persian voice. Off for now: S.voice is cleared at start-up */
 function faVoice(){
   try { var vs = speechSynthesis.getVoices(); return vs.filter(function(v){ return v.voiceURI === S.voice; })[0] || vs.filter(function(v){ return /^fa/i.test(v.lang); })[0] || null; } catch(e){ return null; }
 }
@@ -2311,6 +2320,8 @@ var VIEWS = {
     var due = dueIds().length, nx = nextLesson(), btns = [], lines = [];
     var cont = nx ? '<button class="b" data-act="lesson" data-arg="'+nx.id+'">Continue · Lesson '+nx.n+'</button>' : '';
     var rev = due ? '<button class="b" data-act="review">Review · '+due+'</button>' : '';
+    var soon = !nx && LESSONS.filter(function(Ls){ return !isDone(Ls); })[0];
+    if (soon) lines.push('Lesson '+soon.n+' is coming soon.');
     if (backlogged()){ lines.push('Over '+BACKLOG+' cards due: review first.'); btns = [rev, cont]; }
     else btns = [cont, rev];
     btns = btns.filter(Boolean);
@@ -2390,7 +2401,7 @@ var VIEWS = {
   lessons: function(){
     var rows = LESSONS.map(function(Ls){
       var open = isOpen(Ls), done = isDone(Ls);
-      var status = done ? '✓' : (open ? 'Start' : '');
+      var status = done ? '✓' : open ? 'Start' : reviewed(Ls) ? '' : 'Soon';
       return '<div class="lrow'+(open?'':' locked')+'"'+(open?' data-act="lesson" data-arg="'+Ls.id+'"':'')+'>' +
         '<div class="ln-n">'+Ls.n+'</div>' +
         '<div class="ln-t"><div>'+Ls.title+'</div><div class="fa ln-g"'+(Ls.items.length ? '' : ' style="letter-spacing:0"')+'>'+lessonGlyphs(Ls)+'</div></div>' +
@@ -2653,16 +2664,13 @@ var VIEWS = {
         '<div class="preview">'+fi(vow('مادَر'))+'</div>' +
         '<div class="row" style="margin-top:10px"><button class="b'+on(S.fade)+'" data-act="fade">'+(S.fade ? 'Fading on known cards' : 'Fade on known cards: off')+'</button></div>' +
         '<div class="preview">Vowel marks disappear from cards you\'ve got right three times in a row.</div>' +
-        '<h3>Audio</h3>' +
-        '<div class="row"><button class="b" data-act="voicetest">Test Persian voice</button></div>' +
-        '<div class="preview" id="v-msg">'+(S.voice ? 'A Persian voice is on: cards show ▶.' : 'Checks whether this iPhone can speak Persian.')+'</div>' +
         '<h3>Backup</h3>' +
         '<div class="row"><button class="b" data-act="backup">Copy backup</button><button class="b" data-act="restoreview">Restore</button></div>' +
         '<div class="preview" id="bk-msg">Copies all progress and your own words as text you can paste into Notes.</div>' +
         '<textarea id="bk-out" class="bk" readonly style="display:none"></textarea>' +
-        '<h3>Developer</h3>' +
+        (DEV_HOST ? '<h3>Developer</h3>' +
         '<div class="row"><button class="b'+on(S.dev)+'" data-act="dev">'+(S.dev?'Developer mode: on':'Developer mode')+'</button></div>' +
-        '<div class="preview">Shows card numbers (#12), a Skip button on lesson and review cards, and unlocks all lessons.</div>' +
+        '<div class="preview">Shows card numbers (#12), a Skip button on lesson and review cards, and unlocks all lessons. Only on localhost, never on the live site.</div>' : '') +
         '<h3>Progress</h3>' +
         '<div class="row"><button class="b" data-act="reset">Start over</button></div>' +
         '<div class="preview">Demo version: progress may not be kept after closing the app.</div>' +
@@ -3157,18 +3165,6 @@ var ACT = {
     reviewStep();
   },
   speak: function(t){ speak(decodeURIComponent(t)); },
-  voicetest: function(){
-    var msg = document.getElementById('v-msg');
-    function check(tries){
-      var vs = []; try { vs = speechSynthesis.getVoices(); } catch(e){}
-      var fa = vs.filter(function(v){ return /^fa/i.test(v.lang); });
-      if (!fa.length && tries < 6) return setTimeout(function(){ check(tries + 1); }, 300);
-      if (fa.length){ S.voice = fa[0].voiceURI; save(); msg.textContent = 'Found: ' + fa[0].name + ' (' + fa[0].lang + '). Play buttons are on.'; speak('سلام، حالت چطوره؟'); }
-      else { S.voice = null; save(); msg.textContent = vs.length ? 'No Persian voice on this device (' + vs.length + ' other voices). Audio waits for the native app.' : 'Speech isn\'t available here. Audio waits for the native app.'; }
-    }
-    try { speechSynthesis.getVoices(); } catch(e){}
-    msg.textContent = 'Checking…'; check(0);
-  },
   addword: function(){ go({ name:'wordform' }); },
   editword: function(id){ go({ name:'wordform', id:id }); },
   saveword: function(id){
@@ -3206,6 +3202,7 @@ var ACT = {
   settings: function(){ go({ name:'settings' }); },
   lesson: function(id){
     var Ls = LESSONS.filter(function(x){ return x.id === id; })[0] || nextLesson() || LESSONS[0];
+    if (!isOpen(Ls)) return;
     buildLesson(Ls); lessonStep();
   },
   review: function(){ var q = shuffle(dueIds()).slice(0,50); REVIEW = { queue:q, total:q.length }; reviewStep(); },
