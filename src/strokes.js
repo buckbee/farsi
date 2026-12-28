@@ -20,16 +20,16 @@ var STROKES = {
           start:[ {d:TOOTH_ST}, {dots:[[180,160]]} ],
           middle:[ {d:BEND_IN, at:0.85}, {dots:[[152,160]]} ],
           end:  [ {d:BE_END, at:0.7}, {dots:[[148,160]]} ] },
-  /* dal: handwritten like a triangle, one sharp corner on the line (print is rounder) */
-  dal:  { alone:[ {d:'M140 82 L180 130 L112 130', at:0.3} ],
-          end:  [ {d:'M262 130 L182 130 L142 82 L182 130 L112 130', at:0.55} ] },
+  /* dal: handwritten as a sideways V with its corner on the line, one arm above it and one equally far below (print is rounder) */
+  dal:  { alone:[ {d:'M136 104 L176 130 L136 156', at:0.3} ],
+          end:  [ {d:'M212 130 L176 130 L136 104 L176 130 L136 156', at:0.55} ] },
   re:   { alone:[ {d:'M178 108 Q176 130 166 146 Q148 176 104 180', at:0.65} ],
-          end:  [ {d:'M262 130 L180 130 Q170 132 164 146 Q148 176 104 180', at:0.75} ] },
+          end:  [ {d:'M221 130 L180 130 Q170 132 164 146 Q148 176 104 180', at:0.6} ] },
   /* mim: a small eye; alone and end run along the line before the tail drops */
-  mim:  { alone:[ {d:'M152 110 C154 102 158 97 165 97 C174 97 179 106 177 114 C174 123 161 125 150 120 L110 120 C100 120 96 126 96 136 L96 180', at:0.12} ],
+  mim:  { alone:[ {d:'M141 120 C146 106 155 97 165 97 C174 97 179 106 177 114 C174 123 161 125 150 120 L130 120 C120 120 116 126 116 136 L116 186', at:0.12} ],
           start:[ {d:'M144 128 C157 132 175 130 178 119 C182 108 176 95 163 95 C152 95 149 106 143 120 C140 127 133 130 122 130 L60 130', at:0.3} ],
           middle:[ {d:'M262 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 130 136 130 L50 130', at:0.4} ],
-          end:  [ {d:'M262 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 129 140 129 L110 130 C100 130 96 138 96 148 L96 180', at:0.36} ] },
+          end:  [ {d:'M223 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 129 140 129 L125 130 C115 130 111 138 111 148 L111 186', at:0.3} ] },
   nun:  { alone:[ {d:'M186 120 C194 154 184 182 150 182 C114 182 104 154 112 122'}, {dots:[[150,104]]} ],
           start:[ {d:TOOTH_ST}, {dots:[[182,78]]} ],
           middle:[ {d:BEND_IN, at:0.85}, {dots:[[146,78]]} ],
@@ -98,7 +98,7 @@ var SHAPES = {
 /* Where dots go for each shape and position: x, y above (up), y below (dn) */
 var ANCHOR = {
   be:  { alone:{x:150,up:88,dn:160}, start:{x:186,up:80,dn:160}, middle:{x:152,up:80,dn:160}, end:{x:147,up:88,dn:160} },
-  dal: { alone:{x:136,up:60}, end:{x:136,up:58} },
+  dal: { alone:{x:138,up:78}, end:{x:138,up:78} },
   re:  { alone:{x:184,up:88}, end:{x:170,up:104} },
   jim: { alone:{x:158,dn:140,up:54}, start:{x:150,dn:156,up:58}, middle:{x:150,dn:156,up:58}, end:{x:152,dn:140,up:54} },
   sin: { alone:{x:186,up:62}, start:{x:186,up:62}, middle:{x:186,up:62}, end:{x:186,up:62} },
@@ -207,7 +207,7 @@ function badgeSpots(inks){
 /* Tips shown on the writing sheet where the handwritten shape differs from the printed letter above it,
    or where there is more than one accepted way. Keyed by letter id, or by the shared base shape. */
 var WTIPS = {
-  dal: { all:'Handwriting: like a triangle, with one sharp corner on the line. Print shows a softer bend.' },
+  dal: { all:'Handwriting: a sideways V with its corner on the line, one arm above and one equally far below. Print shows a softer bend.' },
   mim: { alone:'Another common way: start the loop below the line and go round anticlockwise, then the same tail.',
          start:'Another common way: make the loop below the line.',
          middle:'One loop in a single stroke, a bit like a handwritten f.' },

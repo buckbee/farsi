@@ -132,3 +132,12 @@
   .set .preview { margin-top:10px; color:var(--grey); font-size:16px; }
   .set .preview .fa { font-size:26px; color:var(--ink); }
   .home-sub { color:var(--grey); font-size:17px; margin-top:8px; }
+  /* a letter or mark picked out inside a word (hl() in app.js) */
+  .hlw { display:inline-grid; direction:rtl; unicode-bidi:isolate; }
+  .hlw > .hlk { grid-area:1 / 1; }   /* layers stacked exactly on top of each other */
+  .hlp { display:inline-block; }     /* a letter shaped on its own */
+  .hl, .hlm { color:#1f5fd1; }
+  .numex { margin:6px 0 14px; } .numex .phrase { font-size:26px; } .numex .ptr { color:var(--grey); font-size:15px; margin-top:6px; } .numex .note { margin-top:4px; } .numex .exnote { color:var(--grey); font-size:15px; margin-top:6px; }
+  /* "A look ahead" cards: what's coming, nothing asked */
+  .card.peek { border-style:dashed; }
+  .badge { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--grey); border:1px solid var(--line); border-radius:999px; padding:3px 10px; margin-bottom:10px; }

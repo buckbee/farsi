@@ -22,7 +22,7 @@ var PHRASESETS = [
     p('بَله، لُطفاً.', 'bale, lotfan.', 'Yes, please.', null, null, 'لطفاً'),
     p('نَه، مِرسی.', 'na, mersi.', 'No, thanks.', null, null, 'نه'),
     p('بِبَخشید.', 'bebakhshid.', 'Excuse me. / Sorry.'),
-    p('خُداحافِظ!', 'khodAhAfez!', 'Goodbye!') ] },
+    p('خُداحافِظ!', 'khodAhAfez!', 'Goodbye!', 'خُدافِظ!', 'khodAfez!') ] },
 
   { id:'ph-me', after:'family', title:'About me', phrases:[
     p('اِسمِ مَن سارا است.', 'esm-e man SArA ast.', 'My name is Sara.', 'اسمم ساراست.', 'esmam SArAst.', 'اسم'),

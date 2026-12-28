@@ -14,7 +14,7 @@ var SAY = [
   say_('khubam-to', 'مِرسی، مَن خوبَم. تو چِطوری؟', 'mersi, man khubam. to chetori?', 'Thanks, I\'m good. How are you?'),
   say_('manham', 'مَن هَم خوبَم، مِرسی.', 'man ham khubam, mersi.', 'I\'m good too, thanks.'),
   say_('esm', 'اِسمِ مَن … است.', 'esm-e man … ast.', 'My name is …', 'اسمم … ـه.', 'esmam …-e.'),
-  say_('khodahafez', 'خُداحافِظ!', 'khodAhAfez!', 'Goodbye!'),
+  say_('khodahafez', 'خُداحافِظ!', 'khodAhAfez!', 'Goodbye!', 'خُدافِظ!', 'khodAfez!'),
   say_('salam', 'سَلام!', 'salAm!', 'Hello!'),
   say_('tochetori', 'تو چِطوری؟', 'to chetori?', 'How are you? (casual)'),
   say_('dotachay', 'دو تا چای', 'do tA chAy', 'two teas'),

@@ -6,7 +6,7 @@
 function v(fa, tr, en, spFa, sp){ var o = { fa:fa, tr:tr, en:en }; if (spFa){ o.spokenFa = spFa; o.spoken = sp; } return o; }
 var THEMES = [
   { id:'greet', title:'Greetings and basics', words:[
-    v('سَلام','salAm','hello'), v('خُداحافِظ','khodAhAfez','goodbye'), v('مِرسی','mersi','thanks'),
+    v('سَلام','salAm','hello'), v('خُداحافِظ','khodAhAfez','goodbye','خُدافِظ','khodAfez'), v('مِرسی','mersi','thanks'),
     v('مُتِشَکِّرَم','moteshakkeram','thank you'), v('لُطفاً','lotfan','please'), v('بَله','bale','yes'),
     v('نَه','na','no'), v('آره','Are','yeah'), v('باشه','bAshe','okay'), v('بِبَخشید','bebakhshid','excuse me, sorry'),
     v('صُبح بِخِیر','sobh bekheyr','good morning'), v('شَب بِخِیر','shab bekheyr','good night'),

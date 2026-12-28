@@ -179,6 +179,7 @@ function cardKey(v){
   if (v.name === 'tour') return 'tour:'+v.id;
   if (v.name === 'nums') return 'nums:'+v.ids.join('+');
   if (v.name === 'digits') return 'digits';
+  if (v.name === 'numex') return 'numex';
   if (v.name === 'gram') return 'gram:'+v.g;
   if (v.name === 'quiz') return 'quiz:'+v.src.type+':'+v.src.id;
   if (v.name === 'flash') return v.item.id;
@@ -222,6 +223,7 @@ function cardKeys(){
     }
     if (Ls.items.indexOf('n9') >= 0) add('digits');
     if (Ls.items.some(function(id){ return BY[id].kind === 'num'; })) add('math-'+Ls.id);
+    if (Ls.items.indexOf('n9') >= 0) add('numex');
     Ls.items.forEach(function(id){ if (!BY[id].kind) add('spot:'+id); });
     if (Ls.read) WORDS.forEach(function(W){ if (W.lesson === Ls.read) add(W.id); });
     READ_POOL.forEach(function(X){ if (X.readAt === Ls.n) add('rd:'+X.id); });
@@ -389,20 +391,37 @@ var VIEWS = {
     }
     var exs = exRows.map(function(e){
       var t = [e.tr ? esc(tr(e.tr)) : '', e.en || ''].filter(Boolean).join(' · ');
-      return '<div class="ex"><span class="pos">'+(e.pos||'')+'</span><span class="t">'+t+'</span><span class="fa">'+vow(e.fa||'')+'</span></div>';
+      var fa = vow(e.fa||''); if (!L.kind) fa = hl(fa, letterChars(L)); else if (L.kind === 'mark') fa = hl(fa, [], markChars(L));   // the letter or mark shows in colour
+      return '<div class="ex"><span class="pos">'+(e.pos||'')+'</span><span class="t">'+t+'</span><span class="fa">'+fa+'</span></div>';
     }).join('');
     var T = v.tour ? TOURBY[v.tour] : null;
     if (T){ help = ''; }
-    var note = T ? T.body : L.kind === 'num' ? (L.note ? numNote(L) : '') : (L.note ? vow(L.note) : '');
+    var note = T ? T.body : L.kind === 'num' ? (L.note ? numNote(L) : '') : (L.note ? letterNote(L.note) : '');
     return bar('Close', '', v.step/total) +
       '<div class="card">' + (T ? '<div class="kicker">How it works · '+esc(T.title)+'</div>' : '') + top +
         '<div class="sound">'+esc(say(L))+'</div>' +
         '<div class="meta">'+esc(tr(L.name))+'</div>' + row +
         '<div class="exs">'+exs+'</div>' +
-        ((note || help) ? '<div class="notebox">' + (note ? '<div>'+note+'</div>' : '') + (help ? '<div>'+help+'</div>' : '') + '</div>' : '') +
+        ((note || help) ? '<div class="notebox">' + (note ? (/^<div>/.test(note) ? note : '<div>'+note+'</div>') : '') + (help ? '<div>'+help+'</div>' : '') + '</div>' : '') +
       '</div>' +
       '<div class="btns"><button class="b dark" data-act="next">Next</button></div>' +
       (v.write != null ? writeSheet(L, v.write) : '');
+  },
+
+  // ---- lesson: numbers in a sentence (digits in colour; the letters are not taught yet) ----
+  numex: function(v){
+    var ex = NUM_EXAMPLES.map(function(X){
+      var fa = vow(X.fa).replace(/[۰-۹]+/g, function(d){ return '<span class="hl">'+d+'</span>'; });
+      var nb = function(t){ return esc(tr(t)).replace(/-/g, '\u2011'); };   // hyphens that never break a number apart
+      return '<div class="numex"><div class="fa phrase">'+fa+'</div><div class="ptr">'+nb(X.tr)+'</div><div class="meta">'+esc(X.en)+'</div>' +
+        (X.sp ? '<div class="note">Spoken: '+fi(vow(X.spFa).replace(/[۰-۹]+/g, function(d){ return '<span class="hl">'+d+'</span>'; }))+'</div><div class="ptr">'+nb(X.sp)+'</div>' : '') + (X.note ? '<div class="exnote">'+esc(X.note)+'</div>' : '') + '</div>';
+    }).join('');
+    return bar('Close', '', v.step / LESSON.steps) +
+      '<div class="card peek">' +
+        '<div class="badge">A look ahead</div><div class="kicker">Numbers in a sentence</div>' + ex +
+        '<div class="notebox">'+letterNote(NUM_EXAMPLES_NOTE)+'</div>' +
+      '</div>' +
+      '<div class="btns"><button class="b dark" data-act="next">Next</button></div>';
   },
 
   // ---- lesson: all ten digits, Western and Persian side by side ----
@@ -530,7 +549,8 @@ var VIEWS = {
     var q = v.q;
     var choices = q.keys.map(function(k){
       var cls = v.marks[k] || '', dis = v.answered || v.marks[k];
-      return '<button class="b '+cls+' '+(q.cls||'')+'" data-act="mcpick" data-arg="'+k+'"'+(dis?' disabled':'')+'>'+q.labels[k]+'</button>';
+      var label = v.answered && q.labelsDone && q.labelsDone[k] || q.labels[k];
+      return '<button class="b '+cls+' '+(q.cls||'')+'" data-act="mcpick" data-arg="'+k+'"'+(dis?' disabled':'')+'>'+label+'</button>';
     }).join('');
     var frac = v.mode === 'lesson' ? v.step / LESSON.steps : (v.total ? v.done / v.total : null);
     return bar('Close', '', frac) +
@@ -740,6 +760,11 @@ function animateWriting(){
    Then read the lesson's words.
    ========================================================= */
 var LESSON = null;
+/* Shuffle questions so the same item never comes twice in a row */
+function apart(qs){
+  for (var t = 0; t < 60; t++){ var o = shuffle(qs); if (o.every(function(q, i){ return !i || q.id !== o[i-1].id; })) return o; }
+  return shuffle(qs);
+}
 function quizStep(type, id, pool){ return { t:'quiz', type:type, id:id, pool:pool }; }
 function hasLookalike(id, pool){
   var L = BY[id]; if (!L.fam) return false;
@@ -771,26 +796,28 @@ function buildLesson(Ls){
       var pool = known.slice(), qs = [];
       g.forEach(function(id){
         qs.push(quizStep(typeFor(id, pool, false), id, pool));
-        qs.push(quizStep(typeFor(id, pool, true), id, pool));
+        if (!isNum) qs.push(quizStep(typeFor(id, pool, true), id, pool));   // numbers: one question each
       });
       pickN(inLesson, 3).forEach(function(id){ qs.push(quizStep(typeFor(id, pool, false), id, pool)); });
       pickN(prevSame, Ls.groups.length > 2 ? 1 : 2).forEach(function(id){ qs.push(quizStep(typeFor(id, pool, true), id, pool)); });
       inLesson = inLesson.concat(g);
-      shuffle(qs).forEach(function(s){ steps.push(s); });
+      apart(qs).forEach(function(s){ steps.push(s); });
       if (Ls.sayAfter === gi + 1) saySteps();
     });
   }
   if (Ls.items.indexOf('n9') >= 0) steps.push({ t:'digits' });   // all ten digits together
   // Number lessons: a few sums
   if (Ls.items.some(function(id){ return BY[id].kind === 'num'; })) for (var m = 0; m < 3; m++) steps.push({ t:'math', n:Ls.n });
+  if (Ls.items.indexOf('n9') >= 0) steps.push({ t:'numex' });   // numbers in a sentence: a first look
   // 4. Spot the letters: which of these words contains …?
   var spotable = Ls.items.filter(function(id){ return !BY[id].kind; });
   pickN(spotable, 3).forEach(function(id){ steps.push({ t:'spot', id:id }); });
   // 5. Read: words using only letters learned so far
-  var words = Ls.read ? WORDS.filter(function(W){ return W.lesson === Ls.read; }) : [];
+  var words = Ls.read ? WORDS.filter(function(W){ return W.lesson === Ls.read && readableAt(W.fa, Ls.n); }) : [];   // only words whose letters are all taught
   shuffle(words).forEach(function(W){ steps.push({ t:'word', W:W }); });
   // Read it: sentences you can now read, with English, pronunciation on tap
-  var reads = Ls.n >= 1 ? readSteps(Ls, Ls.T ? 2 : 3) : [];
+  var isNumLesson = Ls.items.some(function(id){ return BY[id].kind === 'num'; });
+  var reads = Ls.n >= 1 && !isNumLesson ? readSteps(Ls, Ls.T ? 2 : 3) : [];   // number lessons stay on numbers; these sentences come in the next lesson
   reads.forEach(function(x){ steps.push(x); });
   // Theme lessons: new words, then phrases, then a few fill-in-the-blanks
   if (Ls.T) Ls.T.words.forEach(function(W){ steps.push({ t:'new', W:W }); });
@@ -828,17 +855,21 @@ var SPOTPOOL = (function(){
   return out;
 })();
 /* ---------- Read it: sentences you can read with the letters learned so far ---------- */
+/* A letter's note: one point, or a list of points (each on its own line). {irAn}: a pronunciation, in the chosen spelling */
+function letterNote(n){
+  return (Array.isArray(n) ? n : [n]).map(function(t){ return '<div>'+vow(t.replace(/\{([^}]+)\}/g, function(m, x){ return esc(tr(x)); }))+'</div>'; }).join('');
+}
 function numNote(N){   // every note starts with the number it is about: "haft (7) opens upward like a V."
   var t = N.note.replace(/\{([^}]+)\}/g, function(m, x){ return esc(tr(x)); });   // {chAr}: a pronunciation, in the chosen spelling
   return '<b>'+esc(tr(N.name))+'</b> ('+N.sound+') '+t;
 }
-function readableNow(fa){   // all letters taught by now (this lesson, or the last finished one in reviews)
+function readableNow(fa){   // all letters taught by now: in this lesson or any finished one
   var n = LESSON ? LESSON.L.n : -1;
-  if (!LESSON) LESSONS.forEach(function(Ls){ if (isDone(Ls)) n = Math.max(n, Ls.n); });
-  var K = KNOWN_AFTER[n] || {};
-  return lettersIn(fa).every(function(c){ return K[c]; });
+  LESSONS.forEach(function(Ls){ if (isDone(Ls)) n = Math.max(n, Ls.n); });
+  return readableAt(fa, n);
 }
-function lettersIn(fa){ return fa.replace(/[ً-ْٰـ‌،؛؟!.?:«»…\s]/g, '').replace(/[آأ]/g, 'ا').split(''); }
+function readableAt(fa, n){ var K = KNOWN_AFTER[n] || {}; return lettersIn(fa).every(function(c){ return K[c]; }); }   // after lesson n
+function lettersIn(fa){ return fa.replace(/[ً-ْٰـ‌،؛؟!.?:«»…\s۰-۹0-9]/g, '').replace(/[آأ]/g, 'ا').split(''); }
 var KNOWN_AFTER = [];   // KNOWN_AFTER[n] = letters known after lesson n
 (function(){
   var known = {};
@@ -915,6 +946,42 @@ function mathQ(lessonN){
   q.cls = ansStyle === 'words' ? 'clozeb' : 'clozeb numb';
   return q;
 }
+/* Colour a letter (chars) or a vowel mark (marks) inside a word without breaking how the word joins.
+   A coloured letter is shaped on its own (an inline-block, so no browser cuts its dots or hat at the colour change:
+   Safari did), with a zero-width joiner (U+200D) on each side of the cut to keep the joined shapes.
+   Vowel marks can't be coloured apart from their letter, so the word is drawn in layers stacked exactly on top
+   of each other: the letters, then only the marks that stay black, then only the marks that turn blue. */
+var NO_JOIN_NEXT = 'اآأإدذرزژوؤةء';   // letters that never join to the letter after them
+var MARK_RE = /[\u064B-\u0652\u0670]/;
+function hl(text, chars, marks){
+  marks = marks || [];
+  var cl = [];   // clusters: a letter with its vowel marks
+  for (var i = 0; i < text.length; i++){ var c = text.charAt(i);
+    if (MARK_RE.test(c) && cl.length) cl[cl.length - 1].m.push(c); else cl.push({ b:c, m:[], on:chars.indexOf(c) >= 0 }); }
+  var anyMark = cl.some(function(x){ return x.m.some(function(c){ return marks.indexOf(c) >= 0; }); });
+  if (!anyMark && !cl.some(function(x){ return x.on; })) return text;
+  var isL = function(c){ return /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC\u0640]/.test(c); };
+  var joins = function(p, x){ return p && x && isL(p.b) && isL(x.b) && NO_JOIN_NEXT.indexOf(p.b) < 0 && x.b !== 'ء'; };
+  var Z = '\u200D';
+  // one layer: keep(x, c) says which marks it shows; pieces are always cut the same way so the layers line up
+  function layer(keep, colourLetters){
+    var out = '';
+    cl.forEach(function(x, n){
+      var p = cl[n - 1], q = cl[n + 1], t = x.b + x.m.filter(function(c){ return keep(x, c); }).join('');
+      if (!x.on){ out += (p && p.on && joins(p, x) ? Z : '') + t + (q && q.on && joins(x, q) ? Z : ''); return; }
+      out += '<span class="hlp'+(colourLetters ? ' hl' : '')+'">' + (joins(p, x) ? Z : '') + t + (joins(x, q) ? Z : '') + '</span>';
+    });
+    return out;
+  }
+  var blue = function(x, c){ return marks.indexOf(c) >= 0; };
+  var top = layer(function(x, c){ return !x.on && !blue(x, c); }, true);   // letters, with the marks of the other letters
+  var blackOnBlue = cl.some(function(x){ return x.on && x.m.some(function(c){ return !blue(x, c); }); });
+  return '<span class="hlw">' +
+    (blackOnBlue ? '<span class="hlk">' + layer(function(x, c){ return x.on && !blue(x, c); }, false) + '</span>' : '') +
+    (anyMark ? '<span class="hlk hlm">' + layer(blue, false) + '</span>' : '') +
+    '<span class="hlk">' + top + '</span></span>';
+}
+function markChars(L){ return L.ch.replace(/ـ/g, '').split(''); }
 function letterChars(L){ return L.id === 'alef' ? ['ا','آ'] : L.id === 'ye' ? ['ی'] : [L.ch]; }
 function spotQ(id){
   var L = BY[id], chars = letterChars(L);
@@ -928,7 +995,8 @@ function spotQ(id){
   var q = mcFrom([right].concat(wrong), 0, function(W){ return '<span class="fa">'+marks(W.fa)+'</span>'; });
   var shown = L.id === 'alef' ? 'ا آ' : L.ch, asked = L.id === 'alef' ? fi('ا')+' or '+fi('آ') : fi(L.ch);   // آ is alef with a hat
   q.prompt = onLine(shown, 'letter') + '<div class="meta">Which word contains '+asked+'?</div>';
-  q.promptDone = onLine(shown, 'letter') + '<div class="meta">'+fi(marks(right.fa))+' '+esc(tr(right.tr))+' · '+esc(right.en)+'</div>';
+  q.promptDone = onLine(shown, 'letter') + '<div class="meta">'+fi(hl(marks(right.fa), chars))+' '+esc(tr(right.tr))+' · '+esc(right.en)+'</div>';
+  q.labelsDone = {}; q.labelsDone[q.correct] = '<span class="fa">'+hl(marks(right.fa), chars)+'</span>';
   q.cls = 'clozeb';
   return q;
 }
@@ -1020,6 +1088,7 @@ function lessonStep(){
   if (s.t === 'intro') return go({ name:'intro', id:s.id, step:step });
   if (s.t === 'nums') return go({ name:'nums', ids:s.ids, step:step });
   if (s.t === 'digits') return go({ name:'digits', step:step });
+  if (s.t === 'numex') return go({ name:'numex', step:step });
   if (s.t === 'tour') return TOURBY[s.id].letter ? go({ name:'intro', id:TOURBY[s.id].letter, step:step, tour:s.id }) : go({ name:'tour', id:s.id, step:step });
   if (s.t === 'quiz') return go({ name:'quiz', step:step, marks:{}, tries:0, src:s, q:makeQuiz(s) });
   if (s.t === 'spot') return mc(spotQ(s.id));
@@ -1033,7 +1102,11 @@ function lessonStep(){
 /* A missed lesson step comes back a few steps later. If nothing else is left it would come straight back,
    so it goes to the review deck instead (due now). */
 function retry(src){
-  if (LESSON.queue.length){ LESSON.queue.splice(Math.min(3, LESSON.queue.length), 0, src); LESSON.steps++; return; }
+  if (LESSON.queue.length){
+    var Q = LESSON.queue, at = Math.min(3, Q.length);   // a few cards later, but not next to the same item
+    while (at < Q.length && (Q[at - 1] && Q[at - 1].id === src.id || Q[at] && Q[at].id === src.id)) at++;
+    Q.splice(at, 0, src); LESSON.steps++; return;
+  }
   var id = src.t === 'quiz' || src.t === 'spot' ? 'L-'+src.id : src.t === 'sayq' ? src.id : src.t === 'math' ? 'math-'+LESSON.L.id : src.t === 'clz' ? 'c-'+src.P.id : null;
   if (id){ var c = card(id); c.reps = 0; c.ivl = 0; c.due = Date.now(); save(); }   // flashcards were already rated
 }
@@ -1044,7 +1117,7 @@ function retry(src){
 var REVIEW = null;
 function itemFor(id){
   if (id.indexOf('L-') === 0) return BY[id.slice(2)] ? { kind:'letter', id:id, L:BY[id.slice(2)] } : null;
-  if (WBY[id]) return { kind:'word', id:id, W:WBY[id] };
+  if (WBY[id]) return readableNow(WBY[id].fa) ? { kind:'word', id:id, W:WBY[id] } : null;   // waits until all its letters are taught
   if (PBY[id]) return { kind:'phrase', id:id, W:PBY[id] };
   if (id.indexOf('c-') === 0) return PBY[id.slice(2)] ? { kind:'cloze', id:id, P:PBY[id.slice(2)] } : null;
   if (SAYBY[id]) return { kind:'say', id:id, W:SAYBY[id] };

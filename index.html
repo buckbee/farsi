@@ -147,6 +147,15 @@
   .set .preview { margin-top:10px; color:var(--grey); font-size:16px; }
   .set .preview .fa { font-size:26px; color:var(--ink); }
   .home-sub { color:var(--grey); font-size:17px; margin-top:8px; }
+  /* a letter or mark picked out inside a word (hl() in app.js) */
+  .hlw { display:inline-grid; direction:rtl; unicode-bidi:isolate; }
+  .hlw > .hlk { grid-area:1 / 1; }   /* layers stacked exactly on top of each other */
+  .hlp { display:inline-block; }     /* a letter shaped on its own */
+  .hl, .hlm { color:#1f5fd1; }
+  .numex { margin:6px 0 14px; } .numex .phrase { font-size:26px; } .numex .ptr { color:var(--grey); font-size:15px; margin-top:6px; } .numex .note { margin-top:4px; } .numex .exnote { color:var(--grey); font-size:15px; margin-top:6px; }
+  /* "A look ahead" cards: what's coming, nothing asked */
+  .card.peek { border-style:dashed; }
+  .badge { display:inline-block; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--grey); border:1px solid var(--line); border-radius:999px; padding:3px 10px; margin-bottom:10px; }
 
   .fi { font-family:"Vazirmatn", system-ui, sans-serif; font-size:20px; color:#000; unicode-bidi:isolate; direction:rtl; }
   .kicker { color:var(--grey); font-size:16px; margin-bottom:4px; }
@@ -235,14 +244,17 @@ var LETTERS = [
   { id:'alef', ch:'ا', name:'alef', sound:'A', joins:false, vg:'vowel',
     forms:['ا','آ','ـا','ـا'],
     exs:[ ex('start','آب','Ab','water'), ex('middle','باد','bAd','wind'), ex('end','ما','mA','we') ],
-    note:'At the start of a word the â sound is written '+fi('آ')+', with a hat. A plain '+fi('ا')+' at the start carries a short vowel instead, as in '+fi('اَسب')+' (asb, horse). Short vowels come in Lesson 2. A word that starts with a vowel always starts with alef: '+fi('آ')+' for â, '+fi('ای')+' for i, '+fi('او')+' for u, and '+fi('ا')+' with a mark for a, e, o.' },
+    note:[
+      'At the start of a word the {A} sound is written <b>'+fi('آ')+'</b>, with a hat.',
+      'A <b>plain '+fi('ا')+'</b> at the start carries a short vowel instead, as in '+fi('اَسب')+' ({asb}, horse). Short vowels come in Lesson 2.',
+      'A word that starts with a vowel <b>always starts with alef</b>: '+fi('آ')+' for {A}, '+fi('ای')+' for i, '+fi('او')+' for u, and '+fi('ا')+' with a mark for {a}, e, o.' ] },
   { id:'be', ch:'ب', name:'be', sound:'b', joins:true, fam:'be',
     forms:['ب','بـ','ـبـ','ـب'],
     exs:[ ex('start','بابا','bAbA','dad'), ex('middle','زیبا','zibA','beautiful'), ex('end','سیب','sib','apple') ] },
   { id:'dal', ch:'د', name:'dAl', sound:'d', joins:false, fam:'dal',
     forms:['د','د','ـد','ـد'],
     exs:[ ex('start','دانا','dAnA','wise'), ex('middle','بیدار','bidAr','awake'), ex('end','دید','did','saw') ],
-    note:'Handwriting differs from print here: by hand, '+fi('د')+' is written like a triangle, with one sharp corner on the line.' },
+    note:'Handwriting differs from print here: by hand, '+fi('د')+' is written like a sideways V with its corner on the line: one arm above the line and one equally far below.' },
   { id:'re', ch:'ر', name:'re', sound:'r', joins:false, fam:'re',
     forms:['ر','ر','ـر','ـر'],
     exs:[ ex('start','روز','ruz','day'), ex('middle','ایران','irAn','Iran'), ex('end','شیر','shir','milk') ] },
@@ -270,11 +282,19 @@ var LETTERS = [
   { id:'vav', ch:'و', name:'vAv', sound:'v · u', joins:false, vg:'vowel',
     forms:['و','و','ـو','ـو'],
     exs:[ ex('start','وَقت','vaght','time'), ex('middle','توت','tut','mulberry'), ex('end','تو','to','you') ],
-    note:'A consonant (v) or the long vowel u. In a few common words it\'s o, like '+fi('تو')+' (to, you). At the start of a word, the vowel u is written with an alef in front, as in '+fi('او')+' (u, he / she) and '+fi('اونیفرم')+' (uniform). Doesn\'t join to the next letter.' },
+    note:[
+      'Either the consonant <b>v</b> or the long vowel <b>u</b>.',
+      'In a few common words it\'s <b>o</b>, like '+fi('تو')+' ({to}, you).',
+      'At the start of a word, u is written <b>'+fi('او')+'</b>, with an alef in front: '+fi('او')+' ({u}, he / she), '+fi('اوگاندا')+' ({ugAndA}, Uganda).',
+      '<b>Doesn\'t join</b> to the next letter.' ] },
   { id:'ye', ch:'ی', name:'ye', sound:'y · i', joins:true, vg:'vowel',
     forms:['ی','یـ','ـیـ','ـی'],
     exs:[ ex('start','یِک','yek','one'), ex('middle','سیب','sib','apple'), ex('end','ماهی','mAhi','fish') ],
-    note:'A consonant (y) or the long vowel i. Two dots below at the start and in the middle; no dots alone or at the end. At the start of a word, the vowel i is written with an alef in front: '+fi('ای')+', as in '+fi('ایران')+' (irân). A '+fi('ی')+' with no alef in front is read y: '+fi('یِک')+' (yek). At the end it joins ('+fi('ـی')+') after most letters, but after a letter that doesn\'t join to the next one, like '+fi('ا')+', it looks like '+fi('ی')+' alone: '+fi('چای')+' (chây, tea).' },
+    note:[
+      'Either the consonant <b>y</b> or the long vowel <b>i</b>.',
+      '<b>Two dots below</b> at the start and in the middle; no dots alone or at the end.',
+      'At the start of a word, i is written <b>'+fi('ای')+'</b>, with an alef in front, as in '+fi('ایران')+' ({irAn}). A '+fi('ی')+' with no alef in front is read y: '+fi('یِک')+' ({yek}).',
+      'At the end it joins ('+fi('ـی')+') after most letters, but after a letter that doesn\'t join to the next one, like '+fi('ا')+', it looks like <b>'+fi('ی')+' alone</b>: '+fi('چای')+' ({chAy}, tea).' ] },
 
   /* ---------- Lesson 3 ---------- */
   { id:'te', ch:'ت', name:'te', sound:'t', joins:true, fam:'be',
@@ -413,6 +433,13 @@ LETTERS = LETTERS.concat([
    spoken = Tehran pronunciation if different · arabic = Arabic-style digit if it looks different
    note: starting in lowercase, it follows the number's name ("haft (7) opens upward like a V."); capitalised, it's a general tip */
 var DIGITS_NOTE = 'Persian digits. Numbers are written left to right, even inside right-to-left text: '+fi('۱۲')+' = 12.';   // on the card with zero
+/* Numbers in a sentence (Lesson 3): a first look only. Most letters are not taught yet, so nothing here is asked */
+var NUM_EXAMPLES = [
+  { fa:'شُمارهٔ تِلِفُنِ مَن ۰۴۰۱۲۳۴۵۶۷ اَست.', tr:'shomAre-ye telefon-e man sefr chehel, sad-o-bist-o-se, chehel-o-panj, shast-o-haft ast.', en:'My phone number is 040 123 45 67.',
+    note:'You usually group the numbers in twos or threes: 040 123 45 67 is said as zero-forty, 123, 45, 67.' },
+  { fa:'مَن ۲۵ سال دارَم.', tr:'man bist-o panj sAl dAram.', en:'I am 25 years old.', spFa:'مَن ۲۵ سالَمه.', sp:'man bist-o panj sAlame.' }
+];
+var NUM_EXAMPLES_NOTE = 'Nothing to learn by heart here. Read the sentence from the right, but each number from the left: '+fi('۲۵')+' is 25. You\'ll learn the other letters in later lessons; for now, just find the digits. Numbers above 10, like {bist-o panj} (25), come later too.';
 var ZERO_NOTE = '<b>Note:</b> the Arabic five (<span class="fa arabd">٥</span>) looks like a small ring and is easily confused with a Western zero.';
 function num(v, digits, word, name, spoken, arabic, note){
   return { id:'n'+v, kind:'num', vg:'num', ch:digits, sound:String(v), name:name, word:word, spoken:spoken, arabic:arabic,
@@ -500,9 +527,9 @@ var WORDS = [
   w('l7','لُطفاً','lotfan','please'), w('l7','خواهَر','khAhar','sister'), w('l7','بَچّه','bachche','child'), w('l7','سُؤال',"so'Al",'question'),
   w('l7','اَوَّل','avval','first'), w('l7','خواب','khAb','sleep'), w('l7','مَسئَله',"mas'ale",'problem'), w('l7','حَتماً','hatman','definitely'),
 
-  w('l8','یِک چای','yek chAy','one tea'), w('l8','دو سیب','do sib','two apples'), w('l8','سه روز','se ruz','three days'),
-  w('l8','۴ کِتاب','chahAr ketAb','4 books','چار کتاب','chAr ketAb'), w('l8','هَفت شَب','haft shab','seven nights'),
-  w('l8','۱۰ سال','dah sAl','10 years'), w('l8','۸','hasht','8'), w('l8','۵','panj','5'), w('l8','۶','shesh','6','شیش','shish'), w('l8','۰','sefr','0'),
+  w('l5','یِک چای','yek chAy','one tea'), w('l3','دو سیب','do sib','two apples'), w('l4','سه روز','se ruz','three days'),
+  w('l4','۴ کِتاب','chahAr ketAb','4 books','چار کتاب','chAr ketAb'), w('l4','هَفت شَب','haft shab','seven nights'),
+  w('l3','۱۰ سال','dah sAl','10 years'), w('l8','۸','hasht','8'), w('l8','۵','panj','5'), w('l8','۶','shesh','6','شیش','shish'), w('l8','۰','sefr','0'),
 
   w('l9','۱۲','davAzdah','12'), w('l9','۱۵','pAnzdah','15'), w('l9','۱۷','hefdah','17'), w('l9','۱۳','sizdah','13'),
   w('l9','۱۹','nuzdah','19'), w('l9','۱۴ سال','chahArdah sAl','14 years'), w('l9','۱۱ روز','yAzdah ruz','11 days'), w('l9','۱۶','shAnzdah','16'),
@@ -526,7 +553,7 @@ var POS = ['alone','start','middle','end'];
 function v(fa, tr, en, spFa, sp){ var o = { fa:fa, tr:tr, en:en }; if (spFa){ o.spokenFa = spFa; o.spoken = sp; } return o; }
 var THEMES = [
   { id:'greet', title:'Greetings and basics', words:[
-    v('سَلام','salAm','hello'), v('خُداحافِظ','khodAhAfez','goodbye'), v('مِرسی','mersi','thanks'),
+    v('سَلام','salAm','hello'), v('خُداحافِظ','khodAhAfez','goodbye','خُدافِظ','khodAfez'), v('مِرسی','mersi','thanks'),
     v('مُتِشَکِّرَم','moteshakkeram','thank you'), v('لُطفاً','lotfan','please'), v('بَله','bale','yes'),
     v('نَه','na','no'), v('آره','Are','yeah'), v('باشه','bAshe','okay'), v('بِبَخشید','bebakhshid','excuse me, sorry'),
     v('صُبح بِخِیر','sobh bekheyr','good morning'), v('شَب بِخِیر','shab bekheyr','good night'),
@@ -601,7 +628,7 @@ var PHRASESETS = [
     p('بَله، لُطفاً.', 'bale, lotfan.', 'Yes, please.', null, null, 'لطفاً'),
     p('نَه، مِرسی.', 'na, mersi.', 'No, thanks.', null, null, 'نه'),
     p('بِبَخشید.', 'bebakhshid.', 'Excuse me. / Sorry.'),
-    p('خُداحافِظ!', 'khodAhAfez!', 'Goodbye!') ] },
+    p('خُداحافِظ!', 'khodAhAfez!', 'Goodbye!', 'خُدافِظ!', 'khodAfez!') ] },
 
   { id:'ph-me', after:'family', title:'About me', phrases:[
     p('اِسمِ مَن سارا است.', 'esm-e man SArA ast.', 'My name is Sara.', 'اسمم ساراست.', 'esmam SArAst.', 'اسم'),
@@ -711,7 +738,7 @@ var SAY = [
   say_('khubam-to', 'مِرسی، مَن خوبَم. تو چِطوری؟', 'mersi, man khubam. to chetori?', 'Thanks, I\'m good. How are you?'),
   say_('manham', 'مَن هَم خوبَم، مِرسی.', 'man ham khubam, mersi.', 'I\'m good too, thanks.'),
   say_('esm', 'اِسمِ مَن … است.', 'esm-e man … ast.', 'My name is …', 'اسمم … ـه.', 'esmam …-e.'),
-  say_('khodahafez', 'خُداحافِظ!', 'khodAhAfez!', 'Goodbye!'),
+  say_('khodahafez', 'خُداحافِظ!', 'khodAhAfez!', 'Goodbye!', 'خُدافِظ!', 'khodAfez!'),
   say_('salam', 'سَلام!', 'salAm!', 'Hello!'),
   say_('tochetori', 'تو چِطوری؟', 'to chetori?', 'How are you? (casual)'),
   say_('dotachay', 'دو تا چای', 'do tA chAy', 'two teas'),
@@ -887,16 +914,16 @@ var STROKES = {
           start:[ {d:TOOTH_ST}, {dots:[[180,160]]} ],
           middle:[ {d:BEND_IN, at:0.85}, {dots:[[152,160]]} ],
           end:  [ {d:BE_END, at:0.7}, {dots:[[148,160]]} ] },
-  /* dal: handwritten like a triangle, one sharp corner on the line (print is rounder) */
-  dal:  { alone:[ {d:'M140 82 L180 130 L112 130', at:0.3} ],
-          end:  [ {d:'M262 130 L182 130 L142 82 L182 130 L112 130', at:0.55} ] },
+  /* dal: handwritten as a sideways V with its corner on the line, one arm above it and one equally far below (print is rounder) */
+  dal:  { alone:[ {d:'M136 104 L176 130 L136 156', at:0.3} ],
+          end:  [ {d:'M212 130 L176 130 L136 104 L176 130 L136 156', at:0.55} ] },
   re:   { alone:[ {d:'M178 108 Q176 130 166 146 Q148 176 104 180', at:0.65} ],
-          end:  [ {d:'M262 130 L180 130 Q170 132 164 146 Q148 176 104 180', at:0.75} ] },
+          end:  [ {d:'M221 130 L180 130 Q170 132 164 146 Q148 176 104 180', at:0.6} ] },
   /* mim: a small eye; alone and end run along the line before the tail drops */
-  mim:  { alone:[ {d:'M152 110 C154 102 158 97 165 97 C174 97 179 106 177 114 C174 123 161 125 150 120 L110 120 C100 120 96 126 96 136 L96 180', at:0.12} ],
+  mim:  { alone:[ {d:'M141 120 C146 106 155 97 165 97 C174 97 179 106 177 114 C174 123 161 125 150 120 L130 120 C120 120 116 126 116 136 L116 186', at:0.12} ],
           start:[ {d:'M144 128 C157 132 175 130 178 119 C182 108 176 95 163 95 C152 95 149 106 143 120 C140 127 133 130 122 130 L60 130', at:0.3} ],
           middle:[ {d:'M262 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 130 136 130 L50 130', at:0.4} ],
-          end:  [ {d:'M262 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 129 140 129 L110 130 C100 130 96 138 96 148 L96 180', at:0.36} ] },
+          end:  [ {d:'M223 130 L184 130 C173 130 154 125 149 116 C144 106 152 100 162 100 C172 100 178 108 175 116 C172 125 154 129 140 129 L125 130 C115 130 111 138 111 148 L111 186', at:0.3} ] },
   nun:  { alone:[ {d:'M186 120 C194 154 184 182 150 182 C114 182 104 154 112 122'}, {dots:[[150,104]]} ],
           start:[ {d:TOOTH_ST}, {dots:[[182,78]]} ],
           middle:[ {d:BEND_IN, at:0.85}, {dots:[[146,78]]} ],
@@ -965,7 +992,7 @@ var SHAPES = {
 /* Where dots go for each shape and position: x, y above (up), y below (dn) */
 var ANCHOR = {
   be:  { alone:{x:150,up:88,dn:160}, start:{x:186,up:80,dn:160}, middle:{x:152,up:80,dn:160}, end:{x:147,up:88,dn:160} },
-  dal: { alone:{x:136,up:60}, end:{x:136,up:58} },
+  dal: { alone:{x:138,up:78}, end:{x:138,up:78} },
   re:  { alone:{x:184,up:88}, end:{x:170,up:104} },
   jim: { alone:{x:158,dn:140,up:54}, start:{x:150,dn:156,up:58}, middle:{x:150,dn:156,up:58}, end:{x:152,dn:140,up:54} },
   sin: { alone:{x:186,up:62}, start:{x:186,up:62}, middle:{x:186,up:62}, end:{x:186,up:62} },
@@ -1074,7 +1101,7 @@ function badgeSpots(inks){
 /* Tips shown on the writing sheet where the handwritten shape differs from the printed letter above it,
    or where there is more than one accepted way. Keyed by letter id, or by the shared base shape. */
 var WTIPS = {
-  dal: { all:'Handwriting: like a triangle, with one sharp corner on the line. Print shows a softer bend.' },
+  dal: { all:'Handwriting: a sideways V with its corner on the line, one arm above and one equally far below. Print shows a softer bend.' },
   mim: { alone:'Another common way: start the loop below the line and go round anticlockwise, then the same tail.',
          start:'Another common way: make the loop below the line.',
          middle:'One loop in a single stroke, a bit like a handwritten f.' },
@@ -2040,7 +2067,14 @@ var CARD_NUMS = {
   "nums:n20+n30+n40": 937,
   "nums:n50+n60+n70": 938,
   "nums:n80+n90+n100": 939,
-  "digits": 940
+  "digits": 940,
+  "w69-l3": 941,
+  "w73-l3": 942,
+  "w70-l4": 943,
+  "w71-l4": 944,
+  "w72-l4": 945,
+  "w68-l5": 946,
+  "numex": 947
 };
 
 /* =========================================================
@@ -2224,6 +2258,7 @@ function cardKey(v){
   if (v.name === 'tour') return 'tour:'+v.id;
   if (v.name === 'nums') return 'nums:'+v.ids.join('+');
   if (v.name === 'digits') return 'digits';
+  if (v.name === 'numex') return 'numex';
   if (v.name === 'gram') return 'gram:'+v.g;
   if (v.name === 'quiz') return 'quiz:'+v.src.type+':'+v.src.id;
   if (v.name === 'flash') return v.item.id;
@@ -2267,6 +2302,7 @@ function cardKeys(){
     }
     if (Ls.items.indexOf('n9') >= 0) add('digits');
     if (Ls.items.some(function(id){ return BY[id].kind === 'num'; })) add('math-'+Ls.id);
+    if (Ls.items.indexOf('n9') >= 0) add('numex');
     Ls.items.forEach(function(id){ if (!BY[id].kind) add('spot:'+id); });
     if (Ls.read) WORDS.forEach(function(W){ if (W.lesson === Ls.read) add(W.id); });
     READ_POOL.forEach(function(X){ if (X.readAt === Ls.n) add('rd:'+X.id); });
@@ -2434,20 +2470,37 @@ var VIEWS = {
     }
     var exs = exRows.map(function(e){
       var t = [e.tr ? esc(tr(e.tr)) : '', e.en || ''].filter(Boolean).join(' · ');
-      return '<div class="ex"><span class="pos">'+(e.pos||'')+'</span><span class="t">'+t+'</span><span class="fa">'+vow(e.fa||'')+'</span></div>';
+      var fa = vow(e.fa||''); if (!L.kind) fa = hl(fa, letterChars(L)); else if (L.kind === 'mark') fa = hl(fa, [], markChars(L));   // the letter or mark shows in colour
+      return '<div class="ex"><span class="pos">'+(e.pos||'')+'</span><span class="t">'+t+'</span><span class="fa">'+fa+'</span></div>';
     }).join('');
     var T = v.tour ? TOURBY[v.tour] : null;
     if (T){ help = ''; }
-    var note = T ? T.body : L.kind === 'num' ? (L.note ? numNote(L) : '') : (L.note ? vow(L.note) : '');
+    var note = T ? T.body : L.kind === 'num' ? (L.note ? numNote(L) : '') : (L.note ? letterNote(L.note) : '');
     return bar('Close', '', v.step/total) +
       '<div class="card">' + (T ? '<div class="kicker">How it works · '+esc(T.title)+'</div>' : '') + top +
         '<div class="sound">'+esc(say(L))+'</div>' +
         '<div class="meta">'+esc(tr(L.name))+'</div>' + row +
         '<div class="exs">'+exs+'</div>' +
-        ((note || help) ? '<div class="notebox">' + (note ? '<div>'+note+'</div>' : '') + (help ? '<div>'+help+'</div>' : '') + '</div>' : '') +
+        ((note || help) ? '<div class="notebox">' + (note ? (/^<div>/.test(note) ? note : '<div>'+note+'</div>') : '') + (help ? '<div>'+help+'</div>' : '') + '</div>' : '') +
       '</div>' +
       '<div class="btns"><button class="b dark" data-act="next">Next</button></div>' +
       (v.write != null ? writeSheet(L, v.write) : '');
+  },
+
+  // ---- lesson: numbers in a sentence (digits in colour; the letters are not taught yet) ----
+  numex: function(v){
+    var ex = NUM_EXAMPLES.map(function(X){
+      var fa = vow(X.fa).replace(/[۰-۹]+/g, function(d){ return '<span class="hl">'+d+'</span>'; });
+      var nb = function(t){ return esc(tr(t)).replace(/-/g, '\u2011'); };   // hyphens that never break a number apart
+      return '<div class="numex"><div class="fa phrase">'+fa+'</div><div class="ptr">'+nb(X.tr)+'</div><div class="meta">'+esc(X.en)+'</div>' +
+        (X.sp ? '<div class="note">Spoken: '+fi(vow(X.spFa).replace(/[۰-۹]+/g, function(d){ return '<span class="hl">'+d+'</span>'; }))+'</div><div class="ptr">'+nb(X.sp)+'</div>' : '') + (X.note ? '<div class="exnote">'+esc(X.note)+'</div>' : '') + '</div>';
+    }).join('');
+    return bar('Close', '', v.step / LESSON.steps) +
+      '<div class="card peek">' +
+        '<div class="badge">A look ahead</div><div class="kicker">Numbers in a sentence</div>' + ex +
+        '<div class="notebox">'+letterNote(NUM_EXAMPLES_NOTE)+'</div>' +
+      '</div>' +
+      '<div class="btns"><button class="b dark" data-act="next">Next</button></div>';
   },
 
   // ---- lesson: all ten digits, Western and Persian side by side ----
@@ -2575,7 +2628,8 @@ var VIEWS = {
     var q = v.q;
     var choices = q.keys.map(function(k){
       var cls = v.marks[k] || '', dis = v.answered || v.marks[k];
-      return '<button class="b '+cls+' '+(q.cls||'')+'" data-act="mcpick" data-arg="'+k+'"'+(dis?' disabled':'')+'>'+q.labels[k]+'</button>';
+      var label = v.answered && q.labelsDone && q.labelsDone[k] || q.labels[k];
+      return '<button class="b '+cls+' '+(q.cls||'')+'" data-act="mcpick" data-arg="'+k+'"'+(dis?' disabled':'')+'>'+label+'</button>';
     }).join('');
     var frac = v.mode === 'lesson' ? v.step / LESSON.steps : (v.total ? v.done / v.total : null);
     return bar('Close', '', frac) +
@@ -2785,6 +2839,11 @@ function animateWriting(){
    Then read the lesson's words.
    ========================================================= */
 var LESSON = null;
+/* Shuffle questions so the same item never comes twice in a row */
+function apart(qs){
+  for (var t = 0; t < 60; t++){ var o = shuffle(qs); if (o.every(function(q, i){ return !i || q.id !== o[i-1].id; })) return o; }
+  return shuffle(qs);
+}
 function quizStep(type, id, pool){ return { t:'quiz', type:type, id:id, pool:pool }; }
 function hasLookalike(id, pool){
   var L = BY[id]; if (!L.fam) return false;
@@ -2816,26 +2875,28 @@ function buildLesson(Ls){
       var pool = known.slice(), qs = [];
       g.forEach(function(id){
         qs.push(quizStep(typeFor(id, pool, false), id, pool));
-        qs.push(quizStep(typeFor(id, pool, true), id, pool));
+        if (!isNum) qs.push(quizStep(typeFor(id, pool, true), id, pool));   // numbers: one question each
       });
       pickN(inLesson, 3).forEach(function(id){ qs.push(quizStep(typeFor(id, pool, false), id, pool)); });
       pickN(prevSame, Ls.groups.length > 2 ? 1 : 2).forEach(function(id){ qs.push(quizStep(typeFor(id, pool, true), id, pool)); });
       inLesson = inLesson.concat(g);
-      shuffle(qs).forEach(function(s){ steps.push(s); });
+      apart(qs).forEach(function(s){ steps.push(s); });
       if (Ls.sayAfter === gi + 1) saySteps();
     });
   }
   if (Ls.items.indexOf('n9') >= 0) steps.push({ t:'digits' });   // all ten digits together
   // Number lessons: a few sums
   if (Ls.items.some(function(id){ return BY[id].kind === 'num'; })) for (var m = 0; m < 3; m++) steps.push({ t:'math', n:Ls.n });
+  if (Ls.items.indexOf('n9') >= 0) steps.push({ t:'numex' });   // numbers in a sentence: a first look
   // 4. Spot the letters: which of these words contains …?
   var spotable = Ls.items.filter(function(id){ return !BY[id].kind; });
   pickN(spotable, 3).forEach(function(id){ steps.push({ t:'spot', id:id }); });
   // 5. Read: words using only letters learned so far
-  var words = Ls.read ? WORDS.filter(function(W){ return W.lesson === Ls.read; }) : [];
+  var words = Ls.read ? WORDS.filter(function(W){ return W.lesson === Ls.read && readableAt(W.fa, Ls.n); }) : [];   // only words whose letters are all taught
   shuffle(words).forEach(function(W){ steps.push({ t:'word', W:W }); });
   // Read it: sentences you can now read, with English, pronunciation on tap
-  var reads = Ls.n >= 1 ? readSteps(Ls, Ls.T ? 2 : 3) : [];
+  var isNumLesson = Ls.items.some(function(id){ return BY[id].kind === 'num'; });
+  var reads = Ls.n >= 1 && !isNumLesson ? readSteps(Ls, Ls.T ? 2 : 3) : [];   // number lessons stay on numbers; these sentences come in the next lesson
   reads.forEach(function(x){ steps.push(x); });
   // Theme lessons: new words, then phrases, then a few fill-in-the-blanks
   if (Ls.T) Ls.T.words.forEach(function(W){ steps.push({ t:'new', W:W }); });
@@ -2873,17 +2934,21 @@ var SPOTPOOL = (function(){
   return out;
 })();
 /* ---------- Read it: sentences you can read with the letters learned so far ---------- */
+/* A letter's note: one point, or a list of points (each on its own line). {irAn}: a pronunciation, in the chosen spelling */
+function letterNote(n){
+  return (Array.isArray(n) ? n : [n]).map(function(t){ return '<div>'+vow(t.replace(/\{([^}]+)\}/g, function(m, x){ return esc(tr(x)); }))+'</div>'; }).join('');
+}
 function numNote(N){   // every note starts with the number it is about: "haft (7) opens upward like a V."
   var t = N.note.replace(/\{([^}]+)\}/g, function(m, x){ return esc(tr(x)); });   // {chAr}: a pronunciation, in the chosen spelling
   return '<b>'+esc(tr(N.name))+'</b> ('+N.sound+') '+t;
 }
-function readableNow(fa){   // all letters taught by now (this lesson, or the last finished one in reviews)
+function readableNow(fa){   // all letters taught by now: in this lesson or any finished one
   var n = LESSON ? LESSON.L.n : -1;
-  if (!LESSON) LESSONS.forEach(function(Ls){ if (isDone(Ls)) n = Math.max(n, Ls.n); });
-  var K = KNOWN_AFTER[n] || {};
-  return lettersIn(fa).every(function(c){ return K[c]; });
+  LESSONS.forEach(function(Ls){ if (isDone(Ls)) n = Math.max(n, Ls.n); });
+  return readableAt(fa, n);
 }
-function lettersIn(fa){ return fa.replace(/[ً-ْٰـ‌،؛؟!.?:«»…\s]/g, '').replace(/[آأ]/g, 'ا').split(''); }
+function readableAt(fa, n){ var K = KNOWN_AFTER[n] || {}; return lettersIn(fa).every(function(c){ return K[c]; }); }   // after lesson n
+function lettersIn(fa){ return fa.replace(/[ً-ْٰـ‌،؛؟!.?:«»…\s۰-۹0-9]/g, '').replace(/[آأ]/g, 'ا').split(''); }
 var KNOWN_AFTER = [];   // KNOWN_AFTER[n] = letters known after lesson n
 (function(){
   var known = {};
@@ -2960,6 +3025,42 @@ function mathQ(lessonN){
   q.cls = ansStyle === 'words' ? 'clozeb' : 'clozeb numb';
   return q;
 }
+/* Colour a letter (chars) or a vowel mark (marks) inside a word without breaking how the word joins.
+   A coloured letter is shaped on its own (an inline-block, so no browser cuts its dots or hat at the colour change:
+   Safari did), with a zero-width joiner (U+200D) on each side of the cut to keep the joined shapes.
+   Vowel marks can't be coloured apart from their letter, so the word is drawn in layers stacked exactly on top
+   of each other: the letters, then only the marks that stay black, then only the marks that turn blue. */
+var NO_JOIN_NEXT = 'اآأإدذرزژوؤةء';   // letters that never join to the letter after them
+var MARK_RE = /[\u064B-\u0652\u0670]/;
+function hl(text, chars, marks){
+  marks = marks || [];
+  var cl = [];   // clusters: a letter with its vowel marks
+  for (var i = 0; i < text.length; i++){ var c = text.charAt(i);
+    if (MARK_RE.test(c) && cl.length) cl[cl.length - 1].m.push(c); else cl.push({ b:c, m:[], on:chars.indexOf(c) >= 0 }); }
+  var anyMark = cl.some(function(x){ return x.m.some(function(c){ return marks.indexOf(c) >= 0; }); });
+  if (!anyMark && !cl.some(function(x){ return x.on; })) return text;
+  var isL = function(c){ return /[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC\u0640]/.test(c); };
+  var joins = function(p, x){ return p && x && isL(p.b) && isL(x.b) && NO_JOIN_NEXT.indexOf(p.b) < 0 && x.b !== 'ء'; };
+  var Z = '\u200D';
+  // one layer: keep(x, c) says which marks it shows; pieces are always cut the same way so the layers line up
+  function layer(keep, colourLetters){
+    var out = '';
+    cl.forEach(function(x, n){
+      var p = cl[n - 1], q = cl[n + 1], t = x.b + x.m.filter(function(c){ return keep(x, c); }).join('');
+      if (!x.on){ out += (p && p.on && joins(p, x) ? Z : '') + t + (q && q.on && joins(x, q) ? Z : ''); return; }
+      out += '<span class="hlp'+(colourLetters ? ' hl' : '')+'">' + (joins(p, x) ? Z : '') + t + (joins(x, q) ? Z : '') + '</span>';
+    });
+    return out;
+  }
+  var blue = function(x, c){ return marks.indexOf(c) >= 0; };
+  var top = layer(function(x, c){ return !x.on && !blue(x, c); }, true);   // letters, with the marks of the other letters
+  var blackOnBlue = cl.some(function(x){ return x.on && x.m.some(function(c){ return !blue(x, c); }); });
+  return '<span class="hlw">' +
+    (blackOnBlue ? '<span class="hlk">' + layer(function(x, c){ return x.on && !blue(x, c); }, false) + '</span>' : '') +
+    (anyMark ? '<span class="hlk hlm">' + layer(blue, false) + '</span>' : '') +
+    '<span class="hlk">' + top + '</span></span>';
+}
+function markChars(L){ return L.ch.replace(/ـ/g, '').split(''); }
 function letterChars(L){ return L.id === 'alef' ? ['ا','آ'] : L.id === 'ye' ? ['ی'] : [L.ch]; }
 function spotQ(id){
   var L = BY[id], chars = letterChars(L);
@@ -2973,7 +3074,8 @@ function spotQ(id){
   var q = mcFrom([right].concat(wrong), 0, function(W){ return '<span class="fa">'+marks(W.fa)+'</span>'; });
   var shown = L.id === 'alef' ? 'ا آ' : L.ch, asked = L.id === 'alef' ? fi('ا')+' or '+fi('آ') : fi(L.ch);   // آ is alef with a hat
   q.prompt = onLine(shown, 'letter') + '<div class="meta">Which word contains '+asked+'?</div>';
-  q.promptDone = onLine(shown, 'letter') + '<div class="meta">'+fi(marks(right.fa))+' '+esc(tr(right.tr))+' · '+esc(right.en)+'</div>';
+  q.promptDone = onLine(shown, 'letter') + '<div class="meta">'+fi(hl(marks(right.fa), chars))+' '+esc(tr(right.tr))+' · '+esc(right.en)+'</div>';
+  q.labelsDone = {}; q.labelsDone[q.correct] = '<span class="fa">'+hl(marks(right.fa), chars)+'</span>';
   q.cls = 'clozeb';
   return q;
 }
@@ -3065,6 +3167,7 @@ function lessonStep(){
   if (s.t === 'intro') return go({ name:'intro', id:s.id, step:step });
   if (s.t === 'nums') return go({ name:'nums', ids:s.ids, step:step });
   if (s.t === 'digits') return go({ name:'digits', step:step });
+  if (s.t === 'numex') return go({ name:'numex', step:step });
   if (s.t === 'tour') return TOURBY[s.id].letter ? go({ name:'intro', id:TOURBY[s.id].letter, step:step, tour:s.id }) : go({ name:'tour', id:s.id, step:step });
   if (s.t === 'quiz') return go({ name:'quiz', step:step, marks:{}, tries:0, src:s, q:makeQuiz(s) });
   if (s.t === 'spot') return mc(spotQ(s.id));
@@ -3078,7 +3181,11 @@ function lessonStep(){
 /* A missed lesson step comes back a few steps later. If nothing else is left it would come straight back,
    so it goes to the review deck instead (due now). */
 function retry(src){
-  if (LESSON.queue.length){ LESSON.queue.splice(Math.min(3, LESSON.queue.length), 0, src); LESSON.steps++; return; }
+  if (LESSON.queue.length){
+    var Q = LESSON.queue, at = Math.min(3, Q.length);   // a few cards later, but not next to the same item
+    while (at < Q.length && (Q[at - 1] && Q[at - 1].id === src.id || Q[at] && Q[at].id === src.id)) at++;
+    Q.splice(at, 0, src); LESSON.steps++; return;
+  }
   var id = src.t === 'quiz' || src.t === 'spot' ? 'L-'+src.id : src.t === 'sayq' ? src.id : src.t === 'math' ? 'math-'+LESSON.L.id : src.t === 'clz' ? 'c-'+src.P.id : null;
   if (id){ var c = card(id); c.reps = 0; c.ivl = 0; c.due = Date.now(); save(); }   // flashcards were already rated
 }
@@ -3089,7 +3196,7 @@ function retry(src){
 var REVIEW = null;
 function itemFor(id){
   if (id.indexOf('L-') === 0) return BY[id.slice(2)] ? { kind:'letter', id:id, L:BY[id.slice(2)] } : null;
-  if (WBY[id]) return { kind:'word', id:id, W:WBY[id] };
+  if (WBY[id]) return readableNow(WBY[id].fa) ? { kind:'word', id:id, W:WBY[id] } : null;   // waits until all its letters are taught
   if (PBY[id]) return { kind:'phrase', id:id, W:PBY[id] };
   if (id.indexOf('c-') === 0) return PBY[id.slice(2)] ? { kind:'cloze', id:id, P:PBY[id.slice(2)] } : null;
   if (SAYBY[id]) return { kind:'say', id:id, W:SAYBY[id] };
